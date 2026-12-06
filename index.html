@@ -368,6 +368,21 @@ main.blatt{animation:blatt .26s ease-out}
 .volet{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:13px 14px;border-radius:14px;
   border:1px solid var(--rule);background:var(--paper);cursor:pointer}
 .volet input{position:absolute;opacity:0;width:1px;height:1px}
+.volet-klick{display:contents;cursor:pointer}
+.woerter-knopf{grid-column:1 / -1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;margin-top:6px;padding:0 12px;border-radius:10px;border:1px solid var(--rule);background:transparent;color:var(--ink2);font-weight:700;font-size:.86rem;cursor:pointer}
+.woerter-knopf.an{border-color:var(--accent);color:var(--accent);background:rgb(var(--accent-rgb) / .08)}
+.woerter-knopf svg{flex:none}
+.wliste{display:flex;flex-direction:column;gap:8px}
+.wzeile{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:2px 12px;padding:11px 14px;border-radius:12px;border:1px solid var(--rule);background:var(--paper);cursor:pointer}
+.wzeile input{position:absolute;opacity:0;width:1px;height:1px}
+.wzeile input:checked ~ .haken{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.wzeile input:focus-visible ~ .haken{outline:3px solid var(--accent);outline-offset:2px}
+.wzeile:has(input:checked){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.wzeile .w-fr{font-family:var(--f-display);font-size:1.05rem;font-weight:650;overflow-wrap:anywhere}
+.wzeile .w-de{grid-column:2;font-size:.86rem;color:var(--ink2);overflow-wrap:anywhere}
+.wzeile .w-fach{font-size:.72rem;font-weight:700;color:var(--good);margin-left:6px}
+.wsuche{width:100%}
+.wfuss{position:sticky;bottom:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,transparent,var(--bg) 35%)}
 .haken{width:24px;height:24px;border-radius:7px;border:1.5px solid var(--ink2);display:flex;align-items:center;justify-content:center;color:transparent;grid-row:1 / span 2}
 .volet input:checked ~ .haken{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .volet input:focus-visible ~ .haken{outline:3px solid var(--accent);outline-offset:2px}
@@ -843,13 +858,14 @@ function satzVoll(c, html){
 }
 
 /* ---------- Zustand ---------- */
-function leer(){ return { v:2, cards:{}, sel:[], selSpr:{}, art:'kasten', set:{sprache:'', klasse:'', neu:10, modus:'tippen', richtung:'de-fr', folge:'buch', anzahl:20, extra:true, auto:false, kiModell:'', kiGeladen:'', kiVorbereiten:true, kiDenken:null, kiVorlesen:false, kiQuelle:'', kiOhneWorker:false, design:'tafel', akzent:''}, own:[], texte:{}, tage:{last:0, serie:0}, tut:0, reset:0, t:0 }; }
+function leer(){ return { v:2, cards:{}, sel:[], selSpr:{}, nur:{}, art:'kasten', set:{sprache:'', klasse:'', neu:10, modus:'tippen', richtung:'de-fr', folge:'buch', anzahl:20, extra:true, auto:false, kiModell:'', kiGeladen:'', kiVorbereiten:true, kiDenken:null, kiVorlesen:false, kiQuelle:'', kiOhneWorker:false, design:'tafel', akzent:''}, own:[], texte:{}, tage:{last:0, serie:0}, tut:0, reset:0, t:0 }; }
 var S = leer();
 function uebernehmen(o){
   var n = leer(); if (!o || typeof o !== 'object') return n;
   if (o.cards && typeof o.cards === 'object') n.cards = o.cards;
   if (Array.isArray(o.sel)) n.sel = o.sel;
   if (o.selSpr && typeof o.selSpr === 'object') n.selSpr = o.selSpr;
+  if (o.nur && typeof o.nur === 'object' && !Array.isArray(o.nur)) n.nur = o.nur;
   if (typeof o.art === 'string') n.art = o.art;
   if (o.set) Object.keys(n.set).forEach(function(k){ if (k in o.set) n.set[k] = o.set[k]; });
   if (Array.isArray(o.own)) n.own = o.own;
@@ -875,7 +891,7 @@ function mischen(o){
   }); });
   var own = {};
   S.own.concat(o.own).forEach(function(w){ if (w && w.id && (!own[w.id] || (own[w.id].t||0) < (w.t||0))) own[w.id] = w; });
-  if (o.t > S.t){ S.set = o.set; S.sel = o.sel; S.selSpr = o.selSpr; S.art = o.art; }
+  if (o.t > S.t){ S.set = o.set; S.sel = o.sel; S.selSpr = o.selSpr; S.art = o.art; S.nur = o.nur || {}; }
   if (o.tage.last > S.tage.last || (o.tage.last === S.tage.last && o.tage.serie > S.tage.serie)) S.tage = o.tage;
   S.cards = cards; S.reset = reset; S.tut = Math.max(S.tut, o.tut);
   var tx = {};
@@ -955,7 +971,8 @@ function karten(){
 }
 function secName(key){ var s = SECS.filter(function(x){ return x.key === key; })[0]; if (!s) return key; var n = s.titel === 'Wortschatz' ? s.gruppe : s.gruppe + ' · ' + s.titel; return s.buch !== HAUPT && !s.eigen ? s.buch + ' · ' + n : n; }
 function zaehlt(c){ return S.set.extra || !c.extra; }
-function pool(){ return CARDS.filter(function(c){ return S.sel.indexOf(c.sec) >= 0 && zaehlt(c); }); }
+function gewaehlt(c){ var n = S.nur[c.sec]; return !n || n.indexOf(c.id) >= 0; }
+function pool(){ return CARDS.filter(function(c){ return S.sel.indexOf(c.sec) >= 0 && zaehlt(c) && gewaehlt(c); }); }
 function stand(c){ return S.cards[c.id] || null; }
 function fach(c){ var s = stand(c); return s ? s[0] : 0; }
 function faellig(c, t){ var s = stand(c); return !!s && s[0] >= 1 && s[0] <= 5 && s[1] <= t; }
@@ -1121,11 +1138,11 @@ function render(){
   var f = document.activeElement && document.activeElement.id;
   document.body.classList.toggle('deckel', view === 'start' || view === 'sprache' || view === 'klasse');
   kopf();
-  ({ start:rStart, wahl:rWahl, art:rArt, opt:rOpt, runde:rRunde, ende:rEnde, ueben:rUeben, liste:rListe, mehr:rMehr, tut:rTut, texte:rTexte, text:rText, tq:rTq, ord:rOrd, tw:rTw, ki:rKi, design:rDesign, sprache:rSprache, klasse:rKlasse })[view]();
+  ({ start:rStart, wahl:rWahl, art:rArt, opt:rOpt, runde:rRunde, ende:rEnde, ueben:rUeben, liste:rListe, mehr:rMehr, tut:rTut, texte:rTexte, text:rText, tq:rTq, ord:rOrd, tw:rTw, ki:rKi, design:rDesign, sprache:rSprache, klasse:rKlasse, woerter:rWoerter })[view]();
   if (f){ var e = document.getElementById(f); if (e && e !== document.activeElement){ try { e.focus({preventScroll:true}); } catch(_){} } }
 }
 function kopf(){
-  var zurueck = { design:'start', ki:'start', wahl:'start', art:'wahl', opt:'art', liste:'start', mehr:'start', ende:'start', texte:'start', text:'texte', tw:'text' }[view];
+  var zurueck = { woerter:'wahl', design:'start', ki:'start', wahl:'start', art:'wahl', opt:'art', liste:'start', mehr:'start', ende:'start', texte:'start', text:'texte', tw:'text' }[view];
   if (view === 'start' || view === 'sprache' || view === 'klasse') topEl.innerHTML = '';
   else if (view === 'tut') topEl.innerHTML = '<div class="titel"><b>Anleitung</b><span>Schritt ' + (tutI + 1) + ' von ' + TUT.length + '</span></div>' +
       '<button type="button" class="nav" data-act="tut-zu" aria-label="Anleitung schließen">' + svg(P.x, 18) + 'Schließen</button>';
@@ -1144,7 +1161,7 @@ function kopf(){
       '<button type="button" class="nav" data-act="go" data-w="start" aria-label="Beenden und zur Startseite">' + svg(P.x, 18) + 'Beenden</button>';
   } else {
     topEl.innerHTML = '<button type="button" class="nav" data-act="go" data-w="' + zurueck + '">' + svg(P.back, 18) + (zurueck === 'start' ? 'Start' : 'Zurück') + '</button>' +
-      '<div class="titel" style="text-align:right"><b>' + ({ wahl:'Lernen', art:'Lernen', opt:'Lernen', liste:'Alle Wörter', mehr:'Mehr', ende:'Geschafft', texte:'Texte', text:'Text', tw:'Wörter zum Text', design:'Design' })[view] + '</b></div>';
+      '<div class="titel" style="text-align:right"><b>' + ({ wahl:'Lernen', art:'Lernen', opt:'Lernen', liste:'Alle Wörter', woerter:'Wörter wählen', mehr:'Mehr', ende:'Geschafft', texte:'Texte', text:'Text', tw:'Wörter zum Text', design:'Design' })[view] + '</b></div>';
   }
 }
 
@@ -1319,19 +1336,47 @@ function rWahl(){
       return '<div class="gruppe"><div class="gruppe-kopf"><h2>' + esc(g.name) + '</h2>' + (g.secs.length > 1 ? '<button type="button" class="link" data-act="gruppe" data-w="' + esc(g.key) + '">' + (alle ? 'keine' : 'alle') + '</button>' : '') + '</div>' +
         g.secs.map(function(s){
           var list = s.cards.filter(zaehlt), o = uebersicht(list), inArbeit = o.n - o.neu - o.fach[6];
-          return '<label class="volet"><input type="checkbox" id="sel-' + s.key + '" data-sec="' + s.key + '"' + (S.sel.indexOf(s.key) >= 0 ? ' checked' : '') + '>' +
+          var nur = S.nur[s.key] ? list.filter(gewaehlt).length : 0;
+          return '<div class="volet"><label class="volet-klick"><input type="checkbox" id="sel-' + s.key + '" data-sec="' + s.key + '"' + (S.sel.indexOf(s.key) >= 0 ? ' checked' : '') + '>' +
             '<span class="haken">' + svg(P.ok, 18) + '</span>' +
             '<span class="volet-name">' + esc(s.titel) + (b.fremd ? ' <span class="badge buch2">anderes Buch</span>' : '') + (s.voll ? '' : ' <span class="badge warn">unvollständig</span>') + (o.faellig ? ' <span class="badge faellig">' + o.faellig + ' fällig</span>' : '') + '</span>' +
             '<span class="volet-meta">' + wort(o.n, 'Wort', 'Wörter') + (o.neu && o.neu < o.n ? ' · ' + o.neu + ' neu' : '') + (s.fehlt ? ' · es fehlt ' + esc(s.fehlt) : '') + '</span>' +
-            '<span class="volet-zahl">' + o.fach[6] + ' / ' + o.n + '<span class="balken" aria-hidden="true"><i class="b2" style="width:' + (o.n ? o.fach[6] / o.n * 100 : 0) + '%"></i><i class="b1" style="width:' + (o.n ? inArbeit / o.n * 100 : 0) + '%"></i></span></span></label>';
+            '<span class="volet-zahl">' + o.fach[6] + ' / ' + o.n + '<span class="balken" aria-hidden="true"><i class="b2" style="width:' + (o.n ? o.fach[6] / o.n * 100 : 0) + '%"></i><i class="b1" style="width:' + (o.n ? inArbeit / o.n * 100 : 0) + '%"></i></span></span></label>' +
+            '<button type="button" class="woerter-knopf' + (S.nur[s.key] ? ' an' : '') + '" data-act="woerter" data-w="' + esc(s.key) + '">' + svg(P.liste || '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>', 16) +
+              (S.nur[s.key] ? nur + ' von ' + o.n + ' Wörtern gewählt · ändern' : 'Einzelne Wörter auswählen') + '</button></div>';
         }).join('') + '</div>';
     }).join('');
     return '<section class="buch' + (b.fremd ? ' fremd' : '') + '">' + (mehrere ? '<div class="buchkopf">' + svg(P.buch, 22) + '<h2>' + esc(b.name) + '</h2>' + (b.fremd ? '<span class="badge buch2">anderes Buch</span>' : '') + '</div>' : '') + gr + '</section>';
   }).join('');
   main.innerHTML = schritte(1) +
-    '<div class="kopf"><h1>Welche Vokabeln willst du lernen?</h1><p>Du kannst mehrere Abschnitte gleichzeitig auswählen, auch aus beiden Büchern.</p></div>' +
+    '<div class="kopf"><h1>Welche Vokabeln willst du lernen?</h1><p>Du kannst mehrere Abschnitte gleichzeitig auswählen' + (BUECHER.filter(function(b){ return !b.fremd && b.name !== 'Eigene Wörter'; }).length && BUECHER.some(function(b){ return b.fremd && b.name !== 'Eigene Wörter'; }) ? ', auch aus beiden Büchern' : '') + '. Mit „Einzelne Wörter auswählen“ nimmst du nur bestimmte Wörter aus einem Abschnitt.</p></div>' +
     '<div class="schnell"><button type="button" class="btn klein" data-act="alle">Alles auswählen</button><button type="button" class="btn klein" data-act="keine"' + (S.sel.length ? '' : ' disabled') + '>Auswahl leeren</button></div>' + h +
     '<div class="fuss"><button type="button" class="btn prim gross" id="weiter1" data-act="go" data-w="art"' + (p.length ? '' : ' disabled') + '>' + (p.length ? 'Weiter<small>' + wort(p.length, 'Wort', 'Wörter') + ' ausgewählt</small>' : 'Erst einen Abschnitt auswählen') + '</button></div>';
+}
+
+/* ----- Einzelne Wörter eines Abschnitts wählen ----- */
+var wSec = '', wSuche = '';
+function wListe(){ var s = SECS.filter(function(x){ return x.key === wSec; })[0]; return s ? s.cards.filter(zaehlt) : []; }
+function wSetzen(ids){
+  var alle = wListe();
+  if (ids.length >= alle.length) delete S.nur[wSec]; else S.nur[wSec] = ids;
+  if (ids.length && S.sel.indexOf(wSec) < 0) S.sel.push(wSec);
+  speichern();
+}
+function rWoerter(){
+  var list = wListe(); if (!list.length){ view = 'wahl'; render(); return; }
+  var an = list.filter(gewaehlt).length, q = norm(wSuche), t = today();
+  var zeilen = list.filter(function(c){ return !q || norm(c.fr).indexOf(q) >= 0 || norm(c.de).indexOf(q) >= 0 || noAcc(norm(c.fr)).indexOf(noAcc(q)) >= 0; }).map(function(c){
+    var f = fach(c), info = f === 6 ? 'sitzt' : f ? 'Fach ' + f : '';
+    return '<label class="wzeile"><input type="checkbox" data-wid="' + esc(c.id) + '"' + (gewaehlt(c) ? ' checked' : '') + '><span class="haken">' + svg(P.ok, 18) + '</span>' +
+      '<span class="w-fr" lang="' + SPR.code + '">' + esc(c.fr) + (info ? '<span class="w-fach">' + info + '</span>' : '') + '</span><span class="w-de">' + esc(c.de) + '</span></label>';
+  }).join('');
+  main.innerHTML = '<div class="kopf"><h1>' + esc(secName(wSec)) + '</h1><p>Hake die Wörter an, die du lernen willst. Nur diese kommen dann beim Lernen dran.</p></div>' +
+    '<div class="schnell"><button type="button" class="btn klein" data-act="w-alle"' + (an === list.length ? ' disabled' : '') + '>Alle</button><button type="button" class="btn klein" data-act="w-keine"' + (an ? '' : ' disabled') + '>Keine</button>' +
+      '<button type="button" class="btn klein" data-act="w-neu">Nur neue</button><button type="button" class="btn klein" data-act="w-schwer">Nur unsichere</button></div>' +
+    '<input type="search" class="feld wsuche" id="w-suche" placeholder="Wort suchen …" value="' + esc(wSuche) + '" autocomplete="off" aria-label="Wort suchen">' +
+    '<div class="wliste">' + (zeilen || '<p class="hinweis">Kein Wort gefunden.</p>') + '</div>' +
+    '<div class="wfuss"><button type="button" class="btn prim gross" id="w-fertig" data-act="w-fertig">' + (an ? 'Fertig<small>' + an + ' von ' + list.length + ' Wörtern gewählt</small>' : 'Fertig<small>kein Wort gewählt</small>') + '</button></div>';
 }
 
 /* ----- Schritt 2: Lernart wählen ----- */
@@ -1839,7 +1884,7 @@ function txKlick(act, w, b){
 /* ----- KI-Lernhelfer ----- */
 var KIURL = 'https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.86/+esm';
 var KISERVER = 'https://vokabel-ki.hallosuperbs.workers.dev';
-var STAND = '9ede173e28';
+var STAND = 'e2fdbec0f4';
 /* Neue Version da? Safari und GitHub Pages halten alte Seiten sonst eine Weile im Zwischenspeicher. */
 function standPruefen(){
   if (!STAND || imClaude() || !/^https?:$/.test(location.protocol)) return;
@@ -2667,8 +2712,16 @@ document.addEventListener('click', function(ev){
     case 'tut-zu': S.tut = 1; speichern(); go('start'); break;
     case 'tut-los': S.tut = 1; speichern(); go('wahl'); break;
     case 'motjour': motAuf = !motAuf; render(); break;
-    case 'alle': S.sel = SECS.map(function(s){ return s.key; }); speichern(); render(); break;
-    case 'keine': S.sel = []; speichern(); render(); break;
+    case 'alle': S.sel = SECS.map(function(s){ return s.key; }); SECS.forEach(function(s){ delete S.nur[s.key]; }); speichern(); render(); break;
+    case 'keine': S.sel = []; SECS.forEach(function(s){ delete S.nur[s.key]; }); speichern(); render(); break;
+    case 'woerter': wSec = w; wSuche = ''; go('woerter'); break;
+    case 'w-alle': wSetzen(wListe().map(function(c){ return c.id; })); render(); break;
+    case 'w-keine': S.nur[wSec] = []; speichern(); render(); break;
+    case 'w-neu': wSetzen(wListe().filter(function(c){ return !stand(c); }).map(function(c){ return c.id; })); render(); toast(S.nur[wSec] && !S.nur[wSec].length ? 'In diesem Abschnitt gibt es keine neuen Wörter mehr.' : 'Nur die Wörter, die du noch nicht gelernt hast.'); break;
+    case 'w-schwer': wSetzen(wListe().filter(function(c){ var f = fach(c); return f >= 1 && f <= 2; }).map(function(c){ return c.id; })); render(); toast(S.nur[wSec] && !S.nur[wSec].length ? 'Hier gibt es gerade keine unsicheren Wörter.' : 'Nur Wörter aus Fach 1 und 2 im Karteikasten.'); break;
+    case 'w-fertig':
+      if (S.nur[wSec] && !S.nur[wSec].length){ delete S.nur[wSec]; S.sel = S.sel.filter(function(k){ return k !== wSec; }); speichern(); }
+      go('wahl'); break;
     case 'gruppe':
       var keys = SECS.filter(function(s){ return s.buch + '|' + s.gruppe === w; }).map(function(s){ return s.key; });
       var alle = keys.every(function(k){ return S.sel.indexOf(k) >= 0; });
@@ -2736,12 +2789,17 @@ document.addEventListener('click', function(ev){
 document.addEventListener('mousedown', function(ev){ if (ev.target.closest('[data-act="akzent"]')) ev.preventDefault(); });
 document.addEventListener('change', function(ev){
   var t = ev.target;
+  if (t.matches('[data-wid]')){
+    var wid = t.getAttribute('data-wid'), ids = wListe().filter(gewaehlt).map(function(c){ return c.id; }).filter(function(x){ return x !== wid; });
+    if (t.checked) ids.push(wid);
+    wSetzen(ids); var y = window.scrollY; render(); window.scrollTo(0, y); return;
+  }
   if (t.matches('[data-sec]')){
     var k = t.getAttribute('data-sec'); S.sel = S.sel.filter(function(x){ return x !== k; }); if (t.checked) S.sel.push(k);
     speichern(); render();
   }
 });
-document.addEventListener('input', function(ev){ if (ev.target.id === 'ki-text' && !MIK.an){ MIK.zuletztGesprochen = false; } if (ev.target.id === 'ki-text'){ ev.target.style.height = 'auto'; ev.target.style.height = Math.min(140, ev.target.scrollHeight) + 'px'; } if (ev.target.id === 'suche'){ listeSuche = ev.target.value; $('#liste').innerHTML = listeHTML(); } });
+document.addEventListener('input', function(ev){ if (ev.target.id === 'w-suche'){ wSuche = ev.target.value; var pos = ev.target.selectionStart; render(); var e = $('#w-suche'); if (e){ e.focus(); try { e.setSelectionRange(pos, pos); } catch(_){} } return; } if (ev.target.id === 'ki-text' && !MIK.an){ MIK.zuletztGesprochen = false; } if (ev.target.id === 'ki-text'){ ev.target.style.height = 'auto'; ev.target.style.height = Math.min(140, ev.target.scrollHeight) + 'px'; } if (ev.target.id === 'suche'){ listeSuche = ev.target.value; $('#liste').innerHTML = listeHTML(); } });
 document.addEventListener('submit', function(ev){
   ev.preventDefault();
   var id = ev.target.id, inp;
