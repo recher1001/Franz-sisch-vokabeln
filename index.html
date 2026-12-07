@@ -1120,6 +1120,90 @@ button,a,label,input,select{touch-action:manipulation}
   .tb-knoepfe button{min-height:90px}
 }
 
+/* ---------- Grammatik ---------- */
+.gram-karte{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;width:100%;text-align:left;cursor:pointer;color:#fff;border:1px solid rgba(76,201,255,.45);
+  background:radial-gradient(90% 120% at 100% 0%,rgba(76,201,255,.3),transparent 60%),linear-gradient(160deg,#071428,#10264a);box-shadow:0 10px 30px -14px rgba(60,170,255,.7)}
+.gram-karte .bild{width:46px;height:46px;flex:none;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;background:linear-gradient(160deg,#4cc9ff,#2f6bff);animation:sk-schweben 3.4s ease-in-out infinite alternate}
+.gram-karte b{display:block;font-family:var(--f-display);font-size:1.05rem}
+.gram-karte span span{font-size:.86rem;opacity:.82}
+.gram{display:flex;flex-direction:column;gap:16px}
+.gz-kurzarbeit{display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;text-align:left;cursor:pointer;color:#2a1500;border:0;background:linear-gradient(120deg,#ffd27a,#ffb84d 60%,#ff9f43);box-shadow:0 12px 28px -12px rgba(255,170,60,.8)}
+.gz-kurzarbeit b{display:block;font-size:1.12rem}.gz-kurzarbeit span span{font-size:.88rem;opacity:.85}
+.gz-k-bild{font-size:2rem;animation:wackel 3s ease-in-out 1s infinite}
+.gz-liste{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:620px){.gz-liste{grid-template-columns:1fr 1fr}}
+.gz-karte{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;text-align:left;cursor:pointer;color:var(--ink);border:1px solid var(--rule);border-left:5px solid var(--zf);background:linear-gradient(160deg,var(--card-a),var(--card-b))}
+.gz-karte b{display:block;font-family:var(--f-display);font-size:1.08rem}.gz-karte span span{font-size:.86rem;color:var(--ink2)}
+.gz-karte .gz-bild{font-size:1.6rem;flex:none}.gz-karte svg{margin-left:auto;flex:none;color:var(--zf)}
+.gz-uebungen{display:flex;flex-direction:column;gap:8px}
+.gz-uebungen .opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left}
+.gz-uebungen .opt span{font-size:.86rem;color:var(--ink2);font-weight:500}
+.zeitstrahl{position:relative;height:150px;margin:6px 6px 0}
+.zs-linie{position:absolute;left:0;right:0;top:73px;height:4px;border-radius:4px;background:linear-gradient(90deg,#ff8aa8,#ffb84d 30%,#fff 50%,#5be38f 70%,#4cc9ff);transform-origin:0 50%;animation:zs-zeichnen 1s cubic-bezier(.2,.8,.2,1) backwards}
+.zs-linie::after{content:"";position:absolute;right:-6px;top:-6px;border:8px solid transparent;border-left:10px solid #4cc9ff}
+@keyframes zs-zeichnen{from{transform:scaleX(0)}}
+.zs-punkt{position:absolute;top:0;height:150px;width:78px;transform:translateX(-50%);background:none;border:0;padding:0;color:var(--ink);cursor:pointer;animation:zs-pop .5s cubic-bezier(.2,1.4,.4,1) backwards;animation-delay:calc(.5s + var(--d,0s))}
+.zs-punkt i{position:absolute;left:50%;top:67px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--zf,#fff);box-shadow:0 0 0 4px var(--bg),0 0 14px var(--zf,#fff)}
+.zs-punkt.ohne-punkt i{display:none}
+.zs-punkt b,.zs-punkt small{position:absolute;left:0;right:0;text-align:center;line-height:1.1}
+.zs-punkt b{font-size:.74rem;font-family:var(--f-ui);font-weight:800;color:var(--zf,var(--ink))}
+.zs-punkt small{font-size:.68rem;color:var(--ink2)}
+.zs-punkt.oben b{bottom:96px}.zs-punkt.oben small{bottom:84px}
+.zs-punkt.unten b{top:92px}.zs-punkt.unten small{top:108px}
+.zs-punkt.oben::before,.zs-punkt.unten::before{content:"";position:absolute;left:50%;width:2px;margin-left:-1px;background:var(--zf,#fff);opacity:.5}
+.zs-punkt.oben::before{top:54px;height:13px}.zs-punkt.unten::before{top:83px;height:8px}
+.zs-punkt.jetzt{cursor:default}.zs-punkt.jetzt i{width:20px;height:20px;margin-left:-10px;top:65px;background:#fff;animation:jetzt-puls 1.6s ease-in-out infinite}
+.zs-punkt.jetzt b{color:var(--ink)}
+@keyframes jetzt-puls{50%{box-shadow:0 0 0 4px var(--bg),0 0 22px 6px rgba(255,255,255,.7)}}
+@keyframes zs-pop{from{opacity:0;transform:translateX(-50%) scale(.4)}}
+.gz-seite{display:flex;flex-direction:column;gap:16px}
+.gz-kopf{display:flex;align-items:center;gap:14px;padding:18px;border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--zf) 30%,transparent),transparent 70%),var(--paper);border:1px solid var(--rule)}
+.gz-kopf h1{font-size:clamp(1.6rem,7vw,2.2rem)}
+.gz-kopf p{color:var(--ink2)}
+.gz-gross{font-size:2.6rem;animation:sk-schweben 3s ease-in-out infinite alternate}
+.gz-wann{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:12px}
+.gz-wann .bsp,.gz-vergleich .bsp{display:block;margin-top:6px;padding:8px 12px;border-radius:10px;background:var(--rule2);border-left:3px solid var(--zf,var(--accent));font-family:var(--f-display);font-size:1rem}
+.bsp i{display:block;font-family:var(--f-body);font-style:normal;font-size:.86rem;color:var(--ink2);margin-top:2px}
+.gz-signal{margin-top:14px}.gz-signal div{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.gz-signal div span{padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--zf) 20%,transparent);border:1px solid color-mix(in srgb,var(--zf) 55%,transparent);font-weight:650;font-size:.88rem}
+.gz-formel{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:10px 0;font-weight:800;font-size:1.2rem}
+.gz-formel span{padding:8px 14px;border-radius:12px;background:var(--rule2);border:2px solid var(--zf,var(--accent));font-size:1rem}
+.gz-merk{padding:10px 12px;border-radius:12px;background:rgb(var(--accent-rgb) / .1)}
+.gz-tabelle-wrap{overflow-x:auto;margin:12px 0}
+.gz-tabelle{border-collapse:separate;border-spacing:0;width:100%;font-size:.95rem;min-width:300px}
+.gz-tabelle th{text-align:left;padding:8px 10px;font-family:var(--f-display);font-size:1rem;border-bottom:2px solid var(--zf,var(--accent))}
+.gz-tabelle th small{display:block;font-family:var(--f-body);font-weight:500;font-size:.76rem;color:var(--ink2)}
+.gz-tabelle td{padding:7px 10px;border-bottom:1px solid var(--rule2);white-space:nowrap}
+.gz-tabelle td b{color:var(--zf,var(--accent))}
+.gz-pron{color:var(--ink2)}
+.gz-tabelle tbody tr{animation:auf .4s backwards}
+.gz-tabelle tbody tr:nth-child(2){animation-delay:.05s}.gz-tabelle tbody tr:nth-child(3){animation-delay:.1s}.gz-tabelle tbody tr:nth-child(4){animation-delay:.15s}.gz-tabelle tbody tr:nth-child(5){animation-delay:.2s}.gz-tabelle tbody tr:nth-child(6){animation-delay:.25s}
+.gz-staemme{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;margin:8px 0}
+.gz-staemme span{padding:7px 10px;border-radius:10px;background:var(--rule2);font-size:.9rem}
+.gz-staemme small{display:block;color:var(--ink2);font-size:.78rem}
+.gz-vergleich{border-left:5px solid var(--zf,var(--accent))}
+.gz-fehlerliste{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:8px}
+.gz-fehlerliste s{color:var(--bad)}
+.gz-los{display:flex;flex-direction:column;gap:10px}
+.gz-ki h2{display:flex;align-items:center;gap:8px}
+.gz-ki-fragen{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.gz-badge{padding:3px 10px;border-radius:999px;font-size:.74rem;font-weight:800;letter-spacing:.02em;text-transform:none;background:color-mix(in srgb,var(--zf) 25%,transparent);border:1px solid var(--zf);color:var(--ink)}
+.gz-aufgabe .eyebrow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.gz-auftrag{font-size:1.05rem}
+.gz-de{color:var(--ink2);font-size:.9rem}
+.gz-satz{font-family:var(--f-display);font-size:clamp(1.3rem,5.6vw,1.7rem);font-weight:700;line-height:1.35}
+.gz-satz.gross{font-size:clamp(1.6rem,7vw,2.2rem);text-align:center}
+.gz-luecke{display:inline-block;min-width:3em;padding:0 6px;border-bottom:3px solid var(--accent);color:var(--accent)}
+.gz-optionen{display:grid;grid-template-columns:1fr;gap:8px}
+@media (min-width:560px){.gz-optionen{grid-template-columns:1fr 1fr}}
+.gz-optionen .opt.richtig{background:var(--good);color:#06210f;border-color:transparent;animation:opt-pop .4s cubic-bezier(.2,1.5,.4,1)}
+@keyframes opt-pop{40%{transform:scale(1.04)}}
+.gz-optionen .opt.falsch{background:var(--bad-soft);border-color:var(--bad);animation:zitter .35s}
+.gz-regel{font-size:.92rem;padding:8px 12px;border-radius:10px;background:var(--rule2)}
+.gz-fehler{display:flex;flex-direction:column;gap:8px}
+.gz-fehler div{display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-radius:10px;background:var(--rule2)}
+.gz-fehler small{color:var(--ink2)}
+.gz-best{font-weight:800;color:var(--accent)}
 /* ---------- Animationen auf der ganzen Seite ---------- */
 main{position:relative}
 main.auftritt .ani{animation:auf .55s cubic-bezier(.2,.85,.25,1) backwards;animation-delay:calc(var(--n,0) * 55ms)}
@@ -1294,7 +1378,7 @@ function satzVoll(c, html){
 }
 
 /* ---------- Zustand ---------- */
-function leer(){ return { v:2, cards:{}, sel:[], selSpr:{}, nur:{}, spiel:{}, art:'kasten', set:{sprache:'', klasse:'', neu:10, modus:'tippen', richtung:'de-fr', folge:'buch', anzahl:20, extra:true, auto:false, kiModell:'', kiGeladen:'', kiVorbereiten:true, kiDenken:null, kiVorlesen:false, kiQuelle:'', kiOhneWorker:false, spielTon:true, design:'tafel', akzent:''}, own:[], texte:{}, tage:{last:0, serie:0}, tut:0, reset:0, t:0 }; }
+function leer(){ return { v:2, cards:{}, sel:[], selSpr:{}, nur:{}, spiel:{}, gram:{}, art:'kasten', set:{sprache:'', klasse:'', neu:10, modus:'tippen', richtung:'de-fr', folge:'buch', anzahl:20, extra:true, auto:false, kiModell:'', kiGeladen:'', kiVorbereiten:true, kiDenken:null, kiVorlesen:false, kiQuelle:'', kiOhneWorker:false, spielTon:true, design:'tafel', akzent:''}, own:[], texte:{}, tage:{last:0, serie:0}, tut:0, reset:0, t:0 }; }
 var S = leer();
 function uebernehmen(o){
   var n = leer(); if (!o || typeof o !== 'object') return n;
@@ -1303,6 +1387,7 @@ function uebernehmen(o){
   if (o.selSpr && typeof o.selSpr === 'object') n.selSpr = o.selSpr;
   if (o.nur && typeof o.nur === 'object' && !Array.isArray(o.nur)) n.nur = o.nur;
   if (o.spiel && typeof o.spiel === 'object' && !Array.isArray(o.spiel)) n.spiel = o.spiel;
+  if (o.gram && typeof o.gram === 'object' && !Array.isArray(o.gram)) n.gram = o.gram;
   if (typeof o.art === 'string') n.art = o.art;
   if (o.set) Object.keys(n.set).forEach(function(k){ if (k in o.set) n.set[k] = o.set[k]; });
   if (Array.isArray(o.own)) n.own = o.own;
@@ -1583,7 +1668,7 @@ function render(){
   if (!studio) document.body.classList.remove('spannung', 'jubel', 'bitter');
   if (studio && !document.querySelector('body > .studio-bg')){ var sb = document.createElement('div'); sb.className = 'studio-bg'; sb.setAttribute('aria-hidden', 'true'); sb.innerHTML = STUDIO_HTML; document.body.insertBefore(sb, document.body.firstChild); }
   kopf();
-  ({ start:rStart, wahl:rWahl, art:rArt, opt:rOpt, runde:rRunde, ende:rEnde, ueben:rUeben, liste:rListe, mehr:rMehr, tut:rTut, texte:rTexte, text:rText, tq:rTq, ord:rOrd, tw:rTw, ki:rKi, design:rDesign, sprache:rSprache, klasse:rKlasse, woerter:rWoerter, spiel:rSpiel, spiele:rSpiele, game:rGame })[view]();
+  ({ start:rStart, wahl:rWahl, art:rArt, opt:rOpt, runde:rRunde, ende:rEnde, ueben:rUeben, liste:rListe, mehr:rMehr, tut:rTut, texte:rTexte, text:rText, tq:rTq, ord:rOrd, tw:rTw, ki:rKi, design:rDesign, sprache:rSprache, klasse:rKlasse, woerter:rWoerter, spiel:rSpiel, spiele:rSpiele, game:rGame, gram:rGram, gzeit:rGzeit, gueb:rGueb })[view]();
   if (f){ var e = document.getElementById(f); if (e && e !== document.activeElement){ try { e.focus({preventScroll:true}); } catch(_){} } }
   auftritt();
   var st = main.querySelector('.urteil .stempel.ok:not([data-f])');
@@ -1592,9 +1677,9 @@ function render(){
 var geradeAn = '';
 function auftritt(){
   if (geradeAn){ try { var inp = main.querySelector('[data-sec="' + geradeAn + '"], [data-wid="' + geradeAn + '"]'), g = inp && inp.closest('.volet, .wzeile'); if (g) g.classList.add('gerade'); } catch(e){} geradeAn = ''; }
-  if (!main.classList.contains('auftritt') || view === 'game' || view === 'spiel' || view === 'runde' || view === 'ueben' || view === 'tq' || view === 'ord') return;
+  if (!main.classList.contains('auftritt') || view === 'game' || view === 'spiel' || view === 'runde' || view === 'ueben' || view === 'tq' || view === 'ord' || view === 'gueb') return;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var els = []; try { els = [].slice.call(main.querySelectorAll(':scope > *:not(.cover):not(.arcade), .cover > *, .arcade > *:not(.spiele-liste), .gruppe > .gruppe-kopf, .gruppe > .volet, .arten > .art, .sprachen > *, .mehr > section, .zahlen > .zahl, .wliste > *, .buecher > *, .designs > *, .liste-zeilen > *, .zeilen > *')); } catch(e){}
+  var els = []; try { els = [].slice.call(main.querySelectorAll(':scope > *:not(.cover):not(.arcade):not(.gram):not(.gz-seite), .gram > *, .gz-seite > *, .gz-liste > *, .cover > *, .arcade > *:not(.spiele-liste), .gruppe > .gruppe-kopf, .gruppe > .volet, .arten > .art, .sprachen > *, .mehr > section, .zahlen > .zahl, .wliste > *, .buecher > *, .designs > *, .liste-zeilen > *, .zeilen > *')); } catch(e){}
   els.slice(0, 26).forEach(function(el, i){ el.classList.add('ani'); el.style.setProperty('--n', i); });
   [].slice.call(main.querySelectorAll('.stapel')).forEach(function(st){ [].slice.call(st.children).forEach(function(x, k){ x.style.setProperty('--k', k); }); });
   [].slice.call(main.querySelectorAll('.zahl b, .fach-n')).forEach(zaehlenHoch);
@@ -1609,7 +1694,7 @@ function zaehlenHoch(el, knoten){
   setTimeout(function(){ requestAnimationFrame(schritt); }, 250);
 }
 function kopf(){
-  var zurueck = { spiele:'start', woerter:'wahl', design:'start', ki:'start', wahl:'start', art:'wahl', opt:'art', liste:'start', mehr:'start', ende:'start', texte:'start', text:'texte', tw:'text' }[view];
+  var zurueck = { gram:'start', gzeit:'gram', spiele:'start', woerter:'wahl', design:'start', ki:'start', wahl:'start', art:'wahl', opt:'art', liste:'start', mehr:'start', ende:'start', texte:'start', text:'texte', tw:'text' }[view];
   if (view === 'start' || view === 'sprache' || view === 'klasse') topEl.innerHTML = '';
   else if (view === 'tut') topEl.innerHTML = '<div class="titel"><b>Anleitung</b><span>Schritt ' + (tutI + 1) + ' von ' + TUT.length + '</span></div>' +
       '<button type="button" class="nav" data-act="tut-zu" aria-label="Anleitung schließen">' + svg(P.x, 18) + 'Schließen</button>';
@@ -1626,6 +1711,10 @@ function kopf(){
     topEl.innerHTML = '<div class="titel"><b>Meteoriten-Spiel</b><span>' + (SP && SP.fertig ? 'Geschafft' : 'Rekord: ' + spielRekord()) + '</span></div>' +
       '<button type="button" class="nav" data-act="go" data-w="spiele" aria-label="Spiel beenden">' + svg(P.x, 18) + 'Beenden</button>';
   }
+  else if (view === 'gueb' && GU){
+    topEl.innerHTML = '<div class="titel"><b>' + esc(GU.titel) + '</b><span>Grammatik</span></div>' +
+      '<button type="button" class="nav" data-act="go" data-w="gram" aria-label="Übung beenden">' + svg(P.x, 18) + 'Beenden</button>';
+  }
   else if (view === 'game' && G){
     var gg = SPIELE.filter(function(x){ return x.id === G.typ; })[0];
     topEl.innerHTML = '<div class="titel"><b>' + gg.bild + ' ' + gg.name + '</b><span>' + (G.fertig ? 'Geschafft' : 'Rekord: ' + gRekord(G.typ)) + '</span></div>' +
@@ -1637,7 +1726,7 @@ function kopf(){
       '<button type="button" class="nav" data-act="go" data-w="start" aria-label="Beenden und zur Startseite">' + svg(P.x, 18) + 'Beenden</button>';
   } else {
     topEl.innerHTML = '<button type="button" class="nav" data-act="go" data-w="' + zurueck + '">' + svg(P.back, 18) + (zurueck === 'start' ? 'Start' : 'Zurück') + '</button>' +
-      '<div class="titel" style="text-align:right"><b>' + ({ wahl:'Lernen', art:'Lernen', opt:'Lernen', liste:'Alle Wörter', woerter:'Wörter wählen', spiele:'Spiele', mehr:'Mehr', ende:'Geschafft', texte:'Texte', text:'Text', tw:'Wörter zum Text', design:'Design' })[view] + '</b></div>';
+      '<div class="titel" style="text-align:right"><b>' + ({ wahl:'Lernen', art:'Lernen', opt:'Lernen', liste:'Alle Wörter', woerter:'Wörter wählen', spiele:'Spiele', gram:'Grammatik', gzeit:'Grammatik', mehr:'Mehr', ende:'Geschafft', texte:'Texte', text:'Text', tw:'Wörter zum Text', design:'Design' })[view] + '</b></div>';
   }
 }
 
@@ -1733,6 +1822,7 @@ function rStart(){
       (texte().length ? '<button type="button" class="btn zweit" data-act="go" data-w="texte">' + svg(P.buch, 20) + 'Texte aus dem Buch verstehen</button>' : '') +
       '<button type="button" class="btn zweit" data-act="ki-oeffnen">' + svg(P.ki, 20) + 'KI-Lernhelfer<span class="beta">Beta</span><span class="beta" id="ki-knopf-status"' + (KI.engine || KI.online || KI.laedt ? '' : ' hidden') + '>' + (KI.engine || KI.online ? 'bereit' : KI.laedt ? Math.round(KI.fortschritt * 100) + ' %' : '') + '</span></button></div>' +
     '<button type="button" class="neu-spiel" data-act="go" data-w="spiele"><span class="bild" aria-hidden="true" style="font-size:1.5rem">🎮</span><span><b>Spiele<span class="badge">' + SPIELE.length + ' Spiele</span></b><span>Hamster hauen, Wort-Rennen, Vokabel-Millionär, Meteoriten und mehr. Sammle Medaillen!</span></span></button>' +
+    (gramKarte() ? '<button type="button" class="gram-karte" data-act="go" data-w="gram"><span class="bild" aria-hidden="true">📘</span><span><b>Grammatik: Die Zeiten</b><span>futur simple, futur proche, passé composé, imparfait, plus-que-parfait. Mit Kurzarbeit-Check!</span></span></button>' : '') +
     (S.tut ? '' : '<button type="button" class="anleitung-karte" data-act="tut" data-w="0"><span class="bild">' + svg(P.hilfe, 26) + '</span><span><b>Neu hier?</b><span>Schau dir die Anleitung an. Sie dauert nur eine Minute.</span></span></button>') +
     mot +
     '<div class="zahlen"><div class="zahl"><b>' + u.fach[6] + '</b><span>Wörter sitzen</span></div><div class="zahl"><b>' + u.faellig + '</b><span>heute fällig</span></div><div class="zahl"><b>' + serie + '</b><span>' + (serie === 1 ? 'Tag' : 'Tage') + ' in Folge</span></div></div>' +
@@ -1857,6 +1947,321 @@ function rWoerter(){
 }
 
 
+
+/* ---------- Grammatik: die Zeiten ---------- */
+var GV = [
+  ['parler','sprechen','a','parlé','parler','parl'], ['regarder','ansehen','a','regardé','regarder','regard'], ['jouer','spielen','a','joué','jouer','jou'],
+  ['travailler','arbeiten','a','travaillé','travailler','travaill'], ['manger','essen','a','mangé','manger','mange'], ['commencer','beginnen','a','commencé','commencer','commenç'],
+  ['habiter','wohnen','a','habité','habiter','habit'], ['aimer','mögen, lieben','a','aimé','aimer','aim'], ['oublier','vergessen','a','oublié','oublier','oubli'],
+  ['sonner','klingeln','a','sonné','sonner','sonn'], ['téléphoner','telefonieren','a','téléphoné','téléphoner','téléphon'], ['acheter','kaufen','a','acheté','achèter','achet'],
+  ['appeler','anrufen','a','appelé','appeller','appel'], ['envoyer','schicken','a','envoyé','enverr','envoy'], ['finir','beenden','a','fini','finir','finiss'],
+  ['choisir','auswählen','a','choisi','choisir','choisiss'], ['dormir','schlafen','a','dormi','dormir','dorm'], ['attendre','warten','a','attendu','attendr','attend'],
+  ['vendre','verkaufen','a','vendu','vendr','vend'], ['répondre','antworten','a','répondu','répondr','répond'], ['arriver','ankommen','e','arrivé','arriver','arriv'],
+  ['rester','bleiben','e','resté','rester','rest'], ['tomber','fallen','e','tombé','tomber','tomb'], ['rentrer','nach Hause gehen','e','rentré','rentrer','rentr'],
+  ['partir','abfahren, weggehen','e','parti','partir','part'], ['sortir','ausgehen','e','sorti','sortir','sort'], ['descendre','hinuntergehen','e','descendu','descendr','descend'],
+  ['aller','gehen, fahren','e','allé','ir','all'], ['venir','kommen','e','venu','viendr','ven'], ['devenir','werden','e','devenu','deviendr','deven'],
+  ['être','sein','a','été','ser','ét'], ['avoir','haben','a','eu','aur','av'], ['faire','machen','a','fait','fer','fais'], ['voir','sehen','a','vu','verr','voy'],
+  ['pouvoir','können','a','pu','pourr','pouv'], ['vouloir','wollen','a','voulu','voudr','voul'], ['devoir','müssen','a','dû','devr','dev'], ['savoir','wissen','a','su','saur','sav'],
+  ['prendre','nehmen','a','pris','prendr','pren'], ['mettre','legen, stellen','a','mis','mettr','mett'], ['dire','sagen','a','dit','dir','dis'], ['écrire','schreiben','a','écrit','écrir','écriv'],
+  ['lire','lesen','a','lu','lir','lis'], ['boire','trinken','a','bu','boir','buv'], ['recevoir','bekommen','a','reçu','recevr','recev'], ['courir','rennen','a','couru','courr','cour'],
+  ['pleuvoir','regnen','a','plu','pleuvr','pleuv']
+].map(function(x){ return { inf:x[0], de:x[1], aux:x[2], part:x[3], fut:x[4], imp:x[5] }; });
+function gVerb(inf){ return GV.filter(function(v){ return v.inf === inf; })[0]; }
+var GP = ['je','tu','il','elle','nous','vous','ils','elles'], GPK = { je:0, tu:1, il:2, elle:2, nous:3, vous:4, ils:5, elles:5 };
+var G_FUT = ['ai','as','a','ons','ez','ont'], G_IMP = ['ais','ais','ait','ions','iez','aient'], G_AV = ['ai','as','a','avons','avez','ont'], G_ET = ['suis','es','est','sommes','êtes','sont'],
+  G_AVI = ['avais','avais','avait','avions','aviez','avaient'], G_ETI = ['étais','étais','était','étions','étiez','étaient'], G_ALL = ['vais','vas','va','allons','allez','vont'];
+var ZEITEN = [
+  { id:'futur', name:'futur simple', farbe:'#4cc9ff', bild:'🚀', kurz:'Zukunft: was passieren wird' },
+  { id:'proche', name:'futur proche', farbe:'#5be38f', bild:'⏭️', kurz:'nahe Zukunft: was gleich passiert' },
+  { id:'pc', name:'passé composé', farbe:'#ffb84d', bild:'✅', kurz:'Vergangenheit: einzelne, abgeschlossene Handlung' },
+  { id:'imparfait', name:'imparfait', farbe:'#c3a6ff', bild:'🎞️', kurz:'Vergangenheit: Beschreibung, Gewohnheit, Hintergrund' },
+  { id:'pqp', name:'plus-que-parfait', farbe:'#ff8aa8', bild:'⏪', kurz:'Vorvergangenheit: noch früher' }
+];
+function gZeit(id){ return ZEITEN.filter(function(z){ return z.id === id; })[0]; }
+function gImpForm(st, k){ var e = G_IMP[k]; if (/ç$/.test(st) && e[0] === 'i') st = st.slice(0, -1) + 'c'; if (/ge$/.test(st) && e[0] === 'i') st = st.slice(0, -1); return st + e; }
+function gPart(v, p){
+  var t = v.part; if (v.aux !== 'e') return [t];
+  return { je:[t, t + 'e'], tu:[t, t + 'e'], il:[t], elle:[t + 'e'], nous:[t + 's', t + 'es'], vous:[t, t + 'e', t + 's', t + 'es'], ils:[t + 's'], elles:[t + 'es'] }[p];
+}
+/* alle richtigen Formen (ohne Pronomen), die erste ist die Musterlösung */
+function konj(v, z, p){
+  var k = GPK[p];
+  if (z === 'futur') return [v.fut + G_FUT[k]];
+  if (z === 'proche') return [G_ALL[k] + ' ' + v.inf];
+  if (z === 'imparfait') return [gImpForm(v.imp, k)];
+  var aux = z === 'pc' ? (v.aux === 'e' ? G_ET : G_AV)[k] : (v.aux === 'e' ? G_ETI : G_AVI)[k];
+  return gPart(v, p).map(function(pt){ return aux + ' ' + pt; });
+}
+function gPron(p, form){ return p === 'je' && /^[aeéèêiîoôuh]/i.test(form) ? 'j’' : p + ' '; }
+function gMitPron(p, form){ return gPron(p, form) + form; }
+function gUnregelFut(v){ return v.fut !== v.inf && v.fut !== v.inf.replace(/e$/, ''); }
+function gRegel(v, z, p){
+  var k = GPK[p];
+  if (z === 'futur') return 'Stamm „' + v.fut + '-“ + Endung „-' + G_FUT[k] + '“' + (gUnregelFut(v) ? '. Achtung: ' + v.inf + ' hat einen unregelmäßigen Stamm!' : v.inf !== v.fut ? ' (bei -re fällt das e weg)' : ' (Stamm = Infinitiv)');
+  if (z === 'proche') return 'aller im Präsens („' + G_ALL[k] + '“) + Infinitiv „' + v.inf + '“';
+  if (z === 'imparfait') return v.inf === 'être' ? 'être ist die einzige Ausnahme: Stamm „ét-“ + „-' + G_IMP[k] + '“' : 'nous-Form ohne -ons: „' + v.imp + '-“ + Endung „-' + G_IMP[k] + '“';
+  var hilf = v.aux === 'e' ? 'être' : 'avoir';
+  return hilf + (z === 'pc' ? ' im Präsens' : ' im imparfait') + ' + Partizip „' + v.part + '“' + (v.aux === 'e' ? ' (' + v.inf + ' gehört zu den être-Verben, das Partizip richtet sich nach dem Subjekt)' : '');
+}
+var G_SAETZE = [
+  { s:'Demain, nous ___ (partir) à huit heures.', v:'partir', p:'nous', z:'futur', auch:['proche'], w:'„Demain“ zeigt die Zukunft. Feste Pläne → futur simple (futur proche ginge auch).' },
+  { s:'Hier, Paul ___ (regarder) un film.', v:'regarder', p:'il', z:'pc', w:'„Hier“ + eine einzelne, abgeschlossene Handlung → passé composé.' },
+  { s:'Quand j’étais petit, je ___ (jouer) tous les jours au foot.', v:'jouer', p:'je', z:'imparfait', w:'„tous les jours“ in der Vergangenheit = Gewohnheit → imparfait.' },
+  { s:'Quand nous sommes arrivés, le film ___ (commencer).', v:'commencer', p:'il', z:'pqp', w:'Der Film hatte schon VOR unserer Ankunft begonnen → plus-que-parfait.' },
+  { s:'Regarde les nuages ! Il ___ (pleuvoir).', v:'pleuvoir', p:'il', z:'proche', auch:['futur'], w:'Es passiert gleich, man sieht es schon kommen → futur proche.' },
+  { s:'Dans dix ans, je ___ (être) médecin.', v:'être', p:'je', z:'futur', auch:['proche'], w:'„Dans dix ans“ = ferne Zukunft → futur simple. être hat den Stamm „ser-“.' },
+  { s:'Si tu travailles bien, tu ___ (avoir) une bonne note.', v:'avoir', p:'tu', z:'futur', auch:['proche'], w:'si + présent → im Hauptsatz futur simple. avoir hat den Stamm „aur-“.' },
+  { s:'Autrefois, mes grands-parents ___ (habiter) à Lyon.', v:'habiter', p:'ils', z:'imparfait', w:'„Autrefois“ (früher), ein Zustand über längere Zeit → imparfait.' },
+  { s:'Samedi dernier, Léa ___ (aller) à la piscine.', v:'aller', p:'elle', z:'pc', w:'„Samedi dernier“ + einmalige Handlung → passé composé. aller geht mit être, deshalb „allée“.' },
+  { s:'Il ___ (faire) beau et les oiseaux chantaient.', v:'faire', p:'il', z:'imparfait', w:'Wetter und Beschreibung in der Vergangenheit → imparfait.' },
+  { s:'Je lisais un livre quand soudain, le téléphone ___ (sonner).', v:'sonner', p:'il', z:'pc', w:'„soudain“: eine neue Handlung unterbricht → passé composé.' },
+  { s:'Max n’a pas pu entrer parce qu’il ___ (oublier) sa clé.', v:'oublier', p:'il', z:'pqp', w:'Das Vergessen passierte vorher, vor dem „nicht reinkommen“ → plus-que-parfait.' },
+  { s:'Quand je ___ (être) grand, je serai pilote.', v:'être', p:'je', z:'futur', w:'Nach „quand“ steht im Französischen das futur, wenn es um die Zukunft geht (im Deutschen nicht!).' },
+  { s:'L’année prochaine, mes parents ___ (acheter) une nouvelle voiture.', v:'acheter', p:'ils', z:'futur', auch:['proche'], w:'„L’année prochaine“ → futur simple. Achtung Akzent: achèteront.' },
+  { s:'Quand j’avais dix ans, nous ___ (manger) tous les dimanches chez ma grand-mère.', v:'manger', p:'nous', z:'imparfait', w:'„tous les dimanches“ = Gewohnheit in der Vergangenheit → imparfait.' },
+  { s:'Hier soir, vous ___ (finir) vos devoirs à neuf heures.', v:'finir', p:'vous', z:'pc', w:'„Hier soir“ + abgeschlossene Handlung → passé composé.' },
+  { s:'Attention, tu ___ (tomber) !', v:'tomber', p:'tu', z:'proche', auch:['futur'], w:'Das passiert gleich → futur proche.' },
+  { s:'Je te ___ (téléphoner) demain, promis !', v:'téléphoner', p:'je', z:'futur', auch:['proche'], w:'Ein Versprechen für morgen → futur simple.' },
+  { s:'Pendant que je ___ (lire), mon frère regardait la télé.', v:'lire', p:'je', z:'imparfait', w:'„pendant que“: Handlung, die gerade lief → imparfait.' },
+  { s:'Ce matin, les élèves ___ (venir) en bus.', v:'venir', p:'ils', z:'pc', w:'„Ce matin“ + einmalige Handlung → passé composé. venir geht mit être.' },
+  { s:'Elle était triste parce que son ami ___ (partir).', v:'partir', p:'il', z:'pqp', w:'Der Freund war schon VORHER weggegangen → plus-que-parfait.' },
+  { s:'Ce soir, je ___ (faire) mes devoirs, puis je vais regarder un film.', v:'faire', p:'je', z:'proche', auch:['futur'], w:'Ein fester Plan für heute Abend → futur proche.' },
+  { s:'Un jour, nous ___ (voir) la tour Eiffel.', v:'voir', p:'nous', z:'futur', auch:['proche'], w:'„Un jour“ in der Zukunft → futur simple. voir hat den Stamm „verr-“.' },
+  { s:'En 2010, mon père ___ (avoir) les cheveux longs.', v:'avoir', p:'il', z:'imparfait', w:'Aussehen beschreiben in der Vergangenheit → imparfait.' },
+  { s:'Nous mangions quand Léa ___ (arriver).', v:'arriver', p:'elle', z:'pc', w:'Léa kommt in eine laufende Situation hinein → passé composé. arriver geht mit être.' },
+  { s:'S’il fait beau demain, nous ___ (aller) à la plage.', v:'aller', p:'nous', z:'futur', auch:['proche'], w:'si + présent → futur simple. aller hat den Stamm „ir-“.' },
+  { s:'Tu ___ (pouvoir) venir à ma fête samedi prochain ?', v:'pouvoir', p:'tu', z:'futur', auch:['proche'], w:'„samedi prochain“ → futur simple. pouvoir hat den Stamm „pourr-“.' },
+  { s:'Plus tard, elles ___ (devenir) actrices.', v:'devenir', p:'elles', z:'futur', auch:['proche'], w:'„Plus tard“ → futur simple. devenir hat den Stamm „deviendr-“.' }
+];
+var GU = null, gZeitId = 'futur';
+function gramKarte(){ return !englisch() && !klasse6(); }
+function gZufall(a){ return a[Math.floor(Math.random() * a.length)]; }
+function gFormItem(z, schwer){
+  var pool = GV.filter(function(v){ return v.inf !== 'pleuvoir'; });
+  if (schwer) pool = pool.filter(function(v){ return z === 'futur' ? gUnregelFut(v) : z === 'pc' || z === 'pqp' ? (v.aux === 'e' || !/[éiu]$/.test(v.part) || ['être','avoir','faire','prendre','mettre','dire','écrire','lire','voir','boire','pouvoir','vouloir','devoir','savoir','recevoir','courir'].indexOf(v.inf) >= 0) : true; });
+  var v = gZufall(pool), p = gZufall(GP);
+  return { art:'form', v:v, z:z, p:p, loes:konj(v, z, p) };
+}
+function gWelcheItem(sz){
+  var v = gVerb(sz.v), opts = [{ t:konj(v, sz.z, sz.p)[0], z:sz.z }], verboten = [sz.z].concat(sz.auch || []);
+  shuffle(['futur','proche','pc','imparfait','pqp'].filter(function(z){ return verboten.indexOf(z) < 0; })).slice(0, 3).forEach(function(z){ opts.push({ t:konj(v, z, sz.p)[0], z:z }); });
+  return { art:'welche', sz:sz, v:v, z:sz.z, p:sz.p, opts:shuffle(opts) };
+}
+function gErkennenItem(){
+  var v = gZufall(GV.filter(function(x){ return ['être','avoir','aller','pleuvoir'].indexOf(x.inf) < 0; })), z = gZufall(['futur','proche','pc','imparfait','pqp']), p = gZufall(GP);
+  return { art:'erkennen', v:v, z:z, p:p, text:gMitPron(p, konj(v, z, p)[0]) };
+}
+function guStart(typ, z){
+  var items = [], titel;
+  if (typ === 'formen'){ var zs = z ? [z] : ['futur','proche','pc','imparfait','pqp']; for (var i = 0; i < 12; i++) items.push(gFormItem(zs[i % zs.length], i % 2 === 1)); items = z ? items : shuffle(items); titel = z ? 'Formen: ' + gZeit(z).name : 'Formen: alle Zeiten'; }
+  else if (typ === 'welche'){ items = shuffle(G_SAETZE.slice()).slice(0, 10).map(gWelcheItem); titel = 'Welche Zeit passt?'; }
+  else if (typ === 'erkennen'){ for (var j = 0; j < 10; j++) items.push(gErkennenItem()); titel = 'Zeiten erkennen'; }
+  else { // Kurzarbeit-Check futur simple
+    for (var a = 0; a < 12; a++) items.push(gFormItem('futur', a % 2 === 0));
+    shuffle(G_SAETZE.filter(function(x){ return x.z === 'futur' || x.z === 'proche'; })).slice(0, 5).forEach(function(x){ items.push(gWelcheItem(x)); });
+    for (var e = 0; e < 3; e++) items.push(gErkennenItem());
+    items = shuffle(items); titel = 'Kurzarbeit-Check: futur simple';
+  }
+  GU = { typ:typ, z:z || '', titel:titel, items:items, i:0, punkte:0, antwort:null, fehler:[], fertig:false };
+  go('gueb');
+}
+function guPruefen(eingabe, wahl){
+  var it = GU.items[GU.i]; if (GU.antwort) return;
+  var ok, r = 'no';
+  if (it.art === 'form'){
+    var t = String(eingabe || '').trim().replace(/^(je |j[’']|tu |il |elle |on |nous |vous |ils |elles )/i, '');
+    if (!t){ var f = $('#antwort'); if (f) f.focus(); return; }
+    r = check(t, it.loes); ok = r === 'ok' || r === 'acc';
+    GU.antwort = { ok:ok, r:r, eingabe:t };
+  } else if (it.art === 'welche'){ ok = it.opts[wahl].z === it.z; GU.antwort = { ok:ok, wahl:wahl }; r = ok ? 'ok' : 'no'; }
+  else { ok = wahl === it.z; GU.antwort = { ok:ok, wahl:wahl }; r = ok ? 'ok' : 'no'; }
+  GU.punkte += r === 'ok' ? 1 : r === 'acc' ? .5 : 0;
+  if (!ok || r === 'acc') GU.fehler.push(it);
+  spTon(ok ? 'treffer' : 'daneben');
+  S.gram = S.gram || {}; S.gram.zeiten = S.gram.zeiten || {}; S.gram.zeiten[it.z] = (S.gram.zeiten[it.z] || 0) + (ok ? 1 : 0); speichern();
+  render();
+}
+function guWeiter(){
+  GU.i++; GU.antwort = null;
+  if (GU.i >= GU.items.length){
+    GU.fertig = true; var q = GU.punkte / GU.items.length;
+    S.gram = S.gram || {}; S.gram.best = S.gram.best || {}; var key = GU.typ + (GU.z ? ':' + GU.z : '');
+    GU.neuBest = Math.round(q * 100) > (S.gram.best[key] || 0); if (GU.neuBest) S.gram.best[key] = Math.round(q * 100); speichern();
+    if (q >= .8) konfetti();
+  }
+  render(); window.scrollTo(0, 0);
+}
+function gZeitBadge(z){ var Z = gZeit(z); return '<span class="gz-badge" style="--zf:' + Z.farbe + '">' + Z.bild + ' ' + Z.name + '</span>'; }
+function rGueb(){
+  if (!GU){ go('gram'); return; }
+  if (GU.fertig){
+    var q = GU.punkte / GU.items.length, note = noteFuer(q), test = GU.typ === 'test';
+    main.innerHTML = '<section class="karte seyes ende rein">' + (test ? '<div class="note' + (note <= 2 ? ' gut' : '') + '"><b>' + note + '</b><div><h1>' + String(GU.punkte).replace('.', ',') + ' von ' + GU.items.length + ' Punkten</h1><p>Die Note ist ein Richtwert.</p></div></div>' :
+        '<h1>' + String(GU.punkte).replace('.', ',') + ' von ' + GU.items.length + ' richtig</h1>') + (GU.neuBest && q >= .5 ? '<p class="gz-best">Neuer Bestwert! 🎉</p>' : '') +
+      (GU.fehler.length ? '<h2 style="margin-top:6px">Das solltest du dir noch einmal anschauen</h2><div class="gz-fehler">' + GU.fehler.map(function(it){
+        var loes = it.art === 'erkennen' ? it.text + ' → ' + gZeit(it.z).name : gMitPron(it.p, konj(it.v, it.z, it.p)[0]);
+        return '<div><span lang="fr"><b>' + esc(loes) + '</b></span><small>' + esc(it.v.inf + ' (' + it.v.de + ') · ' + gZeit(it.z).name + ' · ' + gRegel(it.v, it.z, it.p)) + '</small></div>'; }).join('') + '</div>' : '<p>Alles richtig, super!</p>') +
+      '<div class="aktionen"><button type="button" class="btn prim" data-act="gu-start" data-w="' + GU.typ + '" data-z="' + GU.z + '">Nochmal üben</button><button type="button" class="btn" data-act="go" data-w="gram">Zur Grammatik</button></div></section>';
+    return;
+  }
+  var it = GU.items[GU.i], A = GU.antwort, h = '<div class="fortschritt"><i style="width:' + (GU.i / GU.items.length * 100) + '%"></i></div>';
+  h += '<section class="karte seyes rein gz-aufgabe"><div class="eyebrow"><span>Aufgabe ' + (GU.i + 1) + ' von ' + GU.items.length + '</span>' + (it.art !== 'erkennen' ? gZeitBadge(it.z) : '') + '</div>';
+  if (it.art === 'form'){
+    h += '<p class="gz-auftrag">Setze <b lang="fr">' + esc(it.v.inf) + '</b> <span class="gz-de">(' + esc(it.v.de) + ')</span> ins <b>' + gZeit(it.z).name + '</b>:</p>' +
+      '<p class="gz-satz" lang="fr">' + esc(gPron(it.p, it.loes[0]).trim() === 'j’' ? 'je / j’' : it.p) + ' <span class="gz-luecke">…</span></p>';
+    if (!A) h += '<form class="eingabe" id="f-gram" autocomplete="off"><input type="text" class="feld" id="antwort" lang="fr" autocapitalize="off" spellcheck="false" placeholder="Form eintippen, z. B. ' + (it.z === 'pc' ? 'ai parlé' : it.z === 'proche' ? 'vais parler' : 'parlerai') + '">' + akzente() +
+      '<div class="aktionen"><button type="button" class="btn" data-act="gu-weiss">Weiß ich nicht</button><button type="submit" class="btn prim">Prüfen</button></div></form>';
+  } else if (it.art === 'welche'){
+    h += '<p class="gz-auftrag">Welche Form passt? Achte auf die Signalwörter.</p><p class="gz-satz" lang="fr">' + esc(it.sz.s).replace('___', '<span class="gz-luecke">' + (A ? esc(konj(it.v, it.z, it.p)[0]) : '…') + '</span>') + '</p>' +
+      '<div class="gz-optionen">' + it.opts.map(function(o, i){ var cls = A ? (o.z === it.z ? ' richtig' : i === A.wahl ? ' falsch' : '') : ''; return '<button type="button" class="opt' + cls + '" data-act="gu-wahl" data-w="' + i + '" lang="fr"' + (A ? ' disabled' : '') + '>' + esc(o.t) + '</button>'; }).join('') + '</div>';
+  } else {
+    h += '<p class="gz-auftrag">In welcher Zeit steht das?</p><p class="gz-satz gross" lang="fr">' + esc(it.text) + '</p><p class="gz-de">(' + esc(it.v.inf + ' = ' + it.v.de) + ')</p>' +
+      '<div class="gz-optionen">' + ZEITEN.map(function(Z){ var cls = A ? (Z.id === it.z ? ' richtig' : Z.id === A.wahl ? ' falsch' : '') : ''; return '<button type="button" class="opt' + cls + '" data-act="gu-wahl" data-w="' + Z.id + '"' + (A ? ' disabled' : '') + '>' + Z.bild + ' ' + Z.name + '</button>'; }).join('') + '</div>';
+  }
+  if (A){
+    var muster = gMitPron(it.p, konj(it.v, it.z, it.p)[0]);
+    h += '<div class="urteil"><p class="stempel ' + (A.r === 'acc' ? 'fast' : A.ok ? 'ok' : 'nein') + '" lang="fr">' + (A.r === 'acc' ? 'Presque !' : A.ok ? 'Très bien !' : 'À revoir') + '</p>' +
+      (it.art === 'form' ? '<p class="erkl">' + (A.r === 'acc' ? 'Fast richtig, achte auf die Akzente: ' : A.ok ? 'Richtig: ' : 'Richtig wäre: ') + '<b lang="fr">' + esc(muster) + '</b></p>' : '') +
+      '<p class="gz-regel">💡 ' + esc(it.art === 'welche' ? it.sz.w : gZeit(it.z).name + ': ' + gRegel(it.v, it.z, it.p)) + '</p>' +
+      (it.art === 'welche' ? '<p class="gz-regel">So wird es gebildet: ' + esc(gRegel(it.v, it.z, it.p)) + '</p>' : '') +
+      '<div class="aktionen">' + (!A.ok && kiMoeglich() ? '<button type="button" class="btn ki-frag" data-act="gu-ki">' + svg(P.ki, 18) + 'KI fragen: Warum?</button>' : '') + '<button type="button" class="btn prim" id="weiter" data-act="gu-weiter">' + (GU.i + 1 < GU.items.length ? 'Weiter' : 'Auswertung') + '</button></div></div>';
+  }
+  main.innerHTML = h + '</section>';
+  var inp = $('#antwort'); if (inp) setTimeout(function(){ try { inp.focus({ preventScroll:true }); } catch(e){} }, 50);
+}
+/* --- Übersicht --- */
+function rGram(){
+  var best = (S.gram && S.gram.best) || {}, t = best.test;
+  main.innerHTML = '<div class="gram"><div class="kopf"><h1>Grammatik: Die Zeiten</h1><p>Wann benutzt man welche Zeit, und wie bildet man sie? Tippe auf eine Zeit für die Erklärung, oder übe gleich.</p></div>' +
+    '<button type="button" class="gz-kurzarbeit" data-act="gu-start" data-w="test"><span class="gz-k-bild" aria-hidden="true">📝</span><span><b>Kurzarbeit-Check: futur simple</b><span>20 Aufgaben wie in einer Kurzarbeit, mit Note am Ende' + (t != null ? ' · Bestwert ' + t + ' %' : '') + '</span></span></button>' +
+    '<section class="block"><h2>Der Zeitstrahl</h2>' + gZeitstrahl() + '</section>' +
+    '<div class="gz-liste">' + ZEITEN.map(function(Z){ return '<button type="button" class="gz-karte" style="--zf:' + Z.farbe + '" data-act="gz" data-w="' + Z.id + '"><span class="gz-bild" aria-hidden="true">' + Z.bild + '</span><span><b>' + Z.name + '</b><span>' + Z.kurz + '</span></span>' + svg('<path d="m9 6 6 6-6 6"/>', 18) + '</button>'; }).join('') + '</div>' +
+    '<section class="block"><h2>Üben</h2><div class="gz-uebungen">' +
+      '<button type="button" class="opt" data-act="gu-start" data-w="formen"><b>✍️ Formen bilden</b><span>Alle fünf Zeiten gemischt, mit vielen unregelmäßigen Verben' + (best.formen != null ? ' · Bestwert ' + best.formen + ' %' : '') + '</span></button>' +
+      '<button type="button" class="opt" data-act="gu-start" data-w="welche"><b>🎯 Welche Zeit passt?</b><span>Sätze mit Signalwörtern: Wähle die richtige Form' + (best.welche != null ? ' · Bestwert ' + best.welche + ' %' : '') + '</span></button>' +
+      '<button type="button" class="opt" data-act="gu-start" data-w="erkennen"><b>🔍 Zeiten erkennen</b><span>In welcher Zeit steht die Form?' + (best.erkennen != null ? ' · Bestwert ' + best.erkennen + ' %' : '') + '</span></button>' +
+    '</div></section>' +
+    (kiMoeglich() ? '<section class="block"><h2>Noch Fragen?</h2><p class="hinweis">Der KI-Tutor erklärt dir alles noch einmal mit eigenen Beispielen und fragt dich auch ab.</p><div class="aktionen"><button type="button" class="btn" data-act="gz-ki" data-w="Frag mich 6 Formen im futur simple ab, immer nur EINE Aufgabe pro Nachricht (Verb + Person), mit vielen unregelmäßigen Verben (être, avoir, aller, faire, venir, voir, pouvoir …). Sag nach jeder Antwort, ob sie stimmt.">' + svg(P.ki, 18) + 'Frag mich futur simple ab</button><button type="button" class="btn" data-act="gz-ki" data-w="Was ist der Unterschied zwischen passé composé und imparfait? Erklär es mir einfach mit Beispielen.">' + svg(P.ki, 18) + 'passé composé oder imparfait?</button><button type="button" class="btn" data-act="gz-ki" data-w="Wann nehme ich futur simple und wann futur proche? Mit Beispielen.">' + svg(P.ki, 18) + 'futur simple oder futur proche?</button></div></section>' : '') +
+  '</div>';
+}
+function gZeitstrahl(){
+  var punkte = [['pqp', 8, 'oben', 'vorher'], ['pc', 30, 'oben', 'damals'], ['imparfait', 30, 'unten', 'damals'], ['jetzt', 50, 'unten', 'jetzt'], ['proche', 70, 'oben', 'gleich'], ['futur', 90, 'unten', 'später']];
+  return '<div class="zeitstrahl" role="img" aria-label="Zeitstrahl: plus-que-parfait, passé composé und imparfait in der Vergangenheit, jetzt, futur proche und futur simple in der Zukunft"><div class="zs-linie"></div>' +
+    punkte.map(function(x, i){
+      if (x[0] === 'jetzt') return '<div class="zs-punkt unten jetzt" style="left:' + x[1] + '%;--d:' + (i * .12) + 's"><i></i><b>maintenant</b><small>jetzt</small></div>';
+      var Z = gZeit(x[0]);
+      return '<button type="button" class="zs-punkt ' + x[2] + (x[0] === 'imparfait' ? ' ohne-punkt' : '') + '" style="left:' + x[1] + '%;--zf:' + Z.farbe + ';--d:' + (i * .12) + 's" data-act="gz" data-w="' + Z.id + '"><i></i><b>' + Z.name + '</b><small>' + x[3] + '</small></button>'; }).join('') + '</div>';
+}
+/* --- Erklärseiten --- */
+function gTabelle(verben, z){
+  var reihen = [['je', 'je'], ['tu', 'tu'], ['il', 'il/elle'], ['nous', 'nous'], ['vous', 'vous'], ['ils', 'ils/elles']];
+  return '<div class="gz-tabelle-wrap"><table class="gz-tabelle" lang="fr"><thead><tr>' + verben.map(function(inf){ var v = gVerb(inf); return '<th>' + inf + '<small lang="de">' + esc(v.de) + '</small></th>'; }).join('') + '</tr></thead><tbody>' +
+    reihen.map(function(r){ return '<tr>' + verben.map(function(inf){
+      var v = gVerb(inf), f = konj(v, z, r[0])[0];
+      var pron = r[0] === 'il' ? 'il/elle ' : r[0] === 'ils' ? 'ils/elles ' : gPron(r[0], f);
+      var form = esc(f);
+      if (z === 'futur'){ var st = v.fut; form = esc(st) + '<b>' + esc(f.slice(st.length)) + '</b>'; }
+      else if (z === 'imparfait'){ var e = G_IMP[GPK[r[0]]]; form = esc(f.slice(0, f.length - e.length)) + '<b>' + e + '</b>'; }
+      else if (z === 'proche'){ form = '<b>' + esc(f.split(' ')[0]) + '</b> ' + esc(v.inf); }
+      else { var teile = f.split(' '), pt = v.part + (v.aux === 'e' ? (r[0] === 'nous' || r[0] === 'vous' || r[0] === 'ils' ? '(e)s' : '(e)') : ''); form = '<b>' + esc(teile[0]) + '</b> ' + esc(pt); }
+      return '<td><span class="gz-pron">' + esc(pron) + '</span>' + form + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+}
+var G_SEITEN = {
+  futur: {
+    wann:['<b>Zukunft</b>: Was passieren wird, besonders wenn es weiter weg ist. Vorhersagen, Pläne, Versprechen.<span class="bsp" lang="fr">Demain, il fera beau. <i lang="de">Morgen wird es schön.</i></span>',
+      '<b>Bedingungssatz</b>: si + présent, im Hauptsatz futur simple.<span class="bsp" lang="fr">Si tu viens, nous irons au cinéma. <i lang="de">Wenn du kommst, gehen wir ins Kino.</i></span>',
+      '<b>Nach quand</b> steht das futur, wenn es um die Zukunft geht. Im Deutschen nimmt man hier Präsens!<span class="bsp" lang="fr">Quand je serai grand, je serai pilote. <i lang="de">Wenn ich groß bin, werde ich Pilot.</i></span>'],
+    signal:['demain','après-demain','la semaine prochaine','l’année prochaine','dans dix ans','un jour','plus tard','bientôt','quand + futur','si … → futur'],
+    bildung:'<p>Infinitiv + Endung. Bei Verben auf <b>-re</b> fällt das e weg.</p><div class="gz-formel"><span>Infinitiv</span>+<span>-ai, -as, -a, -ons, -ez, -ont</span></div><p class="gz-merk">🧠 <b>Merkhilfe:</b> Die Endungen sind fast wie <i lang="fr">avoir</i> im Präsens: j’<b>ai</b>, tu <b>as</b>, il <b>a</b>, nous (av)<b>ons</b>, vous (av)<b>ez</b>, ils <b>ont</b>.</p>',
+    tabelle:['parler','finir','prendre'],
+    extra:'<h3>Unregelmäßige Stämme: auswendig lernen!</h3><p>Die Endungen bleiben immer gleich, nur der Stamm ändert sich:</p><div class="gz-staemme" lang="fr">' +
+      [['être','ser-','je serai'],['avoir','aur-','j’aurai'],['aller','ir-','j’irai'],['faire','fer-','je ferai'],['venir','viendr-','je viendrai'],['devenir','deviendr-','je deviendrai'],['voir','verr-','je verrai'],['envoyer','enverr-','j’enverrai'],['pouvoir','pourr-','je pourrai'],['vouloir','voudr-','je voudrai'],['devoir','devr-','je devrai'],['savoir','saur-','je saurai'],['recevoir','recevr-','je recevrai'],['courir','courr-','je courrai'],['falloir','faudr-','il faudra'],['pleuvoir','pleuvr-','il pleuvra']].map(function(x){ return '<span><b>' + x[0] + '</b> → ' + x[1] + '<small>' + x[2] + '</small></span>'; }).join('') + '</div>' +
+      '<p>Achtung Rechtschreibung: <span lang="fr">acheter → j’<b>achè</b>terai, appeler → j’appe<b>ll</b>erai</span>.</p>',
+    fehler:['Nicht mischen: <s lang="fr">je vais irai</s> → <span lang="fr">j’irai</span> oder <span lang="fr">je vais aller</span>','Bei -re das e weglassen: <span lang="fr">prendre → je prendrai</span> (nicht <s lang="fr">prenderai</s>)','<span lang="fr">nous serons</span>, <span lang="fr">ils feront</span>, <span lang="fr">vous aurez</span>: Stamm UND Endung prüfen'],
+    vergleich:'<b>futur simple oder futur proche?</b> Das futur proche (<i lang="fr">je vais partir</i>) nimmt man für das, was gleich oder ganz sicher bald passiert. Das futur simple (<i lang="fr">je partirai</i>) klingt ferner und offizieller: Pläne, Vorhersagen, Versprechen, und immer nach <i lang="fr">si</i> und <i lang="fr">quand</i> in der Zukunft.'
+  },
+  proche: {
+    wann:['Was <b>gleich</b> passiert oder ganz sicher bald.<span class="bsp" lang="fr">Attention, tu vas tomber ! <i lang="de">Pass auf, du fällst gleich!</i></span>',
+      'Was man <b>fest vorhat</b>.<span class="bsp" lang="fr">Ce soir, je vais faire mes devoirs. <i lang="de">Heute Abend mache ich meine Hausaufgaben.</i></span>',
+      'Im gesprochenen Französisch ist es sehr häufig.'],
+    signal:['tout de suite','ce soir','cet après-midi','bientôt','dans cinq minutes','Regarde !','Attention !'],
+    bildung:'<p><i lang="fr">aller</i> im Präsens + Infinitiv.</p><div class="gz-formel"><span>vais, vas, va, allons, allez, vont</span>+<span>Infinitiv</span></div><p class="gz-merk">🧠 Wie im Englischen „I’m going to …“.</p>',
+    tabelle:['regarder','partir'],
+    extra:'<h3>Verneinung und Pronomen</h3><p><b>ne … pas</b> steht um <i lang="fr">aller</i>: <span lang="fr">Je <b>ne</b> vais <b>pas</b> sortir.</span></p><p>Pronomen stehen vor dem Infinitiv: <span lang="fr">Je vais <b>le</b> faire. Tu vas <b>lui</b> téléphoner ?</span></p>',
+    fehler:['Nicht <s lang="fr">je vais aller irai</s>: nur aller + Infinitiv','Das zweite Verb bleibt im Infinitiv: <span lang="fr">nous allons manger</span> (nicht <s lang="fr">mangeons</s>)'],
+    vergleich:'<b>futur proche oder futur simple?</b> Gleich, sicher, geplant → futur proche. Weiter weg, Vorhersage, nach si/quand → futur simple.'
+  },
+  pc: {
+    wann:['Eine <b>einzelne, abgeschlossene Handlung</b> in der Vergangenheit.<span class="bsp" lang="fr">Hier, j’ai regardé un film. <i lang="de">Gestern habe ich einen Film angeschaut.</i></span>',
+      'Handlungen <b>nacheinander</b>: erst …, dann …<span class="bsp" lang="fr">Il est entré, il a pris son sac et il est parti.</span>',
+      'Etwas passiert <b>plötzlich</b> und unterbricht eine laufende Handlung.<span class="bsp" lang="fr">Je dormais quand le téléphone a sonné.</span>'],
+    signal:['hier','avant-hier','samedi dernier','la semaine dernière','l’année dernière','un jour','soudain','tout à coup','d’abord … ensuite … enfin','une fois'],
+    bildung:'<p><i lang="fr">avoir</i> oder <i lang="fr">être</i> im Präsens + participe passé.</p><div class="gz-formel"><span>ai, as, a … / suis, es, est …</span>+<span>Partizip</span></div><p>Partizip: <span lang="fr">-er → <b>-é</b> (parl<b>é</b>), -ir → <b>-i</b> (fin<b>i</b>), -re → <b>-u</b> (attend<b>u</b>)</span></p>',
+    tabelle:['parler','aller'],
+    extra:'<h3>Mit être: die être-Verben</h3><p>Fast alle Verben der Bewegung oder Veränderung, dazu alle reflexiven Verben:</p><div class="gz-staemme" lang="fr">' + ['aller','venir','arriver','partir','entrer','sortir','monter','descendre','naître','mourir','rester','tomber','retourner','rentrer','revenir','devenir','passer (par)','se lever …'].map(function(x){ return '<span><b>' + x + '</b></span>'; }).join('') + '</div>' +
+      '<p class="gz-merk">🧠 Bei <b>être</b> richtet sich das Partizip nach dem Subjekt: <span lang="fr">elle est allé<b>e</b>, ils sont allé<b>s</b>, elles sont allé<b>es</b></span>.</p>' +
+      '<h3>Unregelmäßige Partizipien</h3><div class="gz-staemme" lang="fr">' + [['être','été'],['avoir','eu'],['faire','fait'],['prendre','pris'],['mettre','mis'],['dire','dit'],['écrire','écrit'],['lire','lu'],['voir','vu'],['boire','bu'],['pouvoir','pu'],['vouloir','voulu'],['devoir','dû'],['savoir','su'],['recevoir','reçu'],['venir','venu'],['courir','couru'],['ouvrir','ouvert'],['naître','né'],['mourir','mort']].map(function(x){ return '<span><b>' + x[0] + '</b> → ' + x[1] + '</span>'; }).join('') + '</div>' +
+      '<p>Verneinung um das Hilfsverb: <span lang="fr">Je <b>n’</b>ai <b>pas</b> mangé. Elle <b>n’</b>est <b>pas</b> venue.</span></p>',
+    fehler:['être-Verben nicht mit avoir: <span lang="fr">je suis allé</span> (nicht <s lang="fr">j’ai allé</s>)','Angleichung bei être nicht vergessen: <span lang="fr">elles sont parties</span>'],
+    vergleich:'<b>passé composé oder imparfait?</b> Stell dir eine Theaterbühne vor: Das imparfait ist die <b>Kulisse</b> (wie es war, was gerade lief), das passé composé ist die <b>Aktion</b> (was passiert ist).<span class="bsp" lang="fr">Il pleuvait (Kulisse) quand Léa est arrivée (Aktion).</span>'
+  },
+  imparfait: {
+    wann:['<b>Beschreibungen</b> in der Vergangenheit: Wetter, Personen, Orte, Gefühle.<span class="bsp" lang="fr">Il faisait beau. Elle était contente. <i lang="de">Es war schön. Sie war zufrieden.</i></span>',
+      '<b>Gewohnheiten</b>, Dinge, die sich wiederholt haben.<span class="bsp" lang="fr">Quand j’étais petit, je jouais tous les jours au foot.</span>',
+      '<b>Hintergrund</b>: was gerade lief, als etwas passierte.<span class="bsp" lang="fr">Je regardais la télé quand le téléphone a sonné.</span>'],
+    signal:['autrefois','d’habitude','souvent','toujours','tous les jours','chaque été','le lundi','pendant que','quand j’étais petit(e)'],
+    bildung:'<p>Nimm die <b>nous-Form im Präsens</b>, streiche <b>-ons</b> und hänge die Endungen an.</p><div class="gz-formel"><span>nous parl<s>ons</s></span>+<span>-ais, -ais, -ait, -ions, -iez, -aient</span></div><p lang="fr">nous finiss<s>ons</s> → je finissais · nous fais<s>ons</s> → je faisais · nous pren<s>ons</s> → je prenais</p><p class="gz-merk">🧠 Einzige Ausnahme: <b lang="fr">être → j’étais</b>.</p>',
+    tabelle:['parler','finir','être'],
+    extra:'<h3>Rechtschreibung</h3><p lang="fr">manger → je mang<b>e</b>ais, aber nous mangions · commencer → je commen<b>ç</b>ais, aber nous commencions</p>',
+    fehler:['Die Endung von ils: <span lang="fr">-aient</span> (man hört sie wie -ais)','Nicht vom Infinitiv ausgehen: <span lang="fr">faire → je faisais</span> (nicht <s lang="fr">je fairais</s>)'],
+    vergleich:'<b>imparfait oder passé composé?</b> Wie war es, was lief gerade, was war normal → imparfait. Was ist passiert, einmal, plötzlich → passé composé.'
+  },
+  pqp: {
+    wann:['Etwas ist <b>noch vor</b> einer anderen Handlung in der Vergangenheit passiert (Vorvergangenheit, wie „hatte gemacht“ oder „war gegangen“).<span class="bsp" lang="fr">Quand nous sommes arrivés, le film avait déjà commencé. <i lang="de">Als wir ankamen, hatte der Film schon angefangen.</i></span>',
+      '<b>Gründe</b>, die weiter zurückliegen.<span class="bsp" lang="fr">Il était fatigué parce qu’il avait mal dormi.</span>'],
+    signal:['déjà','avant','parce que …','quand … (es war schon passiert)','ne … jamais auparavant'],
+    bildung:'<p><i lang="fr">avoir</i> oder <i lang="fr">être</i> im <b>imparfait</b> + participe passé.</p><div class="gz-formel"><span>avais, avais, avait … / étais, étais, était …</span>+<span>Partizip</span></div><p class="gz-merk">🧠 Wie das passé composé, nur steht das Hilfsverb im imparfait. Gleiche être-Verben, gleiche Partizipien, gleiche Angleichung.</p>',
+    tabelle:['parler','partir'],
+    extra:'',
+    fehler:['Hilfsverb im imparfait: <span lang="fr">j’avais</span>, nicht <s lang="fr">j’ai</s>','être-Verben: <span lang="fr">elle était partie</span>'],
+    vergleich:'Erst das plus-que-parfait (früher), dann das passé composé (später): <span class="bsp" lang="fr">J’avais oublié mes clés, alors je suis rentré.</span>'
+  }
+};
+function rGzeit(){
+  var Z = gZeit(gZeitId), T = G_SEITEN[gZeitId];
+  main.innerHTML = '<div class="gz-seite" style="--zf:' + Z.farbe + '"><div class="gz-kopf"><span class="gz-gross" aria-hidden="true">' + Z.bild + '</span><div><h1 lang="fr">' + Z.name + '</h1><p>' + Z.kurz + '</p></div></div>' +
+    '<section class="block"><h2>Wann benutzt man das?</h2><ul class="gz-wann">' + T.wann.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+      '<div class="gz-signal"><span class="eyebrow">Signalwörter</span><div>' + T.signal.map(function(x){ return '<span lang="fr">' + x + '</span>'; }).join('') + '</div></div></section>' +
+    '<section class="block"><h2>So bildest du es</h2>' + T.bildung + gTabelle(T.tabelle, gZeitId) + T.extra + '</section>' +
+    '<section class="block gz-vergleich"><p>' + T.vergleich + '</p></section>' +
+    '<section class="block"><h2>Typische Fehler</h2><ul class="gz-fehlerliste">' + T.fehler.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul></section>' +
+    '<div class="aktionen gz-los"><button type="button" class="btn prim gross" data-act="gu-start" data-w="formen" data-z="' + gZeitId + '">✍️ ' + Z.name + ' üben</button>' +
+      '</div>' + (kiMoeglich() ? '<section class="block gz-ki"><h2>' + svg(P.ki, 20) + ' Frag den KI-Tutor</h2><p class="hinweis">Er erklärt dir das ' + Z.name + ' weiter, mit eigenen Beispielen. Du kannst ihm danach auch eigene Fragen stellen.</p><div class="gz-ki-fragen">' +
+        [['Erklär es mir einfacher', 'Erklär mir das ' + Z.name + ' noch einmal ganz einfach, wie für jemanden, der es zum ersten Mal hört. Mit 3 kurzen Beispielsätzen und Übersetzung.'],
+         ['Mehr Beispiele', 'Gib mir 6 neue Beispielsätze im ' + Z.name + ' mit Alltagsthemen (Schule, Freunde, Freizeit), jeweils mit deutscher Übersetzung. Markiere die Verbform.'],
+         ['Frag mich ab', 'Frag mich 5 Formen im ' + Z.name + ' ab, immer nur EINE Aufgabe pro Nachricht (Verb + Person). Sag mir nach meiner Antwort, ob sie stimmt, und erkläre kurz Fehler. Mische regelmäßige und unregelmäßige Verben.'],
+         ['Eselsbrücke', 'Gib mir eine gute Eselsbrücke, wie ich mir die Bildung und den Gebrauch vom ' + Z.name + ' merken kann.'],
+         [gZeitId === 'futur' || gZeitId === 'proche' ? 'futur simple oder futur proche?' : 'passé composé oder imparfait?', gZeitId === 'futur' || gZeitId === 'proche' ? 'Wann nehme ich futur simple und wann futur proche? Erklär es einfach mit Beispielen.' : 'Was ist der Unterschied zwischen passé composé, imparfait und plus-que-parfait? Erklär es einfach mit einer kleinen Geschichte als Beispiel.']].map(function(x){
+          return '<button type="button" class="ki-chip" data-act="gz-ki" data-w="' + esc(x[1]) + '">' + esc(x[0]) + '</button>'; }).join('') + '</div></section>' : '') + '</div>';
+}
+function guKiFrage(){
+  var it = GU.items[GU.i], A = GU.antwort || {}, Z = gZeit(it.z), muster = gMitPron(it.p, konj(it.v, it.z, it.p)[0]);
+  if (it.art === 'form') return 'Ich sollte «' + it.v.inf + '» (' + it.v.de + ') ins ' + Z.name + ' setzen, Person «' + it.p + '». Ich habe ' + (A.eingabe ? '«' + A.eingabe + '»' : 'nichts') + ' geschrieben, richtig ist «' + muster + '». Erklär mir kurz, wie man diese Form bildet und wie ich sie mir merken kann. Gib mir danach 3 ähnliche Formen zum Üben (mit Lösung am Ende).';
+  if (it.art === 'welche') return 'Im Satz «' + it.sz.s.replace(/\s*\([^)]*\)/, '').replace('___', konj(it.v, it.z, it.p)[0]) + '» ist «' + konj(it.v, it.z, it.p)[0] + '» (' + Z.name + ') richtig. Ich hatte «' + it.opts[A.wahl].t + '» (' + gZeit(it.opts[A.wahl].z).name + ') gewählt. Warum ist das ' + Z.name + ' hier richtig und meine Wahl nicht? Woran erkenne ich das im Satz?';
+  return 'Warum steht «' + it.text + '» im ' + Z.name + '? Ich dachte, es ist ' + (gZeit(A.wahl) ? gZeit(A.wahl).name : 'eine andere Zeit') + '. Woran erkenne ich die Zeit an der Form?';
+}
+function gramKlick(act, w, b){
+  switch (act){
+    case 'gz': gZeitId = w; go('gzeit'); return true;
+    case 'gu-start': guStart(w, b.getAttribute('data-z') || ''); return true;
+    case 'gu-wahl': guPruefen(null, GU.items[GU.i].art === 'welche' ? +w : w); return true;
+    case 'gu-weiss': GU.antwort = { ok:false, r:'no', eingabe:'' }; GU.fehler.push(GU.items[GU.i]); spTon('daneben'); render(); return true;
+    case 'gu-weiter': guWeiter(); return true;
+    case 'gz-ki': kiOeffnen(w, view); return true;
+    case 'gu-ki': kiOeffnen(guKiFrage(), 'gueb'); return true;
+  }
+  return false;
+}
 
 /* ---------- Spiele-Arcade ---------- */
 var SPIELE = [
@@ -3002,7 +3407,7 @@ function txKlick(act, w, b){
 /* ----- KI-Lernhelfer ----- */
 var KIURL = 'https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.86/+esm';
 var KISERVER = 'https://vokabel-ki.hallosuperbs.workers.dev';
-var STAND = '8e07424a0b';
+var STAND = '2a62a93912';
 /* Neue Version da? Safari und GitHub Pages halten alte Seiten sonst eine Weile im Zwischenspeicher. */
 function standPruefen(){
   if (!STAND || imClaude() || !/^https?:$/.test(location.protocol)) return;
@@ -3040,6 +3445,10 @@ function kiWorte(n){
 }
 function kurzDe(de){ return de.replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim(); }
 var GRAMMATIK = [
+  { k:/passé composé.*imparfait|imparfait.*passé composé|unterschied.*vergangen|vergangenheit.*unterschied/, t:'passé composé oder imparfait:\nimparfait = Kulisse/Hintergrund: Beschreibung (Wetter, Aussehen, Gefühle), Gewohnheiten (tous les jours, souvent, d’habitude, autrefois), was gerade lief (pendant que).\npassé composé = Aktion: einzelne abgeschlossene Handlung (hier, samedi dernier), Handlungen nacheinander, plötzliches Ereignis (soudain, tout à coup).\nBeispiel: Il pleuvait (Hintergrund) quand Léa est arrivée (Aktion).' },
+  { k:/imparfait|früher|gewohnheit|autrefois/, t:'imparfait:\nBildung: nous-Form im Präsens ohne -ons + -ais, -ais, -ait, -ions, -iez, -aient (nous finissons → je finissais, nous faisons → je faisais). Einzige Ausnahme: être → j’étais.\nRechtschreibung: je mangeais / nous mangions, je commençais / nous commencions.\nGebrauch: Beschreibungen, Gewohnheiten, Hintergrund in der Vergangenheit.' },
+  { k:/plus-que-parfait|vorvergangenheit|hatte .*(ge|t)\b|war .*gegangen|\bavai(s|t|ent)\b \w+|\bétai(s|t|ent)\b \w+/, t:'plus-que-parfait (Vorvergangenheit):\nBildung: avoir oder être im imparfait + participe passé (j’avais mangé, elle était partie). Gleiche être-Verben und Angleichung wie beim passé composé.\nGebrauch: etwas geschah noch vor einer anderen vergangenen Handlung: Quand nous sommes arrivés, le film avait déjà commencé.' },
+  { k:/futur proche|nahe zukunft|aller \+ inf|\b(vais|vas|va|allons|allez|vont) \w+(er|ir|re)\b/, t:'futur proche:\nBildung: aller im Präsens (vais, vas, va, allons, allez, vont) + Infinitiv: je vais manger.\nVerneinung um aller: je ne vais pas sortir. Pronomen vor den Infinitiv: je vais le faire.\nGebrauch: was gleich oder sicher bald passiert, feste Pläne (ce soir, tout de suite). futur simple dagegen: weiter weg, Vorhersagen, Versprechen, nach si (+ présent) und nach quand in der Zukunft.' },
   { k:/\b(y|en)\b.*\b(y|en)\b|pronom.*\b(y|en)\b|\b(y|en)\b.*pronom|«\s*(y|en)\s*»|j'y|j'en/, t:'Pronomen «y» und «en»:\n«y» ersetzt eine Ortsangabe mit à/en/dans/chez/sur (Tu vas à Genève ? – Oui, j\'y vais.) oder eine Ergänzung mit à + Sache (Je pense à l\'examen. → J\'y pense.).\n«en» ersetzt eine Ergänzung mit de (Il revient de Paris. → Il en revient. / Elle parle de son voyage. → Elle en parle.) und Mengen mit Teilungsartikel (Tu veux du pain ? – Oui, j\'en veux. / J\'en ai deux. / J\'en ai beaucoup.).\nStellung: vor dem konjugierten Verb, im passé composé vor dem Hilfsverb (J\'y suis allé. J\'en ai mangé.). Beim bejahten Imperativ dahinter: Vas-y ! Prends-en ! Beide zusammen: «y» vor «en» (Il y en a.).' },
   { k:/futur|zukunft|werde|wird .*(machen|sein)|ser(ai|as|a|ons|ez|ont)\b|aur(ai|as|a)\b|fer(ai|as|a)\b|ir(ai|as|a)\b/, t:'futur simple (Zukunft):\nInfinitiv + Endungen -ai, -as, -a, -ons, -ez, -ont (je parlerai, tu finiras). Bei Verben auf -re fällt das e weg: prendre → je prendrai.\nUnregelmäßige Stämme: être → ser-, avoir → aur-, aller → ir-, faire → fer-, venir → viendr-, voir → verr-, pouvoir → pourr-, vouloir → voudr-, devoir → devr-, savoir → saur-, envoyer → enverr-, il faut → il faudra, il pleut → il pleuvra.' },
   { k:/\bsi\b|bedingung|wenn.*dann|realer/, t:'Realer Bedingungssatz:\nSi + présent, Hauptsatz im futur simple (oder présent / Imperativ): S\'il fait beau demain, je me baignerai. Si tu veux, on ira au cinéma.\nWichtig: Nach «si» steht nie das futur. «si» + il → «s\'il», aber «si elle» bleibt.' },
@@ -3646,7 +4055,7 @@ function kiKlick(act, w, b){
       kiOeffnen(frage, 'text'); return true;
     case 'ki-zurueck':
       var z = KI.zurueck; KI.zurueck = null;
-      if (z === 'runde' && R){ R.i++; go('runde'); } else if (z === 'text' && TQ){ go('tq'); } else go('start');
+      if (z === 'runde' && R){ R.i++; go('runde'); } else if (z === 'text' && TQ){ go('tq'); } else if (z === 'gueb' && GU){ go('gueb'); } else if (z === 'gram' || z === 'gzeit'){ go(z); } else go('start');
       return true;
     case 'ki-modell': S.set.kiModell = w; speichern(); render(); return true;
     case 'ki-laden': KI.autoStart = true; kiLaden(); return true;
@@ -3821,6 +4230,7 @@ document.addEventListener('click', function(ev){
   if (kiKlick(act, w, b)) return;
   if (spielKlick(act, w, b)) return;
   if (gameKlick(act, w, b)) return;
+  if (gramKlick(act, w, b)) return;
   switch (act){
     case 'sprich': ev.stopPropagation(); sprich(b.getAttribute('data-t')); if (b.classList.contains('hoer')){ var ip = $('#antwort'); if (ip) ip.focus(); } break;
     case 'go': go(w); break;
@@ -3935,6 +4345,7 @@ document.addEventListener('submit', function(ev){
   ev.preventDefault();
   var id = ev.target.id, inp;
   if (id === 'f-ki'){ var kt = $('#ki-text'), wert = kt ? kt.value : ''; if (MIK.an || MIK.rec) mikAbbrechen(); var gespr = !!MIK.zuletztGesprochen; MIK.zuletztGesprochen = false; if (wert.trim()) kiSenden(wert, gespr); return; }
+  if (id === 'f-gram'){ var ga = $('#antwort'); guPruefen(ga ? ga.value : ''); return; }
   if (id === 'f-tq'){
     inp = $('#antwort'); if (!inp.value.trim()){ inp.focus(); return; }
     var r = check(inp.value.trim(), TQ.items[TQ.i].a.l); tqAntwort({ r:r, eingabe:inp.value.trim(), ok:r === 'ok' || r === 'acc' }); return;
