@@ -329,6 +329,89 @@ main.blatt{animation:blatt .26s ease-out}
 .g-ende{display:flex;flex-direction:column;gap:16px}
 .g-ende .aktionen{display:flex;flex-direction:column;gap:10px}
 .g-ende .aktionen .btn{flex:none;min-height:54px;height:auto}
+/* ---------- Spiele 2: Effekte, Medaillen, neue Spiele ---------- */
+.g{position:relative}
+.g-pop{position:absolute;left:50%;top:32%;z-index:20;transform:translate(-50%,-50%);font-weight:900;font-size:1.6rem;color:#fff;pointer-events:none;white-space:nowrap;text-shadow:0 0 16px var(--pop,rgb(var(--accent-rgb))),0 2px 0 rgba(0,0,0,.4)}
+.g-countdown{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:rgba(3,5,15,.55);backdrop-filter:blur(2px);border-radius:22px;pointer-events:none}
+.g-countdown b{font-size:5.5rem;font-weight:900;color:#fff;text-shadow:0 0 40px rgb(var(--accent-rgb))}
+.medaillen{display:flex;justify-content:center;gap:10px;margin-top:14px}
+.medaillen span{font-size:2rem;filter:grayscale(1);opacity:.25;transition:transform .3s}
+.medaillen span.an{filter:none;opacity:1;animation:med-an .6s backwards}
+.medaillen span.an:nth-child(2){animation-delay:.2s}.medaillen span.an:nth-child(3){animation-delay:.4s}
+@keyframes med-an{0%{transform:scale(0) rotate(-40deg)}70%{transform:scale(1.3)}100%{transform:scale(1)}}
+.ziel-hinweis{margin-top:8px;font-size:.88rem;opacity:.85}
+.sk-medaillen{margin-left:6px;font-size:.95rem;letter-spacing:1px}
+/* Tastatur wie am Computer */
+.bl-tasten{display:flex;flex-direction:column;gap:6px}
+.bl-reihe{display:flex;justify-content:center;gap:5px}
+.bl-reihe button{flex:0 1 calc((100% - 45px) / 10);min-width:0;min-height:48px;border-radius:9px;border:1px solid var(--rule);background:linear-gradient(160deg,var(--card-a),var(--card-b));color:var(--ink);font-weight:800;font-size:1.15rem;cursor:pointer;padding:0;box-shadow:0 3px 0 rgba(0,0,0,.35);transition:transform .06s}
+.bl-reihe button:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+.bl-reihe button.gut{background:var(--good);color:#06210f;border-color:transparent}
+.bl-reihe button.schlecht{background:rgba(255,90,110,.22);color:var(--ink2);border-color:transparent;box-shadow:none}
+.bl-korb.feier{animation:bl-feier 1.2s ease-in-out}
+@keyframes bl-feier{40%{transform:translate(-50%,-26px) rotate(-4deg)}70%{transform:translate(-50%,-14px) rotate(3deg)}}
+.bs-platz.voll{animation:bs-rein .18s}
+@keyframes bs-rein{from{transform:scale(1.35)}}
+/* Maulwurf */
+.mw-frage{padding:14px 16px;border-radius:20px;text-align:center;color:#fff;background:radial-gradient(120% 90% at 50% 0%,rgba(255,200,80,.25),transparent 60%),linear-gradient(170deg,#2a1a08,#3d2a12);border:1px solid rgba(255,255,255,.12)}
+.mw-frage small{display:block;opacity:.75;font-weight:700;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase}
+.mw-frage b{font-size:clamp(1.25rem,5.6vw,1.6rem);overflow-wrap:anywhere}
+.mw-wiese{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 10px;border-radius:22px;background:radial-gradient(circle at 20% 10%,#7bd36a,#3e9a3a 60%,#2d7a2b);border:1px solid rgba(255,255,255,.15)}
+.mw-loch{position:relative;height:118px;overflow:hidden}
+.mw-loch::after{content:"";position:absolute;left:8%;right:8%;bottom:4px;height:26px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#1a0f05,#3a250f 70%);box-shadow:inset 0 4px 8px rgba(0,0,0,.6);z-index:1}
+.mw-maulwurf{position:absolute;left:2px;right:2px;bottom:12px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;padding:0;cursor:pointer;animation:mw-hoch .22s ease-out}
+.mw-tier{font-size:2.3rem;line-height:1;filter:drop-shadow(0 3px 2px rgba(0,0,0,.35))}
+.mw-schild{max-width:100%;padding:4px 6px;border-radius:8px;background:#fff8e6;color:#3a250f;font-weight:800;font-size:.8rem;line-height:1.15;overflow-wrap:anywhere;box-shadow:0 2px 0 #c9a46a}
+.mw-maulwurf.treffer .mw-tier{animation:mw-bonk .3s}
+.mw-maulwurf.treffer .mw-schild{background:var(--good);color:#06210f;box-shadow:none}
+.mw-maulwurf.falsch .mw-schild{background:var(--bad);color:#2a0606;box-shadow:none}
+.mw-maulwurf.runter{animation:mw-runter .25s forwards}
+@keyframes mw-hoch{from{transform:translateY(110%)}}
+@keyframes mw-runter{to{transform:translateY(120%)}}
+@keyframes mw-bonk{40%{transform:scale(1.25,.7)}}
+/* Wort-Rennen */
+.rn-feld{position:relative;overflow:hidden;border-radius:22px;border:1px solid var(--rule);background:linear-gradient(90deg,#1d6b2a 0 6%,#2b2f3a 6% 94%,#1d6b2a 94%);touch-action:none}
+.rn-strasse{position:absolute;top:-80px;bottom:0;left:6%;right:6%;background-image:linear-gradient(180deg,rgba(255,255,255,.75) 0 40px,transparent 40px 80px),linear-gradient(180deg,rgba(255,255,255,.75) 0 40px,transparent 40px 80px);
+  background-size:4px 80px,4px 80px;background-position:33.33% 0,66.66% 0;background-repeat:repeat-y;animation:rn-fahren var(--rn-tempo,.6s) linear infinite}
+@keyframes rn-fahren{to{transform:translateY(80px)}}
+.rn-ziel{position:absolute;top:8px;left:8px;right:8px;z-index:4;padding:8px 12px;border-radius:14px;background:#05081a;box-shadow:0 6px 14px rgba(0,0,0,.5);color:#fff;text-align:center;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rn-ziel b{font-size:1.1rem;overflow-wrap:anywhere;flex:1}
+.rn-ziel span{font-weight:800;font-variant-numeric:tabular-nums;font-size:.9rem}
+.rn-tore{position:absolute;left:6%;right:6%;top:0;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;will-change:transform;pointer-events:none}
+.rn-tor{min-height:58px;border-radius:12px;display:flex;align-items:center;justify-content:center;padding:4px 6px;text-align:center;font-weight:800;font-size:.86rem;line-height:1.15;color:#fff;overflow-wrap:anywhere;
+  background:linear-gradient(180deg,#5b3fd1,#3a258f);border:2px solid rgba(255,255,255,.6);box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.rn-tor.gut{background:linear-gradient(180deg,#4be38f,#1b9f5a)}
+.rn-tor.schlecht{background:linear-gradient(180deg,#ff5d73,#a8203c)}
+.rn-auto{position:absolute;bottom:14px;width:52px;height:84px;margin-left:-26px;z-index:3;transition:left .16s ease-out;filter:drop-shadow(0 6px 6px rgba(0,0,0,.5))}
+.rn-auto.crash{animation:rn-crash .5s}
+@keyframes rn-crash{25%{transform:rotate(-14deg)}50%{transform:rotate(10deg)}75%{transform:rotate(-6deg)}}
+.rn-steuer{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rn-steuer button{min-height:66px;border-radius:20px;border:1px solid var(--rule);background:linear-gradient(160deg,var(--card-a),var(--card-b));color:var(--ink);font-size:1.8rem;font-weight:900;cursor:pointer}
+.rn-steuer button:active{transform:scale(.96)}
+/* Vokabel-Millionär */
+.mi{display:flex;flex-direction:column;gap:12px}
+.mi-buehne{border-radius:24px;padding:18px 16px;color:#fff;text-align:center;background:radial-gradient(100% 80% at 50% 0%,rgba(80,120,255,.45),transparent 60%),radial-gradient(60% 60% at 50% 120%,rgba(255,190,60,.25),transparent 70%),linear-gradient(180deg,#05071a,#0f1640);border:1px solid rgba(140,170,255,.35);box-shadow:0 0 40px -10px rgba(80,120,255,.6)}
+.mi-stufe{font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#ffd27a}
+.mi-frage{margin-top:8px;font-size:clamp(1.15rem,5vw,1.45rem);font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+.mi-frage em{font-style:normal;color:#ffd27a}
+.mi-leiter{display:flex;gap:4px;justify-content:center;margin-top:14px}
+.mi-leiter i{width:14px;height:8px;border-radius:4px;background:rgba(255,255,255,.15)}
+.mi-leiter i.sicher{outline:1px solid #ffd27a}
+.mi-leiter i.done{background:#ffd27a}.mi-leiter i.jetzt{background:#fff;box-shadow:0 0 10px #fff}
+.mi-antworten{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:560px){.mi-antworten{grid-template-columns:1fr 1fr}}
+.mi-antworten button{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 16px;border-radius:999px;border:1px solid rgba(140,170,255,.5);background:linear-gradient(180deg,#0f1640,#1b2766);color:#fff;font-weight:750;font-size:1rem;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.mi-antworten button b{color:#ffd27a;flex:none}
+.mi-antworten button.weg{visibility:hidden}
+.mi-antworten button.eingeloggt{background:linear-gradient(180deg,#ffb84d,#e08a12);color:#2a1500;border-color:transparent}
+.mi-antworten button.eingeloggt b{color:#2a1500}
+.mi-antworten button.richtig{background:linear-gradient(180deg,#4be38f,#1b9f5a);border-color:transparent;animation:mi-blink .4s 3}
+.mi-antworten button.falsch{background:linear-gradient(180deg,#ff5d73,#a8203c);border-color:transparent}
+@keyframes mi-blink{50%{filter:brightness(1.5)}}
+.mi-antworten button .pz{margin-left:auto;font-size:.8rem;font-weight:800;opacity:.85}
+.mi-joker{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.mi-joker button{min-height:46px;padding:0 16px;border-radius:999px;border:1px solid rgba(140,170,255,.5);background:#0f1640;color:#fff;font-weight:800;cursor:pointer}
+.mi-joker button:disabled{opacity:.3;text-decoration:line-through}
 /* ---------- Start: neue Teile ---------- */
 .cover-nav .nav.hilfe{margin-right:auto}
 /* Fach wählen: Französisch oder Englisch */
@@ -1417,7 +1500,7 @@ function rStart(){
       (u.faellig ? '<button type="button" class="btn zweit" data-act="faellig">Nur die ' + wort(u.faellig, 'fällige Wiederholung', 'fälligen Wiederholungen') + '</button>' : '') +
       (texte().length ? '<button type="button" class="btn zweit" data-act="go" data-w="texte">' + svg(P.buch, 20) + 'Texte aus dem Buch verstehen</button>' : '') +
       '<button type="button" class="btn zweit" data-act="ki-oeffnen">' + svg(P.ki, 20) + 'KI-Lernhelfer<span class="beta">Beta</span><span class="beta" id="ki-knopf-status"' + (KI.engine || KI.online || KI.laedt ? '' : ' hidden') + '>' + (KI.engine || KI.online ? 'bereit' : KI.laedt ? Math.round(KI.fortschritt * 100) + ' %' : '') + '</span></button></div>' +
-    '<button type="button" class="neu-spiel" data-act="go" data-w="spiele"><span class="bild" aria-hidden="true" style="font-size:1.5rem">🎮</span><span><b>Spiele<span class="badge">5 Spiele</span></b><span>Meteoriten, Turbo-Check, Memory, Buchstabensalat und Ballonfahrt</span></span></button>' +
+    '<button type="button" class="neu-spiel" data-act="go" data-w="spiele"><span class="bild" aria-hidden="true" style="font-size:1.5rem">🎮</span><span><b>Spiele<span class="badge">' + SPIELE.length + ' Spiele</span></b><span>Hamster hauen, Wort-Rennen, Vokabel-Millionär, Meteoriten und mehr. Sammle Medaillen!</span></span></button>' +
     (S.tut ? '' : '<button type="button" class="anleitung-karte" data-act="tut" data-w="0"><span class="bild">' + svg(P.hilfe, 26) + '</span><span><b>Neu hier?</b><span>Schau dir die Anleitung an. Sie dauert nur eine Minute.</span></span></button>') +
     mot +
     '<div class="zahlen"><div class="zahl"><b>' + u.fach[6] + '</b><span>Wörter sitzen</span></div><div class="zahl"><b>' + u.faellig + '</b><span>heute fällig</span></div><div class="zahl"><b>' + serie + '</b><span>' + (serie === 1 ? 'Tag' : 'Tage') + ' in Folge</span></div></div>' +
@@ -1549,8 +1632,29 @@ var SPIELE = [
   { id:'turbo', name:'Turbo-Check', txt:'60 Sekunden: Stimmt die Übersetzung oder nicht? So schnell du kannst!', bild:'⚡', farbe:'linear-gradient(160deg,#4cd6ff,#2f6bff)', glow:'rgba(60,170,255,.55)', min:4 },
   { id:'memory', name:'Memory', txt:'Dreh die Karten um und finde die Paare. Je schneller, desto mehr Punkte.', bild:'🃏', farbe:'linear-gradient(160deg,#a58bff,#5b3fd1)', glow:'rgba(150,110,255,.55)', min:6 },
   { id:'salat', name:'Buchstabensalat', txt:'Bring die durcheinandergewirbelten Buchstaben in die richtige Reihenfolge.', bild:'🔤', farbe:'linear-gradient(160deg,#9cf5c4,#2fae72)', glow:'rgba(70,220,150,.5)', min:3 },
-  { id:'ballon', name:'Ballonfahrt', txt:'Errate das Wort Buchstabe für Buchstabe, bevor alle Ballons platzen.', bild:'🎈', farbe:'linear-gradient(160deg,#ff9ac1,#e0457b)', glow:'rgba(255,90,150,.5)', min:3 }
+  { id:'ballon', name:'Ballonfahrt', txt:'Errate das Wort Buchstabe für Buchstabe, bevor alle Ballons platzen.', bild:'🎈', farbe:'linear-gradient(160deg,#ff9ac1,#e0457b)', glow:'rgba(255,90,150,.5)', min:3 },
+  { id:'maulwurf', name:'Hamster hauen', txt:'Die Hamster schauen aus ihren Löchern. Hau nur den mit dem richtigen Wort!', bild:'🐹', farbe:'linear-gradient(160deg,#ffd27a,#c98a2a)', glow:'rgba(255,190,70,.5)', min:4 },
+  { id:'rennen', name:'Wort-Rennen', txt:'Lenk dein Auto durch das Tor mit der richtigen Übersetzung. Immer schneller!', bild:'🏎️', farbe:'linear-gradient(160deg,#ff8a5b,#d6283a)', glow:'rgba(255,80,60,.5)', min:3 },
+  { id:'millionaer', name:'Vokabel-Millionär', txt:'15 Fragen bis zur Million. Mit 50:50- und Publikums-Joker.', bild:'💰', farbe:'linear-gradient(160deg,#7aa2ff,#2c3fb3)', glow:'rgba(90,130,255,.55)', min:4 }
 ];
+var MEDAILLEN = { meteor:[300, 800, 1500], turbo:[150, 300, 500], memory:[600, 1100, 1600], salat:[250, 550, 850], ballon:[80, 220, 420], maulwurf:[150, 350, 600], rennen:[150, 400, 800], millionaer:[1000, 32000, 1000000] };
+function gMedaille(id, pkt){ var t = MEDAILLEN[id] || [1e9]; return t.filter(function(x){ return pkt >= x; }).length; }
+function gMedHTML(n){ return '<div class="medaillen" aria-label="' + n + ' von 3 Medaillen">' + ['🥉','🥈','🥇'].map(function(m, i){ return '<span class="' + (i < n ? 'an' : '') + '">' + m + '</span>'; }).join('') + '</div>'; }
+function gZahl(n){ return n >= 1000 ? n.toLocaleString('de-DE') : String(n); }
+function gPop(text, farbe, y){
+  var g = document.querySelector('.g, .mi, .spiel'); if (!g) return; var e = document.createElement('div'); e.className = 'g-pop'; e.textContent = text; if (farbe) e.style.setProperty('--pop', farbe); if (y) e.style.top = y; g.appendChild(e);
+  if (e.animate) e.animate([{ opacity:0, transform:'translate(-50%,-30%) scale(.6)' }, { opacity:1, transform:'translate(-50%,-50%) scale(1.15)', offset:.2 }, { opacity:1, transform:'translate(-50%,-90%) scale(1)', offset:.7 }, { opacity:0, transform:'translate(-50%,-140%)' }], { duration:900 }).onfinish = function(){ e.remove(); }; else setTimeout(function(){ e.remove(); }, 900);
+}
+function gCountdown(fertig){
+  G.pause = true; var n = 3;
+  function schritt(){
+    if (!G || view !== 'game'){ return; }
+    var g = document.querySelector('.g'); var alt = document.querySelector('.g-countdown'); if (alt) alt.remove();
+    if (n === 0){ G.pause = false; fertig(); var los = document.createElement('div'); los.className = 'g-countdown'; los.innerHTML = '<b>Los!</b>'; if (g) g.appendChild(los); setTimeout(function(){ los.remove(); }, 450); spTon('level'); return; }
+    var e = document.createElement('div'); e.className = 'g-countdown'; e.innerHTML = '<b>' + n + '</b>'; if (g) g.appendChild(e); spTon('treffer'); n--; setTimeout(schritt, 700);
+  }
+  setTimeout(schritt, 60);
+}
 var G = null;
 function gRekord(id){ return (S.spiel || {})[id === 'meteor' ? fachKey() : fachKey() + ':' + id] || 0; }
 function gRekordSetzen(id, p){ S.spiel = S.spiel || {}; S.spiel[id === 'meteor' ? fachKey() : fachKey() + ':' + id] = p; speichern(); }
@@ -1575,7 +1679,8 @@ function rSpiele(){
   main.innerHTML = '<div class="arcade"><div class="kopf"><h1>Spiele</h1><p>Lernen mit Spaß: Jedes Spiel fragt deine Vokabeln ab. Deine Rekorde werden gespeichert.</p></div>' +
     '<div class="arcade-quelle"><span>Es spielen <b>' + (aus ? 'deine ausgewählten Wörter' : 'alle Wörter') + '</b> (' + n + ')</span><button type="button" class="btn klein" data-act="go" data-w="wahl">Ändern</button></div>' +
     '<div class="spiele-liste">' + SPIELE.map(function(g){ var r = gRekord(g.id);
-      return '<button type="button" class="spiel-karte" style="--sk-farbe:' + g.farbe + ';--sk-glow:' + g.glow + '" data-act="g-start" data-w="' + g.id + '"><span class="sk-bild" aria-hidden="true">' + g.bild + '</span><span><b>' + g.name + '</b><span class="sk-txt">' + g.txt + '</span><br><span class="sk-rekord">' + (r ? 'Rekord: ' + r : 'Noch kein Rekord') + '</span></span></button>'; }).join('') +
+      var med = gMedaille(g.id, r);
+      return '<button type="button" class="spiel-karte" style="--sk-farbe:' + g.farbe + ';--sk-glow:' + g.glow + '" data-act="g-start" data-w="' + g.id + '"><span class="sk-bild" aria-hidden="true">' + g.bild + '</span><span><b>' + g.name + '</b><span class="sk-txt">' + g.txt + '</span><br><span class="sk-rekord">' + (r ? 'Rekord: ' + gZahl(r) + (g.id === 'millionaer' ? ' €' : '') : 'Noch kein Rekord') + '</span>' + (med ? '<span class="sk-medaillen">' + ['🥉','🥈','🥇'].slice(0, med).join('') + '</span>' : '') + '</span></button>'; }).join('') +
     '</div></div>';
 }
 function gStart(id){
@@ -1584,11 +1689,16 @@ function gStart(id){
   if (id === 'salat' || id === 'ballon'){ w = w.filter(function(c){ return !!gWort(c); }); }
   if (w.length < g.min){ toast(id === 'salat' || id === 'ballon' ? 'Dafür gibt es in deiner Auswahl zu wenige passende Wörter. Wähle mehr aus.' : 'Wähle mindestens ' + g.min + ' Wörter aus.'); go('wahl'); return; }
   G = { typ:id, w:w, stapel:shuffle(w.slice()), punkte:0, verpasst:[], richtig:0, fertig:false, start:Date.now(), rekordVorher:gRekord(id), werte:[] };
-  if (id === 'turbo'){ G.ende = Date.now() + 60000; G.streak = 0; G.best = 0; G.falsch = 0; tbNeu(); }
-  if (id === 'memory'){ G.runde = 0; G.runden = Math.min(3, Math.floor(w.length / 6)) || 1; G.fehler = 0; G.zuege = 0; mmBrett(); }
-  if (id === 'salat'){ G.nr = 0; G.anzahl = Math.min(10, w.length); G.tipps = 0; bsNeu(); }
-  if (id === 'ballon'){ G.ballons = 7; G.geloest = 0; blNeu(); }
+  if (id === 'turbo'){ G.ende = Date.now() + 63000; G.streak = 0; G.best = 0; G.falsch = 0; tbNeu(); }
+  if (id === 'memory'){ G.runde = 0; G.runden = Math.min(3, Math.floor(w.length / 6)) || 1; G.fehler = 0; G.zuege = 0; G.combo = 0; mmBrett(); }
+  if (id === 'salat'){ G.nr = 0; G.anzahl = Math.min(10, w.length); G.tipps = 0; G.serie = 0; bsNeu(); }
+  if (id === 'ballon'){ G.ballons = 7; G.geloest = 0; G.serie = 0; blNeu(); }
+  if (id === 'maulwurf'){ G.ende = Date.now() + 63000; G.combo = 0; G.best = 0; G.falsch = 0; G.loecher = [null,null,null,null,null,null,null,null,null]; G.spawn = 0; mwZiel(); }
+  if (id === 'rennen'){ G.leben = 3; G.level = 1; G.spur = 1; G.combo = 0; G.best = 0; G.gefahren = 0; }
+  if (id === 'millionaer'){ G.nr = 0; G.joker = { halb:true, pub:true }; G.status = 'frage'; G.gesichert = 0; miFrage(); }
   go('game'); gUhr();
+  if (id === 'turbo' || id === 'maulwurf'){ var dauer = 60000; gCountdown(function(){ if (G) G.ende = Date.now() + dauer; }); }
+  if (id === 'rennen') gCountdown(function(){ rnStart(); });
 }
 function gZiehen(){ if (!G.stapel.length) G.stapel = shuffle(G.w.slice()); return G.stapel.shift(); }
 function gVerpasst(c){ if (G.verpasst.indexOf(c) < 0) G.verpasst.push(c); }
@@ -1597,12 +1707,14 @@ function gUhr(){
   gUhr.t = setInterval(function(){
     if (!G || G.fertig || view !== 'game'){ clearInterval(gUhr.t); return; }
     var e = $('#g-uhr');
-    if (G.typ === 'turbo'){
-      var rest = Math.max(0, G.ende - Date.now()), bar = $('#g-zeit');
+    if (G.typ === 'turbo' || G.typ === 'maulwurf'){
+      if (G.pause) return;
+      var rest = Math.max(0, Math.min(60000, G.ende - Date.now())), bar = $('#g-zeit');
       if (e) e.textContent = Math.ceil(rest / 1000) + ' s';
       if (bar){ bar.firstChild.style.width = (rest / 600) + '%'; bar.classList.toggle('knapp', rest < 10000); }
+      if (G.typ === 'maulwurf') mwTick();
       if (rest <= 0) gEnde();
-    } else if (e){ var sek = Math.floor((Date.now() - G.start) / 1000); e.textContent = Math.floor(sek / 60) + ':' + ('0' + sek % 60).slice(-2); }
+    } else if (G.typ === 'rennen' || G.typ === 'millionaer'){ return; } else if (e){ var sek = Math.floor((Date.now() - G.start) / 1000); e.textContent = Math.floor(sek / 60) + ':' + ('0' + sek % 60).slice(-2); }
   }, 100);
 }
 function gEnde(){
@@ -1612,7 +1724,8 @@ function gEnde(){
   setTimeout(function(){ if (view === 'game'){ render(); window.scrollTo(0, 0); if (G.neuRekord) konfetti(); } }, G.typ === 'turbo' ? 0 : 500);
 }
 function gHud(mitte){
-  return '<div class="g-hud"><div><small>Punkte</small><span class="g-pkt">' + G.punkte + '</span></div><div style="text-align:center">' + mitte + '</div><div style="text-align:right"><small>' + (G.typ === 'turbo' ? 'Zeit' : 'Zeit') + '</small><span id="g-uhr">' + (G.typ === 'turbo' ? '60 s' : '0:00') + '</span></div></div>';
+  var zeit = G.typ === 'turbo' || G.typ === 'maulwurf';
+  return '<div class="g-hud"><div><small>Punkte</small><span class="g-pkt" id="g-pkt">' + G.punkte + '</span></div><div style="text-align:center">' + mitte + '</div><div style="text-align:right"><small>Zeit</small><span id="g-uhr">' + (zeit ? Math.ceil(Math.max(0, Math.min(60000, G.ende - Date.now())) / 1000) + ' s' : '0:00') + '</span></div></div>';
 }
 /* --- Turbo-Check --- */
 function tbNeu(){
@@ -1621,12 +1734,12 @@ function tbNeu(){
   G.q = { c:c, de:de, wahr:wahr };
 }
 function tbAntwort(ja){
-  if (G.fertig) return;
-  var ok = ja === G.q.wahr;
-  if (ok){ G.streak++; G.best = Math.max(G.best, G.streak); G.richtig++; var mult = Math.min(4, 1 + Math.floor(G.streak / 5)); G.punkte += 10 * mult; spTon('treffer'); }
+  if (G.fertig || G.pause) return;
+  var ok = ja === G.q.wahr, pop = '';
+  if (ok){ G.streak++; G.best = Math.max(G.best, G.streak); G.richtig++; var mult = Math.min(4, 1 + Math.floor(G.streak / 5)); G.punkte += 10 * mult; spTon(G.streak % 5 === 0 ? 'level' : 'treffer'); pop = G.streak % 5 === 0 ? '🔥 ' + G.streak + 'er-Serie!' : '+' + 10 * mult; }
   else { G.streak = 0; G.falsch++; G.ende -= 3000; gVerpasst(G.q.c); spTon('daneben'); try { if (navigator.vibrate) navigator.vibrate(60); } catch(e){} }
   G.fx = ok ? 'g-flash-gut' : 'g-flash-schlecht'; G.letzte = ok ? '' : (G.q.wahr ? 'Stimmte doch: ' : 'Richtig wäre: ') + gText(G.q.c) + ' = ' + kurzDe(G.q.c.de);
-  tbNeu(); render();
+  tbNeu(); render(); gPop(ok ? pop : '−3 s', ok ? '' : '#ff3d6e', '38%');
 }
 function rTurbo(){
   var mult = Math.min(4, 1 + Math.floor(G.streak / 5)), rest = Math.max(0, G.ende - Date.now());
@@ -1653,13 +1766,13 @@ function mmKlick(i){
   if (G.offen.length === 2){
     G.zuege++;
     var a = G.karten[G.offen[0]], b = G.karten[G.offen[1]];
-    if (a.p === b.p){ a.weg = b.weg = true; a.offen = b.offen = false; G.offen = []; G.punkte += 50; G.richtig++; spTon('treffer');
+    if (a.p === b.p){ a.weg = b.weg = true; a.offen = b.offen = false; G.offen = []; G.combo++; var mpts = 50 * Math.min(3, G.combo); G.punkte += mpts; G.richtig++; spTon('treffer'); setTimeout(function(){ gPop(G.combo >= 2 ? 'Combo ×' + Math.min(3, G.combo) + '  +' + mpts : '+' + mpts, '', '45%'); }, 20);
       if (G.karten.every(function(x){ return x.weg; })){
         var sek = (Date.now() - G.brettStart) / 1000, bonus = Math.max(0, Math.round((75 - sek) * 3)); G.punkte += bonus; spTon('level');
         G.letzte = 'Brett geschafft! Zeitbonus +' + bonus;
         if (G.runde >= G.runden) gEnde(); else { G.sperre = true; setTimeout(function(){ if (G && !G.fertig && view === 'game'){ mmBrett(); render(); } }, 900); }
       }
-    } else { G.sperre = true; G.fehler++; G.punkte = Math.max(0, G.punkte - 5); a.falsch = b.falsch = true; spTon('daneben');
+    } else { G.sperre = true; G.fehler++; G.combo = 0; G.punkte = Math.max(0, G.punkte - 5); a.falsch = b.falsch = true; spTon('daneben');
       setTimeout(function(){ if (!G) return; a.offen = b.offen = a.falsch = b.falsch = false; G.offen = []; G.sperre = false; if (view === 'game' && !G.fertig) render(); }, 850);
     }
   }
@@ -1670,7 +1783,7 @@ function rMemory(){
     '<div class="mm-brett">' + G.karten.map(function(k, i){
       return '<button type="button" class="mm-karte' + (k.offen ? ' offen' : '') + (k.weg ? ' weg' : '') + (k.falsch ? ' falsch' : '') + '" data-act="mm" data-w="' + i + '" aria-label="' + (k.offen || k.weg ? esc(k.text) : 'verdeckte Karte') + '">' +
         '<span class="mm-in"><span class="mm-vorne" aria-hidden="true">?</span><span class="mm-hinten' + (k.fr ? ' fr" lang="' + SPR.code : '') + '">' + esc(k.text) + '</span></span></button>'; }).join('') + '</div>' +
-    '<p class="hinweis" style="text-align:center">' + esc(G.letzte || 'Finde zu jedem Wort die Übersetzung. Jedes Paar gibt 50 Punkte, ein Fehlgriff kostet 5.') + '</p></div>';
+    '<p class="hinweis" style="text-align:center">' + esc(G.letzte || 'Finde zu jedem Wort die Übersetzung. Paare hintereinander geben bis zu dreifache Punkte, ein Fehlgriff kostet 5.') + '</p></div>';
 }
 /* --- Buchstabensalat --- */
 function bsNeu(){
@@ -1685,7 +1798,9 @@ function bsSetzen(i){
   if (b.gesetzt.length === b.buch.length){
     var wort = b.gesetzt.map(function(j){ return b.kacheln[j].ch; }).join('');
     if (gBuchst(wort) === gBuchst(b.buch.join(''))){
-      b.fertig = true; b.fx = 'gut'; var pts = Math.max(5, b.buch.length * 10 - b.tipp * 15); G.punkte += pts; G.richtig++; G.letzte = '+' + pts + ' Punkte'; spTon('treffer');
+      b.fertig = true; b.fx = 'gut'; G.serie = b.tipp ? 0 : G.serie + 1; var pts = Math.max(5, b.buch.length * 10 - b.tipp * 15) + (G.serie >= 2 ? 10 * G.serie : 0); G.punkte += pts; G.richtig++;
+      G.letzte = '+' + pts + ' Punkte' + (G.serie >= 2 ? ' (Serie ohne Tipp: ' + G.serie + ')' : ''); spTon(G.serie >= 3 ? 'level' : 'treffer');
+      setTimeout(function(){ gPop(b.tipp ? '+' + pts : G.serie >= 2 ? '🔥 Perfekt ×' + G.serie : 'Perfekt! +' + pts, '#2fd27b', '30%'); }, 20);
       if (b.tipp) gVerpasst(b.c);
       setTimeout(function(){ if (!G || G.fertig || view !== 'game') return; if (G.nr >= G.anzahl) gEnde(); else { bsNeu(); render(); } }, 900);
     } else {
@@ -1728,8 +1843,9 @@ function blRaten(l){
   var b = G.b; if (b.fertig || b.geraten[l] || G.fertig) return;
   var treffer = b.ziel.split('').some(function(ch){ return gBuchst(ch) === l; });
   b.geraten[l] = treffer ? 'gut' : 'schlecht'; b.platzt = -1;
-  if (treffer){ spTon('treffer');
-    if (b.ziel.split('').every(blOffen)){ b.fertig = true; var pts = 10 + G.ballons * 3 + b.ziel.length; G.punkte += pts; G.geloest++; G.richtig++; G.letzte = 'Geschafft! +' + pts + ' Punkte' + (G.ballons < 7 ? ', und ein Ballon kommt dazu' : ''); G.ballons = Math.min(7, G.ballons + 1); spTon('level');
+  if (treffer){ spTon('treffer'); var anz = b.ziel.split('').filter(function(ch){ return gBuchst(ch) === l; }).length; if (anz > 1) setTimeout(function(){ gPop(anz + '×', '', '55%'); }, 20);
+    if (b.ziel.split('').every(blOffen)){ b.fertig = true; var fehler = Object.keys(b.geraten).filter(function(k){ return b.geraten[k] === 'schlecht'; }).length; G.serie = fehler ? 0 : G.serie + 1;
+      var pts = 10 + G.ballons * 3 + b.ziel.length + (fehler ? 0 : 15 * G.serie); G.punkte += pts; setTimeout(function(){ gPop(fehler ? '+' + pts : '✨ Fehlerfrei! +' + pts, '#ff8ad8', '22%'); }, 20); G.geloest++; G.richtig++; G.letzte = 'Geschafft! +' + pts + ' Punkte' + (G.ballons < 7 ? ', und ein Ballon kommt dazu' : ''); G.ballons = Math.min(7, G.ballons + 1); spTon('level');
       setTimeout(function(){ if (G && !G.fertig && view === 'game'){ blNeu(); G.letzte = ''; render(); } }, 1300); }
   } else { G.ballons--; b.platzt = G.ballons; spTon('daneben'); try { if (navigator.vibrate) navigator.vibrate(50); } catch(e){}
     if (G.ballons <= 0){ b.fertig = true; b.zeigen = true; gVerpasst(b.c); G.letzte = 'Abgestürzt! Das Wort war: ' + b.fix + b.ziel; setTimeout(gEnde, 1600); }
@@ -1737,18 +1853,175 @@ function blRaten(l){
   render();
 }
 function rBallon(){
-  var b = G.b, tasten = 'abcdefghijklmnopqrstuvwxyz'.split(''); if (!englisch()) tasten.push('oe');
+  var b = G.b, reihen = [['q','w','e','r','t','z','u','i','o','p'], ['a','s','d','f','g','h','j','k','l'], ['y','x','c','v','b','n','m']]; if (!englisch()) reihen[2].push('oe');
   var ballons = ''; for (var i = 0; i < Math.max(G.ballons, b.platzt + 1); i++) ballons += '<span class="bl-ballon' + (i === b.platzt ? ' platzt' : '') + '" style="background:' + BL_FARBEN[i % 7] + ';animation-delay:' + (i * .23) + 's"></span>';
   var wort = b.ziel.split('').map(function(ch){ var frei = /[' -]/.test(ch), auf = blOffen(ch);
     return '<span class="' + (frei ? 'frei' : auf ? 'auf' : b.zeigen ? 'rot' : '') + '">' + (frei ? (ch === ' ' ? '&nbsp;' : esc(ch)) : auf || b.zeigen ? esc(ch) : '&nbsp;') + '</span>'; }).join('');
   main.innerHTML = '<div class="g">' + gHud('<small>Gelöst</small>' + G.geloest) +
     '<div class="bl-himmel"><span class="bl-wolke" style="top:24px"></span><span class="bl-wolke" style="top:90px;animation-delay:-9s;animation-duration:24s"></span>' +
-      '<div class="bl-korb" style="bottom:' + (8 + G.ballons * 7) + 'px"><div class="bl-ballons">' + ballons + '</div><div class="bl-gondel" aria-hidden="true">🧺</div></div></div>' +
+      '<div class="bl-korb' + (b.fertig && !b.zeigen ? ' feier' : '') + '" style="bottom:' + (8 + G.ballons * 7) + 'px"><div class="bl-ballons">' + ballons + '</div><div class="bl-gondel" aria-hidden="true">🧺</div></div></div>' +
     '<div class="bs-frage"><small>Wie heißt das auf ' + SPR.name + '?</small><b>' + esc(kurzDe(b.c.de)) + '</b></div>' +
     '<div class="bl-wort" lang="' + SPR.code + '">' + (b.fix ? '<span class="frei" style="color:var(--ink2)">' + esc(b.fix.trim()) + '</span><span class="frei">&nbsp;</span>' : '') + wort + '</div>' +
-    '<div class="bl-tasten">' + tasten.map(function(l){ var st = b.geraten[l]; return '<button type="button" data-act="bl" data-w="' + l + '"' + (st ? ' class="' + st + '" disabled' : b.fertig ? ' disabled' : '') + '>' + (l === 'oe' ? 'œ' : l) + '</button>'; }).join('') + '</div>' +
+    '<div class="bl-tasten" aria-label="Tastatur">' + reihen.map(function(r){ return '<div class="bl-reihe">' + r.map(function(l){ var st = b.geraten[l]; return '<button type="button" data-act="bl" data-w="' + l + '"' + (st ? ' class="' + st + '" disabled' : b.fertig ? ' disabled' : '') + '>' + (l === 'oe' ? 'œ' : l) + '</button>'; }).join('') + '</div>'; }).join('') + '</div>' +
     '<p class="hinweis" style="text-align:center">' + esc(G.letzte || 'Akzente musst du nicht extra tippen: e findet auch é, è und ê. Jeder falsche Buchstabe lässt einen Ballon platzen.') + '</p></div>';
 }
+
+/* --- Hamster hauen (Maulwurf) --- */
+function mwZiel(){
+  G.ziel = gZiehen(); G.seit = 0;
+  for (var i = 0; i < 9; i++) if (G.loecher[i]){ G.loecher[i] = null; mwZeichne(i); }
+  var f = $('#mw-frage-b'); if (f) f.textContent = kurzDe(G.ziel.de);
+  G.spawn = Date.now() + 350;
+}
+function mwFalsch(){
+  var de = kurzDe(G.ziel.de), t = gText(G.ziel), erstes = t.split(/\s+/)[0].toLowerCase();
+  var k = shuffle(G.w.filter(function(c){ return c !== G.ziel && kurzDe(c.de) !== de && gText(c) !== t; }));
+  var aehnlich = k.filter(function(c){ return gText(c).split(/\s+/)[0].toLowerCase() === erstes; });
+  return (Math.random() < .5 && aehnlich.length ? aehnlich : k)[0] || G.ziel;
+}
+function mwZeichne(i){
+  var el = document.getElementById('mw-' + i); if (!el) return; var m = G.loecher[i];
+  el.innerHTML = m ? '<button type="button" class="mw-maulwurf' + (m.z ? ' ' + m.z : '') + '" data-act="mw" data-w="' + i + '"><span class="mw-tier" aria-hidden="true">' + (m.z === 'treffer' ? '😵' : m.z === 'falsch' ? '😝' : '🐹') + '</span><span class="mw-schild" lang="' + SPR.code + '">' + esc(gText(m.c)) + '</span></button>' : '';
+}
+function mwTick(){
+  var t = Date.now(), i;
+  for (i = 0; i < 9; i++){ var m = G.loecher[i]; if (m && !m.z && t > m.bis){ m.z = 'runter'; mwZeichne(i); (function(j, mm){ setTimeout(function(){ if (G && G.loecher[j] === mm){ G.loecher[j] = null; mwZeichne(j); } }, 240); })(i, m); } }
+  if (t < G.spawn) return;
+  var frei = []; for (i = 0; i < 9; i++) if (!G.loecher[i]) frei.push(i);
+  var oben = G.loecher.filter(function(x){ return x && !x.z; }).length;
+  if (!frei.length || oben >= 4) return;
+  var zielOben = G.loecher.some(function(x){ return x && !x.z && x.c === G.ziel; });
+  var richtig = !zielOben && (G.seit >= 2 || Math.random() < .38), c = richtig ? G.ziel : mwFalsch();
+  if (c === G.ziel) G.seit = 0; else G.seit++;
+  var dauer = Math.max(950, 1900 - G.richtig * 45), pos = frei[Math.floor(Math.random() * frei.length)];
+  G.loecher[pos] = { c:c, bis:t + dauer, z:'' }; mwZeichne(pos);
+  G.spawn = t + Math.max(330, 820 - G.richtig * 22);
+}
+function mwHau(i){
+  var m = G.loecher[i]; if (!m || m.z || G.pause) return;
+  if (m.c === G.ziel || (kurzDe(m.c.de) === kurzDe(G.ziel.de))){
+    m.z = 'treffer'; mwZeichne(i); G.combo++; G.best = Math.max(G.best, G.combo); G.richtig++; var mult = Math.min(4, 1 + Math.floor(G.combo / 4)), pts = 10 * mult; G.punkte += pts;
+    spTon(G.combo % 4 === 0 ? 'level' : 'treffer'); gPop(G.combo % 4 === 0 ? '🔥 ×' + mult + '!' : '+' + pts, '#ffd27a', '42%'); try { if (navigator.vibrate) navigator.vibrate(25); } catch(e){}
+    var e = $('#g-pkt'); if (e) e.textContent = G.punkte; var cb = $('#mw-combo'); if (cb) cb.textContent = G.combo;
+    setTimeout(function(){ if (G && !G.fertig && view === 'game') mwZiel(); }, 280);
+  } else {
+    m.z = 'falsch'; mwZeichne(i); G.combo = 0; G.falsch++; G.ende -= 2000; gVerpasst(G.ziel); spTon('daneben'); gPop('−2 s', '#ff3d6e', '42%');
+    try { if (navigator.vibrate) navigator.vibrate(70); } catch(e){}
+    var w = document.querySelector('.mw-wiese'); if (w){ w.classList.remove('g-flash-schlecht'); void w.offsetWidth; w.classList.add('g-flash-schlecht'); }
+    var cb2 = $('#mw-combo'); if (cb2) cb2.textContent = 0;
+    setTimeout(function(){ if (G && G.loecher[i] === m){ G.loecher[i] = null; mwZeichne(i); } }, 450);
+  }
+}
+function rMaulwurf(){
+  var rest = Math.max(0, Math.min(60000, G.ende - Date.now()));
+  main.innerHTML = '<div class="g">' + gHud('<small>Serie</small><span id="mw-combo">' + G.combo + '</span>') +
+    '<div class="g-zeit' + (rest < 10000 ? ' knapp' : '') + '" id="g-zeit"><i style="width:' + (rest / 600) + '%"></i></div>' +
+    '<div class="mw-frage"><small>Hau den Hamster mit</small><b id="mw-frage-b">' + esc(kurzDe(G.ziel.de)) + '</b></div>' +
+    '<div class="mw-wiese">' + [0,1,2,3,4,5,6,7,8].map(function(i){ return '<div class="mw-loch" id="mw-' + i + '"></div>'; }).join('') + '</div>' +
+    '<p class="hinweis" style="text-align:center">Nur der Hamster mit der richtigen Übersetzung zählt. Ein falscher kostet 2 Sekunden.</p></div>';
+  for (var i = 0; i < 9; i++) mwZeichne(i);
+}
+/* --- Wort-Rennen --- */
+var AUTO_SVG = '<svg class="rn-auto" id="rn-auto" viewBox="0 0 52 84" aria-hidden="true"><rect x="4" y="6" width="44" height="74" rx="14" fill="currentColor"/><rect x="10" y="20" width="32" height="16" rx="5" fill="#0b1630" opacity=".85"/><rect x="10" y="54" width="32" height="12" rx="4" fill="#0b1630" opacity=".7"/><rect x="0" y="16" width="6" height="16" rx="3" fill="#111"/><rect x="46" y="16" width="6" height="16" rx="3" fill="#111"/><rect x="0" y="56" width="6" height="16" rx="3" fill="#111"/><rect x="46" y="56" width="6" height="16" rx="3" fill="#111"/><rect x="10" y="4" width="8" height="5" rx="2" fill="#fff6b0"/><rect x="34" y="4" width="8" height="5" rx="2" fill="#fff6b0"/><rect x="23" y="38" width="6" height="14" rx="3" fill="#fff" opacity=".7"/></svg>';
+function rnSpurX(spur){ var f = $('#rn-feld'); if (!f) return 0; var w = f.clientWidth, links = w * .06, breit = w * .88; return links + breit * (spur + .5) / 3; }
+function rnLenken(spur){ if (!G || G.fertig) return; G.spur = Math.max(0, Math.min(2, spur)); var a = $('#rn-auto'); if (a) a.style.left = rnSpurX(G.spur) + 'px'; }
+function rnTor(){
+  var c = gZiehen(), de = kurzDe(c.de), t = gText(c), erstes = t.split(/\s+/)[0].toLowerCase(), gesehen = {}; gesehen[t.toLowerCase()] = 1;
+  var k = shuffle(G.w.filter(function(x){ return kurzDe(x.de) !== de; })), opts = [];
+  k.sort(function(a, b){ return (gText(b).split(/\s+/)[0].toLowerCase() === erstes) - (gText(a).split(/\s+/)[0].toLowerCase() === erstes); });
+  for (var i = 0; i < k.length && opts.length < 2; i++){ var tt = gText(k[i]); if (!gesehen[tt.toLowerCase()]){ gesehen[tt.toLowerCase()] = 1; opts.push(k[i]); } }
+  var richtig = Math.floor(Math.random() * 3); opts.splice(richtig, 0, c);
+  G.tor = { c:c, opts:opts, richtig:richtig, y:-80, aus:false };
+  var z = $('#rn-ziel-b'); if (z) z.textContent = de;
+  var tore = $('#rn-tore'); if (tore){ tore.innerHTML = opts.map(function(o){ return '<div class="rn-tor" lang="' + SPR.code + '">' + esc(gText(o)) + '</div>'; }).join(''); tore.style.transform = 'translateY(-80px)'; }
+}
+function rnStart(){ G.letzte = 0; G.warte = 0; rnTor(); G.raf = requestAnimationFrame(rnSchleife); }
+function rnSchleife(t){
+  if (!G || G.typ !== 'rennen' || G.fertig || view !== 'game') return;
+  G.raf = requestAnimationFrame(rnSchleife);
+  var dt = G.letzte ? Math.min(.05, (t - G.letzte) / 1000) : 0; G.letzte = t;
+  if (G.pause || document.hidden) return;
+  if (G.warte > 0){ G.warte -= dt; if (G.warte <= 0) rnTor(); return; }
+  var tor = G.tor, f = $('#rn-feld'), tore = $('#rn-tore'); if (!tor || tor.aus || !f || !tore) return;
+  var h = f.clientHeight, tempo = h / 4.6 * Math.pow(1.09, G.level - 1);
+  tor.y += tempo * dt; tore.style.transform = 'translateY(' + tor.y + 'px)';
+  var autoOben = h - 14 - 84;
+  if (tor.y + tore.offsetHeight >= autoOben + 20){ tor.aus = true; rnWerten(); }
+}
+function rnWerten(){
+  var tor = G.tor, ok = G.spur === tor.richtig, boxen = document.querySelectorAll('.rn-tor');
+  if (boxen[tor.richtig]) boxen[tor.richtig].classList.add('gut');
+  if (ok){
+    G.combo++; G.best = Math.max(G.best, G.combo); G.richtig++; var pts = 10 * G.level + 5 * Math.min(5, G.combo); G.punkte += pts; spTon('treffer'); gPop('+' + pts, '#4be38f', '55%');
+    if (G.richtig % 5 === 0){ G.level++; setTimeout(function(){ if (G && !G.fertig){ gPop('🚀 Level ' + G.level + '!', '', '40%'); spTon('level'); var st = document.querySelector('.rn-strasse'); if (st) st.style.setProperty('--rn-tempo', Math.max(.2, .6 * Math.pow(.88, G.level - 1)) + 's'); } }, 300); }
+  } else {
+    if (boxen[G.spur]) boxen[G.spur].classList.add('schlecht');
+    G.leben--; G.combo = 0; gVerpasst(tor.c); spTon('daneben'); gPop('💥', '', '70%'); try { if (navigator.vibrate) navigator.vibrate(120); } catch(e){}
+    var a = $('#rn-auto'); if (a){ a.classList.remove('crash'); void a.offsetWidth; a.classList.add('crash'); }
+    var fz = $('#rn-feld'); if (fz){ fz.classList.remove('g-flash-schlecht'); void fz.offsetWidth; fz.classList.add('g-flash-schlecht'); }
+  }
+  var e = $('#g-pkt'); if (e) e.textContent = G.punkte; var lv = $('#rn-leben'); if (lv) lv.innerHTML = rnHerzen(); var lvl = $('#rn-level'); if (lvl) lvl.textContent = G.level;
+  if (G.leben <= 0){ G.warte = 99; setTimeout(gEnde, 900); } else G.warte = .9;
+}
+function rnHerzen(){ return [0,1,2].map(function(i){ return i < G.leben ? '❤️' : '🖤'; }).join(''); }
+function rRennen(){
+  var h = Math.max(320, Math.min(600, window.innerHeight - 300));
+  main.innerHTML = '<div class="g"><div class="g-hud"><div><small>Punkte</small><span class="g-pkt" id="g-pkt">' + G.punkte + '</span></div><div style="text-align:center"><small>Level</small><span id="rn-level">' + G.level + '</span></div><div style="text-align:right"><small>Leben</small><span id="rn-leben">' + rnHerzen() + '</span></div></div>' +
+    '<div class="rn-feld" id="rn-feld" style="height:' + h + 'px"><div class="rn-strasse"></div><div class="rn-ziel"><b id="rn-ziel-b">' + (G.tor ? esc(kurzDe(G.tor.c.de)) : 'Gleich geht’s los …') + '</b></div><div class="rn-tore" id="rn-tore"></div>' + AUTO_SVG + '</div>' +
+    '<div class="rn-steuer"><button type="button" data-act="rn" data-w="-1" aria-label="nach links">◀</button><button type="button" data-act="rn" data-w="1" aria-label="nach rechts">▶</button></div>' +
+    '<p class="hinweis" style="text-align:center">Tippe auf eine Spur, wische oder nimm die Pfeile. Fahr durch das Tor mit der richtigen Übersetzung.</p></div>';
+  var a = $('#rn-auto'); if (a){ a.style.color = 'rgb(' + getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim().replace(/\s+/g, ',') + ')'; a.style.transition = 'none'; a.style.left = rnSpurX(G.spur) + 'px'; void a.offsetWidth; a.style.transition = ''; }
+  var f = $('#rn-feld'), sx = null;
+  f.addEventListener('pointerdown', function(ev){ sx = ev.clientX; });
+  f.addEventListener('pointerup', function(ev){ if (sx === null) return; var dx = ev.clientX - sx; sx = null;
+    if (Math.abs(dx) > 30) rnLenken(G.spur + (dx > 0 ? 1 : -1));
+    else { var r = f.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width; rnLenken(x < .36 ? 0 : x > .64 ? 2 : 1); } });
+}
+/* --- Vokabel-Millionär --- */
+var MI_LEITER = [50, 100, 200, 300, 500, 1000, 2000, 4000, 8000, 16000, 32000, 64000, 125000, 500000, 1000000];
+function miFrage(){
+  var c = gZiehen(), zuFr = G.nr % 2 === 0, antw = zuFr ? gText(c) : kurzDe(c.de), opts = [{ t:antw, c:c }], seen = {}; seen[antw.toLowerCase()] = 1;
+  var erstes = antw.split(/\s+/)[0].toLowerCase(), k = shuffle(G.w.slice());
+  if (G.nr >= 4) k.sort(function(a, b){ var ta = zuFr ? gText(a) : kurzDe(a.de), tb = zuFr ? gText(b) : kurzDe(b.de);
+    return ((tb.split(/\s+/)[0].toLowerCase() === erstes) * 2 - Math.abs(tb.length - antw.length) / 10) - ((ta.split(/\s+/)[0].toLowerCase() === erstes) * 2 - Math.abs(ta.length - antw.length) / 10); });
+  for (var i = 0; i < k.length && opts.length < 4; i++){ var t = zuFr ? gText(k[i]) : kurzDe(k[i].de); if (t && !seen[t.toLowerCase()] && kurzDe(k[i].de) !== kurzDe(c.de)){ seen[t.toLowerCase()] = 1; opts.push({ t:t, c:k[i] }); } }
+  G.q = { c:c, zuFr:zuFr, opts:shuffle(opts), weg:[], pub:null }; G.status = 'frage'; G.wahl = -1;
+}
+function miRichtigIdx(){ for (var i = 0; i < G.q.opts.length; i++) if (G.q.opts[i].c === G.q.c) return i; return 0; }
+function miWahl(i){
+  if (G.status !== 'frage' || G.q.weg.indexOf(i) >= 0) return;
+  G.wahl = i; G.status = 'eingeloggt'; render(); spTon('treffer');
+  setTimeout(function(){
+    if (!G || G.fertig || view !== 'game') return;
+    var ok = i === miRichtigIdx();
+    G.status = ok ? 'richtig' : 'falsch';
+    if (ok){ G.nr++; G.richtig++; G.gesichert = MI_LEITER[G.nr - 1]; G.punkte = G.gesichert; spTon('level'); render(); gPop(gZahl(G.gesichert) + ' €', '#ffd27a', '20%');
+      setTimeout(function(){ if (!G || G.fertig || view !== 'game') return; if (G.nr >= 15){ G.punkte = 1000000; gEnde(); } else { miFrage(); render(); } }, 1500);
+    } else { gVerpasst(G.q.c); spTon('daneben'); G.punkte = G.nr >= 10 ? 32000 : G.nr >= 5 ? 1000 : 0; render(); setTimeout(gEnde, 2200); }
+  }, 1300);
+}
+function miHalb(){ if (!G.joker.halb || G.status !== 'frage') return; G.joker.halb = false; var r = miRichtigIdx(), falsche = shuffle([0,1,2,3].filter(function(i){ return i !== r && i < G.q.opts.length; })); G.q.weg = falsche.slice(0, 2); render(); }
+function miPub(){
+  if (!G.joker.pub || G.status !== 'frage') return; G.joker.pub = false;
+  var r = miRichtigIdx(), sicher = Math.max(.32, .78 - G.nr * .03 + Math.random() * .15), rest = 1 - sicher, pz = [0,0,0,0];
+  var andere = [0,1,2,3].filter(function(i){ return i !== r && G.q.weg.indexOf(i) < 0 && i < G.q.opts.length; });
+  andere.forEach(function(i, n){ var teil = n === andere.length - 1 ? rest : rest * Math.random(); pz[i] = teil; rest -= teil; });
+  pz[r] = sicher; G.q.pub = pz.map(function(x){ return Math.round(x * 100); }); render();
+}
+function miAussteigen(){ if (G.status !== 'frage') return; G.punkte = G.gesichert; G.ausgestiegen = true; gEnde(); }
+function rMillionaer(){
+  var q = G.q, r = miRichtigIdx(), wort = q.zuFr ? kurzDe(q.c.de) : gText(q.c);
+  main.innerHTML = '<div class="mi g"><div class="mi-buehne"><div class="mi-stufe">Frage ' + (G.nr + 1) + ' · um ' + gZahl(MI_LEITER[G.nr]) + ' €</div>' +
+      '<div class="mi-frage">' + (q.zuFr ? 'Was heißt <em>„' + esc(wort) + '“</em> auf ' + SPR.name + '?' : 'Was bedeutet <em lang="' + SPR.code + '">„' + esc(wort) + '“</em>?') + '</div>' +
+      '<div class="mi-leiter" aria-hidden="true">' + MI_LEITER.map(function(_, i){ return '<i class="' + (i < G.nr ? 'done' : i === G.nr ? 'jetzt' : '') + (i === 4 || i === 9 ? ' sicher' : '') + '"></i>'; }).join('') + '</div>' +
+      '<div class="ziel-hinweis">Gesichert: ' + gZahl(G.nr >= 10 ? 32000 : G.nr >= 5 ? 1000 : 0) + ' € · Auf dem Konto: ' + gZahl(G.gesichert) + ' €</div></div>' +
+    '<div class="mi-antworten">' + q.opts.map(function(o, i){
+      var cls = q.weg.indexOf(i) >= 0 ? 'weg' : G.status === 'eingeloggt' && i === G.wahl ? 'eingeloggt' : (G.status === 'richtig' || G.status === 'falsch') && i === r ? 'richtig' : G.status === 'falsch' && i === G.wahl ? 'falsch' : '';
+      return '<button type="button" class="' + cls + '" data-act="mi" data-w="' + i + '"' + (q.zuFr ? ' lang="' + SPR.code + '"' : '') + (G.status !== 'frage' ? ' disabled' : '') + '><b>' + 'ABCD'[i] + ':</b><span>' + esc(o.t) + '</span>' + (q.pub ? '<span class="pz">' + q.pub[i] + ' %</span>' : '') + '</button>'; }).join('') + '</div>' +
+    '<div class="mi-joker"><button type="button" data-act="mi-halb"' + (G.joker.halb && G.status === 'frage' ? '' : ' disabled') + '>50:50</button><button type="button" data-act="mi-pub"' + (G.joker.pub && G.status === 'frage' ? '' : ' disabled') + '>👥 Publikum</button>' +
+      '<button type="button" data-act="mi-aus"' + (G.status === 'frage' && G.nr ? '' : ' disabled') + '>💼 Aussteigen</button></div></div>';
+}
+
 function rGame(){
   if (!G){ view = 'spiele'; render(); return; }
   if (G.fertig){
@@ -1756,9 +2029,15 @@ function rGame(){
     if (G.typ === 'turbo') werte = [[G.richtig, 'richtig'], [G.falsch, 'falsch'], [G.best, 'beste Serie']];
     else if (G.typ === 'memory') werte = [[G.richtig, 'Paare'], [G.fehler, 'Fehlgriffe'], [Math.floor(sek / 60) + ':' + ('0' + sek % 60).slice(-2), 'Zeit']];
     else if (G.typ === 'salat') werte = [[G.richtig + ' / ' + G.anzahl, 'Wörter'], [G.tipps, 'Tipps'], [Math.floor(sek / 60) + ':' + ('0' + sek % 60).slice(-2), 'Zeit']];
-    else werte = [[G.geloest, 'Wörter gelöst'], [Object.keys(G.b.geraten).length, 'Buchstaben'], [Math.floor(sek / 60) + ':' + ('0' + sek % 60).slice(-2), 'Zeit']];
-    main.innerHTML = '<div class="g-ende"><div class="sp-ergebnis"><div class="eyebrow" style="color:#fff;opacity:.8">' + g.bild + ' ' + g.name + '</div><div class="gross">' + G.punkte + '</div>' +
-      (G.neuRekord ? '<span class="rekord">Neuer Rekord!</span>' : '<p style="margin-top:8px;opacity:.8">Rekord: ' + gRekord(G.typ) + '</p>') +
+    else if (G.typ === 'ballon') werte = [[G.geloest, 'Wörter gelöst'], [Object.keys(G.b.geraten).length, 'Buchstaben'], [Math.floor(sek / 60) + ':' + ('0' + sek % 60).slice(-2), 'Zeit']];
+    else if (G.typ === 'maulwurf') werte = [[G.richtig, 'Treffer'], [G.falsch, 'daneben'], [G.best, 'beste Serie']];
+    else if (G.typ === 'rennen') werte = [[G.richtig, 'Tore'], [G.level, 'Level'], [G.best, 'beste Serie']];
+    else werte = [[G.richtig + ' / 15', 'Fragen'], [(G.joker.halb ? 0 : 1) + (G.joker.pub ? 0 : 1), 'Joker'], [G.ausgestiegen ? 'ja' : 'nein', 'ausgestiegen']];
+    var med = gMedaille(G.typ, G.punkte), naechste = (MEDAILLEN[G.typ] || [])[med], eur = G.typ === 'millionaer' ? ' €' : '';
+    main.innerHTML = '<div class="g-ende"><div class="sp-ergebnis"><div class="eyebrow" style="color:#fff;opacity:.8">' + g.bild + ' ' + g.name + '</div><div class="gross">' + gZahl(G.punkte) + eur + '</div>' +
+      (G.typ === 'millionaer' && G.punkte >= 1000000 ? '<span class="rekord">MILLIONÄR!</span> ' : '') +
+      (G.neuRekord ? '<span class="rekord">Neuer Rekord!</span>' : '<p style="margin-top:8px;opacity:.8">Rekord: ' + gZahl(gRekord(G.typ)) + eur + '</p>') + gMedHTML(med) +
+      '<div class="ziel-hinweis">' + (naechste ? 'Noch ' + gZahl(naechste - G.punkte) + eur + ' bis ' + ['Bronze', 'Silber', 'Gold'][med] + '!' : 'Alle drei Medaillen! Stark!') + '</div>' +
       '<div class="sp-werte">' + werte.map(function(x){ return '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('') + '</div></div>' +
       (G.verpasst.length ? '<section class="block"><h2>Diese Wörter solltest du dir noch anschauen</h2>' + hilftHTML(G.verpasst.slice(0, 12), false) + '</section>' : '') +
       '<div class="aktionen"><button type="button" class="btn prim gross" data-act="g-start" data-w="' + G.typ + '">Nochmal spielen</button>' +
@@ -1766,7 +2045,7 @@ function rGame(){
       '<button type="button" class="btn zweit" data-act="go" data-w="spiele">Andere Spiele</button></div></div>';
     return;
   }
-  ({ turbo:rTurbo, memory:rMemory, salat:rSalat, ballon:rBallon })[G.typ]();
+  ({ turbo:rTurbo, memory:rMemory, salat:rSalat, ballon:rBallon, maulwurf:rMaulwurf, rennen:rRennen, millionaer:rMillionaer })[G.typ]();
 }
 function gameKlick(act, w, b){
   switch (act){
@@ -1783,6 +2062,12 @@ function gameKlick(act, w, b){
     case 'bs-tipp': bsTipp(); return true;
     case 'bs-skip': bsSkip(); return true;
     case 'bl': blRaten(w); return true;
+    case 'mw': mwHau(+w); return true;
+    case 'rn': rnLenken(G.spur + (+w)); return true;
+    case 'mi': miWahl(+w); return true;
+    case 'mi-halb': miHalb(); return true;
+    case 'mi-pub': miPub(); return true;
+    case 'mi-aus': miAussteigen(); return true;
   }
   return false;
 }
@@ -2440,7 +2725,7 @@ function txKlick(act, w, b){
 /* ----- KI-Lernhelfer ----- */
 var KIURL = 'https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.86/+esm';
 var KISERVER = 'https://vokabel-ki.hallosuperbs.workers.dev';
-var STAND = '2efaa27811';
+var STAND = 'bae8649d29';
 /* Neue Version da? Safari und GitHub Pages halten alte Seiten sonst eine Weile im Zwischenspeicher. */
 function standPruefen(){
   if (!STAND || imClaude() || !/^https?:$/.test(location.protocol)) return;
@@ -3387,6 +3672,8 @@ document.addEventListener('submit', function(ev){
 });
 document.addEventListener('keydown', function(ev){
   if (view === 'game' && G && !G.fertig && G.typ === 'turbo' && (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight')){ ev.preventDefault(); tbAntwort(ev.key === 'ArrowRight'); return; }
+  if (view === 'game' && G && !G.fertig && G.typ === 'rennen' && (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight')){ ev.preventDefault(); rnLenken(G.spur + (ev.key === 'ArrowRight' ? 1 : -1)); return; }
+  if (view === 'game' && G && !G.fertig && G.typ === 'ballon' && /^[a-zäöüß]$/i.test(ev.key) && !ev.ctrlKey && !ev.metaKey){ var bt = document.querySelector('[data-act=bl][data-w="' + ev.key.toLowerCase() + '"]:not([disabled])'); if (bt){ ev.preventDefault(); bt.click(); } return; }
   if (ev.key === 'Escape'){ var ue = document.querySelector('.ueberlage'); if (ue){ ue.remove(); return; } }
   if (ev.target.id === 'ki-text' && ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing){ ev.preventDefault(); var f = $('#f-ki'); if (f) f.requestSubmit ? f.requestSubmit() : kiSenden(ev.target.value); return; }
   if ((ev.key === 'Enter' || ev.key === ' ') && (ev.target.id === 'flip' || ev.target.id === 'motjour' || ev.target.id === 'worum')){ ev.preventDefault(); ev.target.click(); }
