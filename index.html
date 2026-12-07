@@ -240,6 +240,95 @@ main.blatt{animation:blatt .26s ease-out}
 .neu-spiel span span{font-size:.86rem;opacity:.8}
 .neu-spiel .badge{background:var(--cta);color:var(--on-cta);margin-left:6px;vertical-align:2px}
 @media (prefers-reduced-motion:reduce){.sp-sterne,.sp-sterne2{animation:none}.sp-meteor.nah .sp-stein{animation:none}}
+/* ---------- Spiele-Arcade ---------- */
+.arcade{display:flex;flex-direction:column;gap:14px}
+.arcade-quelle{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:16px;background:var(--paper);border:1px solid var(--rule);font-size:.9rem;color:var(--ink2)}
+.arcade-quelle b{color:var(--ink)}
+.spiele-liste{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:620px){.spiele-liste{grid-template-columns:1fr 1fr}}
+.spiel-karte{position:relative;display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;border:1px solid rgba(255,255,255,.12);color:#fff;text-align:left;cursor:pointer;overflow:hidden;
+  background:radial-gradient(90% 130% at 100% 0%,var(--sk-glow),transparent 62%),linear-gradient(160deg,#070b1d,#121a3a);box-shadow:0 12px 30px -16px var(--sk-glow);transition:transform .12s}
+.spiel-karte:active{transform:scale(.98)}
+.spiel-karte .sk-bild{flex:none;width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.9rem;background:var(--sk-farbe);box-shadow:0 0 22px var(--sk-glow)}
+.spiel-karte b{display:block;font-family:var(--f-display);font-size:1.15rem}
+.spiel-karte .sk-txt{font-size:.86rem;opacity:.82}
+.spiel-karte .sk-rekord{display:inline-block;margin-top:6px;font-size:.76rem;font-weight:800;letter-spacing:.04em;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.12)}
+.g{display:flex;flex-direction:column;gap:12px;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.g-hud{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:16px;background:linear-gradient(160deg,#070b1d,#121a3a);color:#fff;font-weight:800;font-variant-numeric:tabular-nums}
+.g-hud .g-pkt{font-size:1.35rem;text-shadow:0 0 12px rgb(var(--accent-rgb) / .8)}
+.g-hud small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.g-zeit{height:10px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
+.g-zeit i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#4cd6ff,#9b7bff);transition:width .1s linear}
+.g-zeit.knapp i{background:linear-gradient(90deg,#ff7a3d,#ff3d6e)}
+.g-flash-gut{animation:g-gut .35s}.g-flash-schlecht{animation:g-schlecht .4s}
+@keyframes g-gut{0%{box-shadow:0 0 0 0 rgba(120,255,170,.0)}30%{box-shadow:0 0 0 6px rgba(120,255,170,.55)}100%{box-shadow:0 0 0 0 rgba(120,255,170,0)}}
+@keyframes g-schlecht{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+/* Turbo */
+.tb-karte{min-height:230px;border-radius:24px;padding:22px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;color:#fff;
+  background:radial-gradient(120% 90% at 50% 0%,rgba(76,214,255,.25),transparent 60%),linear-gradient(170deg,#0a1230,#151d44);border:1px solid rgba(255,255,255,.12)}
+.tb-fr{font-family:var(--f-display);font-size:clamp(1.6rem,7vw,2.3rem);font-weight:800;line-height:1.15;overflow-wrap:anywhere}
+.tb-gleich{opacity:.6;font-weight:800;letter-spacing:.2em}
+.tb-de{font-size:clamp(1.1rem,5vw,1.4rem);font-weight:700;overflow-wrap:anywhere;padding:8px 14px;border-radius:14px;background:rgba(255,255,255,.08)}
+.tb-streak{font-weight:900;color:#ffd27a;min-height:1.4em}
+.tb-knoepfe{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tb-knoepfe button{min-height:84px;border-radius:22px;border:0;font-size:2.2rem;font-weight:900;color:#fff;cursor:pointer;transition:transform .08s}
+.tb-knoepfe button:active{transform:scale(.95)}
+.tb-nein{background:linear-gradient(160deg,#ff5d73,#c22a4a);box-shadow:0 10px 24px -10px #ff3d6e}
+.tb-ja{background:linear-gradient(160deg,#4be38f,#1b9f5a);box-shadow:0 10px 24px -10px #2fd27b}
+.tb-knoepfe span{display:block;font-size:.8rem;font-weight:800;letter-spacing:.06em;opacity:.9}
+/* Memory */
+.mm-brett{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (min-width:560px){.mm-brett{grid-template-columns:repeat(4,1fr)}}
+.mm-karte{position:relative;aspect-ratio:3/3.4;border:0;padding:0;background:none;cursor:pointer;perspective:700px}
+.mm-in{position:absolute;inset:0;transition:transform .35s;transform-style:preserve-3d}
+.mm-karte.offen .mm-in,.mm-karte.weg .mm-in{transform:rotateY(180deg)}
+.mm-vorne,.mm-hinten{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;padding:8px;text-align:center}
+.mm-vorne{background:repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0 8px,transparent 8px 16px),linear-gradient(160deg,#5b3fd1,#2c1b78);border:1px solid rgba(255,255,255,.18);font-size:1.6rem;color:rgba(255,255,255,.7)}
+.mm-hinten{transform:rotateY(180deg);background:var(--paper);border:1px solid var(--rule);color:var(--ink);font-weight:750;font-size:.92rem;line-height:1.2;overflow-wrap:anywhere;hyphens:auto}
+.mm-hinten.fr{font-family:var(--f-display);font-size:1rem}
+.mm-karte.weg .mm-hinten{background:linear-gradient(160deg,#2fd27b,#168a4c);color:#fff;border-color:transparent;animation:mm-weg .5s}
+.mm-karte.falsch .mm-hinten{background:linear-gradient(160deg,#ff5d73,#a8203c);color:#fff}
+@keyframes mm-weg{50%{transform:rotateY(180deg) scale(1.08)}}
+/* Buchstabensalat und Ballon */
+.bs-frage{padding:18px 16px;border-radius:22px;text-align:center;color:#fff;background:radial-gradient(120% 90% at 50% 0%,rgba(80,230,160,.22),transparent 60%),linear-gradient(170deg,#0a1a20,#11303a);border:1px solid rgba(255,255,255,.12)}
+.bs-frage small{display:block;opacity:.7;font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.bs-frage b{font-size:clamp(1.2rem,5.5vw,1.6rem);overflow-wrap:anywhere}
+.bs-loesung{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:5px;min-height:56px;padding:6px 0}
+.bs-fix{font-family:var(--f-display);font-size:1.3rem;font-weight:800;color:var(--ink2);margin-right:6px;align-self:center}
+.bs-platz{width:34px;height:44px;border-radius:10px;border:2px dashed var(--rule);display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-size:1.4rem;font-weight:800;color:var(--ink);background:transparent;padding:0;cursor:pointer}
+.bs-platz.voll{border-style:solid;border-color:var(--accent);background:rgb(var(--accent-rgb) / .12)}
+.bs-platz.tipp{border-color:#ffd27a;color:#ffd27a}
+.bs-trenn{width:14px;text-align:center;font-size:1.3rem;font-weight:800;color:var(--ink2)}
+.bs-loesung.gut .bs-platz{border-color:var(--good);background:var(--good-soft);color:var(--good)}
+.bs-loesung.schlecht{animation:g-schlecht .4s}
+.bs-kacheln{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.bs-kachel{width:46px;height:52px;border-radius:12px;border:0;font-family:var(--f-display);font-size:1.5rem;font-weight:800;color:#06210f;cursor:pointer;background:linear-gradient(170deg,#9cf5c4,#45c98a);box-shadow:0 5px 0 #23845a;transition:transform .08s}
+.bs-kachel:active{transform:translateY(3px);box-shadow:0 2px 0 #23845a}
+.bs-kachel:disabled{opacity:.15;box-shadow:none}
+.g-steuer{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.bl-himmel{position:relative;height:200px;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#3b2a7a,#c15a8a 70%,#f2a36b);border:1px solid rgba(255,255,255,.12)}
+.bl-wolke{position:absolute;width:90px;height:28px;border-radius:20px;background:rgba(255,255,255,.35);filter:blur(1px);animation:bl-wolke 18s linear infinite}
+@keyframes bl-wolke{from{transform:translateX(-120px)}to{transform:translateX(520px)}}
+.bl-korb{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;transition:bottom .5s}
+.bl-ballons{display:flex;align-items:flex-end;justify-content:center;gap:2px;height:84px}
+.bl-ballon{width:28px;height:36px;border-radius:50% 50% 46% 46%;position:relative;box-shadow:inset -4px -6px 0 rgba(0,0,0,.18),inset 4px 4px 0 rgba(255,255,255,.3);animation:bl-schweben 2.6s ease-in-out infinite alternate}
+.bl-ballon::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:30px;background:rgba(255,255,255,.7)}
+.bl-ballon.platzt{animation:bl-platzt .45s forwards}
+@keyframes bl-schweben{to{transform:translateY(-6px)}}
+@keyframes bl-platzt{50%{transform:scale(1.5);opacity:.8}100%{transform:scale(.1);opacity:0}}
+.bl-gondel{margin-top:26px;font-size:2.2rem;line-height:1}
+.bl-wort{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;font-family:var(--f-display);font-size:1.7rem;font-weight:800;min-height:48px;align-items:flex-end}
+.bl-wort span{min-width:24px;border-bottom:3px solid var(--ink2);text-align:center;line-height:1.2}
+.bl-wort span.frei{border-bottom-color:transparent}
+.bl-wort span.auf{color:var(--accent)}
+.bl-wort span.rot{color:var(--bad)}
+.bl-tasten{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.bl-tasten button{min-height:46px;border-radius:10px;border:1px solid var(--rule);background:linear-gradient(160deg,var(--card-a),var(--card-b));color:var(--ink);font-weight:800;font-size:1.1rem;cursor:pointer;padding:0}
+.bl-tasten button.gut{background:var(--good);color:#06210f;border-color:transparent}
+.bl-tasten button.schlecht{background:rgba(255,90,110,.25);color:var(--ink2);border-color:transparent}
+.g-ende{display:flex;flex-direction:column;gap:16px}
+.g-ende .aktionen{display:flex;flex-direction:column;gap:10px}
+.g-ende .aktionen .btn{flex:none;min-height:54px;height:auto}
 /* ---------- Start: neue Teile ---------- */
 .cover-nav .nav.hilfe{margin-right:auto}
 /* Fach wählen: Französisch oder Englisch */
@@ -1201,11 +1290,11 @@ function render(){
   var f = document.activeElement && document.activeElement.id;
   document.body.classList.toggle('deckel', view === 'start' || view === 'sprache' || view === 'klasse');
   kopf();
-  ({ start:rStart, wahl:rWahl, art:rArt, opt:rOpt, runde:rRunde, ende:rEnde, ueben:rUeben, liste:rListe, mehr:rMehr, tut:rTut, texte:rTexte, text:rText, tq:rTq, ord:rOrd, tw:rTw, ki:rKi, design:rDesign, sprache:rSprache, klasse:rKlasse, woerter:rWoerter, spiel:rSpiel })[view]();
+  ({ start:rStart, wahl:rWahl, art:rArt, opt:rOpt, runde:rRunde, ende:rEnde, ueben:rUeben, liste:rListe, mehr:rMehr, tut:rTut, texte:rTexte, text:rText, tq:rTq, ord:rOrd, tw:rTw, ki:rKi, design:rDesign, sprache:rSprache, klasse:rKlasse, woerter:rWoerter, spiel:rSpiel, spiele:rSpiele, game:rGame })[view]();
   if (f){ var e = document.getElementById(f); if (e && e !== document.activeElement){ try { e.focus({preventScroll:true}); } catch(_){} } }
 }
 function kopf(){
-  var zurueck = { woerter:'wahl', design:'start', ki:'start', wahl:'start', art:'wahl', opt:'art', liste:'start', mehr:'start', ende:'start', texte:'start', text:'texte', tw:'text' }[view];
+  var zurueck = { spiele:'start', woerter:'wahl', design:'start', ki:'start', wahl:'start', art:'wahl', opt:'art', liste:'start', mehr:'start', ende:'start', texte:'start', text:'texte', tw:'text' }[view];
   if (view === 'start' || view === 'sprache' || view === 'klasse') topEl.innerHTML = '';
   else if (view === 'tut') topEl.innerHTML = '<div class="titel"><b>Anleitung</b><span>Schritt ' + (tutI + 1) + ' von ' + TUT.length + '</span></div>' +
       '<button type="button" class="nav" data-act="tut-zu" aria-label="Anleitung schließen">' + svg(P.x, 18) + 'Schließen</button>';
@@ -1220,7 +1309,12 @@ function kopf(){
   }
   else if (view === 'spiel'){
     topEl.innerHTML = '<div class="titel"><b>Meteoriten-Spiel</b><span>' + (SP && SP.fertig ? 'Geschafft' : 'Rekord: ' + spielRekord()) + '</span></div>' +
-      '<button type="button" class="nav" data-act="go" data-w="start" aria-label="Spiel beenden">' + svg(P.x, 18) + 'Beenden</button>';
+      '<button type="button" class="nav" data-act="go" data-w="spiele" aria-label="Spiel beenden">' + svg(P.x, 18) + 'Beenden</button>';
+  }
+  else if (view === 'game' && G){
+    var gg = SPIELE.filter(function(x){ return x.id === G.typ; })[0];
+    topEl.innerHTML = '<div class="titel"><b>' + gg.bild + ' ' + gg.name + '</b><span>' + (G.fertig ? 'Geschafft' : 'Rekord: ' + gRekord(G.typ)) + '</span></div>' +
+      '<button type="button" class="nav" data-act="go" data-w="spiele" aria-label="Spiel beenden">' + svg(P.x, 18) + 'Beenden</button>';
   }
   else if (view === 'runde' || view === 'ueben'){
     var a = art(view === 'runde' ? R.art : U.modus);
@@ -1228,7 +1322,7 @@ function kopf(){
       '<button type="button" class="nav" data-act="go" data-w="start" aria-label="Beenden und zur Startseite">' + svg(P.x, 18) + 'Beenden</button>';
   } else {
     topEl.innerHTML = '<button type="button" class="nav" data-act="go" data-w="' + zurueck + '">' + svg(P.back, 18) + (zurueck === 'start' ? 'Start' : 'Zurück') + '</button>' +
-      '<div class="titel" style="text-align:right"><b>' + ({ wahl:'Lernen', art:'Lernen', opt:'Lernen', liste:'Alle Wörter', woerter:'Wörter wählen', mehr:'Mehr', ende:'Geschafft', texte:'Texte', text:'Text', tw:'Wörter zum Text', design:'Design' })[view] + '</b></div>';
+      '<div class="titel" style="text-align:right"><b>' + ({ wahl:'Lernen', art:'Lernen', opt:'Lernen', liste:'Alle Wörter', woerter:'Wörter wählen', spiele:'Spiele', mehr:'Mehr', ende:'Geschafft', texte:'Texte', text:'Text', tw:'Wörter zum Text', design:'Design' })[view] + '</b></div>';
   }
 }
 
@@ -1323,7 +1417,7 @@ function rStart(){
       (u.faellig ? '<button type="button" class="btn zweit" data-act="faellig">Nur die ' + wort(u.faellig, 'fällige Wiederholung', 'fälligen Wiederholungen') + '</button>' : '') +
       (texte().length ? '<button type="button" class="btn zweit" data-act="go" data-w="texte">' + svg(P.buch, 20) + 'Texte aus dem Buch verstehen</button>' : '') +
       '<button type="button" class="btn zweit" data-act="ki-oeffnen">' + svg(P.ki, 20) + 'KI-Lernhelfer<span class="beta">Beta</span><span class="beta" id="ki-knopf-status"' + (KI.engine || KI.online || KI.laedt ? '' : ' hidden') + '>' + (KI.engine || KI.online ? 'bereit' : KI.laedt ? Math.round(KI.fortschritt * 100) + ' %' : '') + '</span></button></div>' +
-    '<button type="button" class="neu-spiel" data-act="spiel-start"><span class="bild">' + svg(P.spiel, 24) + '</span><span><b>Meteoriten-Spiel<span class="badge">Neu</span></b><span>' + (spielRekord() ? 'Dein Rekord: ' + spielRekord() + ' Punkte. Schaffst du mehr?' : 'Schieß die Wörter ab, bevor sie einschlagen.') + '</span></span></button>' +
+    '<button type="button" class="neu-spiel" data-act="go" data-w="spiele"><span class="bild" aria-hidden="true" style="font-size:1.5rem">🎮</span><span><b>Spiele<span class="badge">5 Spiele</span></b><span>Meteoriten, Turbo-Check, Memory, Buchstabensalat und Ballonfahrt</span></span></button>' +
     (S.tut ? '' : '<button type="button" class="anleitung-karte" data-act="tut" data-w="0"><span class="bild">' + svg(P.hilfe, 26) + '</span><span><b>Neu hier?</b><span>Schau dir die Anleitung an. Sie dauert nur eine Minute.</span></span></button>') +
     mot +
     '<div class="zahlen"><div class="zahl"><b>' + u.fach[6] + '</b><span>Wörter sitzen</span></div><div class="zahl"><b>' + u.faellig + '</b><span>heute fällig</span></div><div class="zahl"><b>' + serie + '</b><span>' + (serie === 1 ? 'Tag' : 'Tage') + ' in Folge</span></div></div>' +
@@ -1448,13 +1542,258 @@ function rWoerter(){
 }
 
 
+
+/* ---------- Spiele-Arcade ---------- */
+var SPIELE = [
+  { id:'meteor', name:'Meteoriten', txt:'Schieß die Wörter ab, bevor sie einschlagen.', bild:'☄️', farbe:'linear-gradient(160deg,#ffb86b,#e8572a)', glow:'rgba(255,110,40,.55)', min:4 },
+  { id:'turbo', name:'Turbo-Check', txt:'60 Sekunden: Stimmt die Übersetzung oder nicht? So schnell du kannst!', bild:'⚡', farbe:'linear-gradient(160deg,#4cd6ff,#2f6bff)', glow:'rgba(60,170,255,.55)', min:4 },
+  { id:'memory', name:'Memory', txt:'Dreh die Karten um und finde die Paare. Je schneller, desto mehr Punkte.', bild:'🃏', farbe:'linear-gradient(160deg,#a58bff,#5b3fd1)', glow:'rgba(150,110,255,.55)', min:6 },
+  { id:'salat', name:'Buchstabensalat', txt:'Bring die durcheinandergewirbelten Buchstaben in die richtige Reihenfolge.', bild:'🔤', farbe:'linear-gradient(160deg,#9cf5c4,#2fae72)', glow:'rgba(70,220,150,.5)', min:3 },
+  { id:'ballon', name:'Ballonfahrt', txt:'Errate das Wort Buchstabe für Buchstabe, bevor alle Ballons platzen.', bild:'🎈', farbe:'linear-gradient(160deg,#ff9ac1,#e0457b)', glow:'rgba(255,90,150,.5)', min:3 }
+];
+var G = null;
+function gRekord(id){ return (S.spiel || {})[id === 'meteor' ? fachKey() : fachKey() + ':' + id] || 0; }
+function gRekordSetzen(id, p){ S.spiel = S.spiel || {}; S.spiel[id === 'meteor' ? fachKey() : fachKey() + ':' + id] = p; speichern(); }
+/* Wörter fürs Spiel: die Auswahl, sonst alle Wörter des Fachs */
+function gWoerter(){ var p = pool(); return p.length >= 6 ? p : CARDS.filter(function(c){ return zaehlt(c) && !c.own; }); }
+function gAuswahl(){ return pool().length >= 6; }
+/* Fremdwort zum Buchstabieren aufbereiten: { fix:'la ', ziel:'chambre' } oder null */
+function gWort(c){
+  var t = c.fr.replace(/\([^)]*\)/g, ' ').split(/\s+\/\s+|,\s+/)[0].replace(/\s*\+\s*inf\.?/, '').replace(/\s+(qn\/qc|qc\/qn|qn|qc|sb\/sth|sth\/sb|sb|sth)(\/)?(\s|$)/g, ' ')
+    .replace(/^(le|la)\/(le|la)\s/, '$1 ').replace(/^(il|ils)\/(elle|elles)\s/i, '$1 ').replace(/[!?.…]+$/, '').replace(/\s+/g, ' ').trim();
+  if (/^\S+\/\S+$/.test(t)) t = t.split('/')[0];
+  if (/[\/…+=()0-9]/.test(t)) return null;
+  var m = /^(le |la |les |l'|un |une |des |the |a |an |to )(.+)$/i.exec(t), fix = m ? m[1] : '', ziel = m ? m[2] : t;
+  if (!/^[a-zàâäçéèêëîïôöùûüÿœæ' -]+$/i.test(ziel)) return null;
+  var n = ziel.replace(/[' -]/g, '').length;
+  return n >= 3 && n <= 14 ? { fix:fix, ziel:ziel } : null;
+}
+function gText(c){ return c.fr.replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim(); }
+function gBuchst(ch){ return noAcc(ch.toLowerCase()).replace('œ', 'oe').replace('æ', 'ae'); }
+function rSpiele(){
+  var n = gWoerter().length, aus = gAuswahl();
+  main.innerHTML = '<div class="arcade"><div class="kopf"><h1>Spiele</h1><p>Lernen mit Spaß: Jedes Spiel fragt deine Vokabeln ab. Deine Rekorde werden gespeichert.</p></div>' +
+    '<div class="arcade-quelle"><span>Es spielen <b>' + (aus ? 'deine ausgewählten Wörter' : 'alle Wörter') + '</b> (' + n + ')</span><button type="button" class="btn klein" data-act="go" data-w="wahl">Ändern</button></div>' +
+    '<div class="spiele-liste">' + SPIELE.map(function(g){ var r = gRekord(g.id);
+      return '<button type="button" class="spiel-karte" style="--sk-farbe:' + g.farbe + ';--sk-glow:' + g.glow + '" data-act="g-start" data-w="' + g.id + '"><span class="sk-bild" aria-hidden="true">' + g.bild + '</span><span><b>' + g.name + '</b><span class="sk-txt">' + g.txt + '</span><br><span class="sk-rekord">' + (r ? 'Rekord: ' + r : 'Noch kein Rekord') + '</span></span></button>'; }).join('') +
+    '</div></div>';
+}
+function gStart(id){
+  var w = gWoerter(), g = SPIELE.filter(function(x){ return x.id === id; })[0];
+  if (id === 'meteor'){ spielStart(); return; }
+  if (id === 'salat' || id === 'ballon'){ w = w.filter(function(c){ return !!gWort(c); }); }
+  if (w.length < g.min){ toast(id === 'salat' || id === 'ballon' ? 'Dafür gibt es in deiner Auswahl zu wenige passende Wörter. Wähle mehr aus.' : 'Wähle mindestens ' + g.min + ' Wörter aus.'); go('wahl'); return; }
+  G = { typ:id, w:w, stapel:shuffle(w.slice()), punkte:0, verpasst:[], richtig:0, fertig:false, start:Date.now(), rekordVorher:gRekord(id), werte:[] };
+  if (id === 'turbo'){ G.ende = Date.now() + 60000; G.streak = 0; G.best = 0; G.falsch = 0; tbNeu(); }
+  if (id === 'memory'){ G.runde = 0; G.runden = Math.min(3, Math.floor(w.length / 6)) || 1; G.fehler = 0; G.zuege = 0; mmBrett(); }
+  if (id === 'salat'){ G.nr = 0; G.anzahl = Math.min(10, w.length); G.tipps = 0; bsNeu(); }
+  if (id === 'ballon'){ G.ballons = 7; G.geloest = 0; blNeu(); }
+  go('game'); gUhr();
+}
+function gZiehen(){ if (!G.stapel.length) G.stapel = shuffle(G.w.slice()); return G.stapel.shift(); }
+function gVerpasst(c){ if (G.verpasst.indexOf(c) < 0) G.verpasst.push(c); }
+function gUhr(){
+  clearInterval(gUhr.t);
+  gUhr.t = setInterval(function(){
+    if (!G || G.fertig || view !== 'game'){ clearInterval(gUhr.t); return; }
+    var e = $('#g-uhr');
+    if (G.typ === 'turbo'){
+      var rest = Math.max(0, G.ende - Date.now()), bar = $('#g-zeit');
+      if (e) e.textContent = Math.ceil(rest / 1000) + ' s';
+      if (bar){ bar.firstChild.style.width = (rest / 600) + '%'; bar.classList.toggle('knapp', rest < 10000); }
+      if (rest <= 0) gEnde();
+    } else if (e){ var sek = Math.floor((Date.now() - G.start) / 1000); e.textContent = Math.floor(sek / 60) + ':' + ('0' + sek % 60).slice(-2); }
+  }, 100);
+}
+function gEnde(){
+  if (!G || G.fertig) return; G.fertig = true; clearInterval(gUhr.t);
+  G.neuRekord = G.punkte > G.rekordVorher && G.punkte > 0;
+  if (G.neuRekord) gRekordSetzen(G.typ, G.punkte);
+  setTimeout(function(){ if (view === 'game'){ render(); window.scrollTo(0, 0); if (G.neuRekord) konfetti(); } }, G.typ === 'turbo' ? 0 : 500);
+}
+function gHud(mitte){
+  return '<div class="g-hud"><div><small>Punkte</small><span class="g-pkt">' + G.punkte + '</span></div><div style="text-align:center">' + mitte + '</div><div style="text-align:right"><small>' + (G.typ === 'turbo' ? 'Zeit' : 'Zeit') + '</small><span id="g-uhr">' + (G.typ === 'turbo' ? '60 s' : '0:00') + '</span></div></div>';
+}
+/* --- Turbo-Check --- */
+function tbNeu(){
+  var c = gZiehen(), wahr = Math.random() < .5, de = kurzDe(c.de);
+  if (!wahr){ var andere = shuffle(G.w.filter(function(x){ return kurzDe(x.de) !== de; })); if (andere.length) de = kurzDe(andere[0].de); else wahr = true; }
+  G.q = { c:c, de:de, wahr:wahr };
+}
+function tbAntwort(ja){
+  if (G.fertig) return;
+  var ok = ja === G.q.wahr;
+  if (ok){ G.streak++; G.best = Math.max(G.best, G.streak); G.richtig++; var mult = Math.min(4, 1 + Math.floor(G.streak / 5)); G.punkte += 10 * mult; spTon('treffer'); }
+  else { G.streak = 0; G.falsch++; G.ende -= 3000; gVerpasst(G.q.c); spTon('daneben'); try { if (navigator.vibrate) navigator.vibrate(60); } catch(e){} }
+  G.fx = ok ? 'g-flash-gut' : 'g-flash-schlecht'; G.letzte = ok ? '' : (G.q.wahr ? 'Stimmte doch: ' : 'Richtig wäre: ') + gText(G.q.c) + ' = ' + kurzDe(G.q.c.de);
+  tbNeu(); render();
+}
+function rTurbo(){
+  var mult = Math.min(4, 1 + Math.floor(G.streak / 5)), rest = Math.max(0, G.ende - Date.now());
+  main.innerHTML = '<div class="g">' + gHud('<small>Serie</small>' + G.streak) +
+    '<div class="g-zeit' + (rest < 10000 ? ' knapp' : '') + '" id="g-zeit"><i style="width:' + (rest / 600) + '%"></i></div>' +
+    '<div class="tb-karte ' + (G.fx || '') + '"><div class="tb-fr" lang="' + SPR.code + '">' + esc(gText(G.q.c)) + '</div><div class="tb-gleich">=</div><div class="tb-de">' + esc(G.q.de) + '</div>' +
+      '<div class="tb-streak">' + (mult > 1 ? '🔥 Punkte ×' + mult : '') + '</div></div>' +
+    '<div class="tb-knoepfe"><button type="button" class="tb-nein" data-act="tb" data-w="0" aria-label="Stimmt nicht">✗<span>Stimmt nicht</span></button><button type="button" class="tb-ja" data-act="tb" data-w="1" aria-label="Stimmt">✓<span>Stimmt</span></button></div>' +
+    (G.letzte ? '<p class="hinweis" style="text-align:center">' + esc(G.letzte) + '</p>' : '<p class="hinweis" style="text-align:center">Jede richtige Antwort in Folge bringt mehr Punkte. Ein Fehler kostet 3 Sekunden.</p>') + '</div>';
+  G.fx = '';
+}
+/* --- Memory --- */
+function mmBrett(){
+  var gesehen = {}, wahl = [], kand = G.stapel.concat(shuffle(G.w.slice()));
+  kand.sort(function(a, b){ return (kurzDe(a.de).length + gText(a).length > 46) - (kurzDe(b.de).length + gText(b).length > 46); });
+  for (var i = 0; i < kand.length && wahl.length < 6; i++){ var c = kand[i], k = kurzDe(c.de) + '|' + gText(c); if (!gesehen[k] && !gesehen[gText(c)] && !gesehen['de' + kurzDe(c.de)]){ gesehen[k] = gesehen[gText(c)] = gesehen['de' + kurzDe(c.de)] = 1; wahl.push(c); } }
+  G.stapel = G.stapel.filter(function(c){ return wahl.indexOf(c) < 0; });
+  var karten = []; wahl.forEach(function(c, i){ karten.push({ p:i, c:c, fr:true, text:gText(c) }, { p:i, c:c, fr:false, text:kurzDe(c.de) }); });
+  G.karten = shuffle(karten); G.offen = []; G.runde++; G.brettStart = Date.now(); G.sperre = false;
+}
+function mmKlick(i){
+  var k = G.karten[i]; if (G.sperre || k.weg || k.offen || G.fertig) return;
+  k.offen = true; G.offen.push(i);
+  if (G.offen.length === 2){
+    G.zuege++;
+    var a = G.karten[G.offen[0]], b = G.karten[G.offen[1]];
+    if (a.p === b.p){ a.weg = b.weg = true; a.offen = b.offen = false; G.offen = []; G.punkte += 50; G.richtig++; spTon('treffer');
+      if (G.karten.every(function(x){ return x.weg; })){
+        var sek = (Date.now() - G.brettStart) / 1000, bonus = Math.max(0, Math.round((75 - sek) * 3)); G.punkte += bonus; spTon('level');
+        G.letzte = 'Brett geschafft! Zeitbonus +' + bonus;
+        if (G.runde >= G.runden) gEnde(); else { G.sperre = true; setTimeout(function(){ if (G && !G.fertig && view === 'game'){ mmBrett(); render(); } }, 900); }
+      }
+    } else { G.sperre = true; G.fehler++; G.punkte = Math.max(0, G.punkte - 5); a.falsch = b.falsch = true; spTon('daneben');
+      setTimeout(function(){ if (!G) return; a.offen = b.offen = a.falsch = b.falsch = false; G.offen = []; G.sperre = false; if (view === 'game' && !G.fertig) render(); }, 850);
+    }
+  }
+  render();
+}
+function rMemory(){
+  main.innerHTML = '<div class="g">' + gHud('<small>Brett</small>' + G.runde + ' / ' + G.runden) +
+    '<div class="mm-brett">' + G.karten.map(function(k, i){
+      return '<button type="button" class="mm-karte' + (k.offen ? ' offen' : '') + (k.weg ? ' weg' : '') + (k.falsch ? ' falsch' : '') + '" data-act="mm" data-w="' + i + '" aria-label="' + (k.offen || k.weg ? esc(k.text) : 'verdeckte Karte') + '">' +
+        '<span class="mm-in"><span class="mm-vorne" aria-hidden="true">?</span><span class="mm-hinten' + (k.fr ? ' fr" lang="' + SPR.code : '') + '">' + esc(k.text) + '</span></span></button>'; }).join('') + '</div>' +
+    '<p class="hinweis" style="text-align:center">' + esc(G.letzte || 'Finde zu jedem Wort die Übersetzung. Jedes Paar gibt 50 Punkte, ein Fehlgriff kostet 5.') + '</p></div>';
+}
+/* --- Buchstabensalat --- */
+function bsNeu(){
+  var c = gZiehen(), x = gWort(c), buch = [];
+  x.ziel.split('').forEach(function(ch){ if (!/[' -]/.test(ch)) buch.push(ch); });
+  var k = shuffle(buch.slice()); for (var t = 0; t < 5 && k.join('') === buch.join(''); t++) shuffle(k);
+  G.nr++; G.b = { c:c, fix:x.fix, ziel:x.ziel, buch:buch, kacheln:k.map(function(ch){ return { ch:ch, weg:false }; }), gesetzt:[], tipp:0, fx:'' };
+}
+function bsSetzen(i){
+  var b = G.b, kach = b.kacheln[i]; if (!kach || kach.weg || b.fertig) return;
+  kach.weg = true; b.gesetzt.push(i);
+  if (b.gesetzt.length === b.buch.length){
+    var wort = b.gesetzt.map(function(j){ return b.kacheln[j].ch; }).join('');
+    if (gBuchst(wort) === gBuchst(b.buch.join(''))){
+      b.fertig = true; b.fx = 'gut'; var pts = Math.max(5, b.buch.length * 10 - b.tipp * 15); G.punkte += pts; G.richtig++; G.letzte = '+' + pts + ' Punkte'; spTon('treffer');
+      if (b.tipp) gVerpasst(b.c);
+      setTimeout(function(){ if (!G || G.fertig || view !== 'game') return; if (G.nr >= G.anzahl) gEnde(); else { bsNeu(); render(); } }, 900);
+    } else {
+      b.fx = 'schlecht'; spTon('daneben');
+      setTimeout(function(){ if (!G || G.b !== b) return; var richtigBis = 0; while (richtigBis < b.gesetzt.length && gBuchst(b.kacheln[b.gesetzt[richtigBis]].ch) === gBuchst(b.buch[richtigBis])) richtigBis++;
+        b.gesetzt.splice(richtigBis).forEach(function(j){ b.kacheln[j].weg = false; }); b.fx = ''; if (view === 'game') render(); }, 650);
+    }
+  }
+  render();
+}
+function bsZurueck(ab){ var b = G.b; if (b.fertig) return; b.gesetzt.splice(ab).forEach(function(j){ b.kacheln[j].weg = false; }); render(); }
+function bsTipp(){
+  var b = G.b; if (b.fertig) return;
+  var ok = 0; while (ok < b.gesetzt.length && gBuchst(b.kacheln[b.gesetzt[ok]].ch) === gBuchst(b.buch[ok])) ok++;
+  b.gesetzt.splice(ok).forEach(function(j){ b.kacheln[j].weg = false; });
+  var soll = gBuchst(b.buch[ok]), j = -1; b.kacheln.forEach(function(k, n){ if (j < 0 && !k.weg && gBuchst(k.ch) === soll) j = n; });
+  if (j >= 0){ b.tipp++; G.tipps++; bsSetzen(j); }
+}
+function bsSkip(){ var b = G.b; if (b.fertig) return; b.fertig = true; gVerpasst(b.c); G.letzte = 'Lösung: ' + b.fix + b.ziel; b.gesetzt = []; b.zeigen = true; render();
+  setTimeout(function(){ if (!G || G.fertig || view !== 'game') return; if (G.nr >= G.anzahl) gEnde(); else { bsNeu(); render(); } }, 1400); }
+function rSalat(){
+  var b = G.b, n = 0;
+  var slots = b.ziel.split('').map(function(ch){
+    if (/[' -]/.test(ch)) return '<span class="bs-trenn">' + (ch === ' ' ? '&nbsp;' : esc(ch)) + '</span>';
+    var idx = n++, j = b.gesetzt[idx], voll = j !== undefined, zeichen = b.zeigen ? b.buch[idx] : voll ? b.kacheln[j].ch : '';
+    return '<button type="button" class="bs-platz' + (voll || b.zeigen ? ' voll' : '') + '" data-act="bs-platz" data-w="' + idx + '"' + (voll ? '' : ' tabindex="-1"') + '>' + esc(zeichen) + '</button>';
+  }).join('');
+  main.innerHTML = '<div class="g">' + gHud('<small>Wort</small>' + G.nr + ' / ' + G.anzahl) +
+    '<div class="bs-frage"><small>Wie heißt das auf ' + SPR.name + '?</small><b>' + esc(kurzDe(b.c.de)) + '</b></div>' +
+    '<div class="bs-loesung ' + (b.fx || '') + '" lang="' + SPR.code + '">' + (b.fix ? '<span class="bs-fix">' + esc(b.fix.trim()) + '</span>' : '') + slots + '</div>' +
+    '<div class="bs-kacheln" lang="' + SPR.code + '">' + b.kacheln.map(function(k, i){ return '<button type="button" class="bs-kachel" data-act="bs" data-w="' + i + '"' + (k.weg || b.fertig ? ' disabled' : '') + '>' + esc(k.ch) + '</button>'; }).join('') + '</div>' +
+    '<div class="g-steuer"><button type="button" class="btn klein" data-act="bs-zurueck"' + (b.gesetzt.length && !b.fertig ? '' : ' disabled') + '>⌫ Zurück</button><button type="button" class="btn klein" data-act="bs-tipp"' + (b.fertig ? ' disabled' : '') + '>💡 Tipp (−15)</button><button type="button" class="btn klein" data-act="bs-skip"' + (b.fertig ? ' disabled' : '') + '>Überspringen</button></div>' +
+    '<p class="hinweis" style="text-align:center">' + esc(G.letzte || 'Tippe die Buchstaben in der richtigen Reihenfolge an. Akzente sind schon dabei.') + '</p></div>';
+}
+/* --- Ballonfahrt --- */
+var BL_FARBEN = ['#ff5d73', '#ffb84d', '#ffe14d', '#5be38f', '#4cc9ff', '#9b7bff', '#ff8ad8'];
+function blNeu(){ var c = gZiehen(), x = gWort(c); G.b = { c:c, fix:x.fix, ziel:x.ziel, geraten:{}, fertig:false, platzt:-1 }; }
+function blOffen(ch){ return /[' -]/.test(ch) || !!G.b.geraten[gBuchst(ch)]; }
+function blRaten(l){
+  var b = G.b; if (b.fertig || b.geraten[l] || G.fertig) return;
+  var treffer = b.ziel.split('').some(function(ch){ return gBuchst(ch) === l; });
+  b.geraten[l] = treffer ? 'gut' : 'schlecht'; b.platzt = -1;
+  if (treffer){ spTon('treffer');
+    if (b.ziel.split('').every(blOffen)){ b.fertig = true; var pts = 10 + G.ballons * 3 + b.ziel.length; G.punkte += pts; G.geloest++; G.richtig++; G.letzte = 'Geschafft! +' + pts + ' Punkte' + (G.ballons < 7 ? ', und ein Ballon kommt dazu' : ''); G.ballons = Math.min(7, G.ballons + 1); spTon('level');
+      setTimeout(function(){ if (G && !G.fertig && view === 'game'){ blNeu(); G.letzte = ''; render(); } }, 1300); }
+  } else { G.ballons--; b.platzt = G.ballons; spTon('daneben'); try { if (navigator.vibrate) navigator.vibrate(50); } catch(e){}
+    if (G.ballons <= 0){ b.fertig = true; b.zeigen = true; gVerpasst(b.c); G.letzte = 'Abgestürzt! Das Wort war: ' + b.fix + b.ziel; setTimeout(gEnde, 1600); }
+  }
+  render();
+}
+function rBallon(){
+  var b = G.b, tasten = 'abcdefghijklmnopqrstuvwxyz'.split(''); if (!englisch()) tasten.push('oe');
+  var ballons = ''; for (var i = 0; i < Math.max(G.ballons, b.platzt + 1); i++) ballons += '<span class="bl-ballon' + (i === b.platzt ? ' platzt' : '') + '" style="background:' + BL_FARBEN[i % 7] + ';animation-delay:' + (i * .23) + 's"></span>';
+  var wort = b.ziel.split('').map(function(ch){ var frei = /[' -]/.test(ch), auf = blOffen(ch);
+    return '<span class="' + (frei ? 'frei' : auf ? 'auf' : b.zeigen ? 'rot' : '') + '">' + (frei ? (ch === ' ' ? '&nbsp;' : esc(ch)) : auf || b.zeigen ? esc(ch) : '&nbsp;') + '</span>'; }).join('');
+  main.innerHTML = '<div class="g">' + gHud('<small>Gelöst</small>' + G.geloest) +
+    '<div class="bl-himmel"><span class="bl-wolke" style="top:24px"></span><span class="bl-wolke" style="top:90px;animation-delay:-9s;animation-duration:24s"></span>' +
+      '<div class="bl-korb" style="bottom:' + (8 + G.ballons * 7) + 'px"><div class="bl-ballons">' + ballons + '</div><div class="bl-gondel" aria-hidden="true">🧺</div></div></div>' +
+    '<div class="bs-frage"><small>Wie heißt das auf ' + SPR.name + '?</small><b>' + esc(kurzDe(b.c.de)) + '</b></div>' +
+    '<div class="bl-wort" lang="' + SPR.code + '">' + (b.fix ? '<span class="frei" style="color:var(--ink2)">' + esc(b.fix.trim()) + '</span><span class="frei">&nbsp;</span>' : '') + wort + '</div>' +
+    '<div class="bl-tasten">' + tasten.map(function(l){ var st = b.geraten[l]; return '<button type="button" data-act="bl" data-w="' + l + '"' + (st ? ' class="' + st + '" disabled' : b.fertig ? ' disabled' : '') + '>' + (l === 'oe' ? 'œ' : l) + '</button>'; }).join('') + '</div>' +
+    '<p class="hinweis" style="text-align:center">' + esc(G.letzte || 'Akzente musst du nicht extra tippen: e findet auch é, è und ê. Jeder falsche Buchstabe lässt einen Ballon platzen.') + '</p></div>';
+}
+function rGame(){
+  if (!G){ view = 'spiele'; render(); return; }
+  if (G.fertig){
+    var g = SPIELE.filter(function(x){ return x.id === G.typ; })[0], sek = Math.round((Date.now() - G.start) / 1000), werte;
+    if (G.typ === 'turbo') werte = [[G.richtig, 'richtig'], [G.falsch, 'falsch'], [G.best, 'beste Serie']];
+    else if (G.typ === 'memory') werte = [[G.richtig, 'Paare'], [G.fehler, 'Fehlgriffe'], [Math.floor(sek / 60) + ':' + ('0' + sek % 60).slice(-2), 'Zeit']];
+    else if (G.typ === 'salat') werte = [[G.richtig + ' / ' + G.anzahl, 'Wörter'], [G.tipps, 'Tipps'], [Math.floor(sek / 60) + ':' + ('0' + sek % 60).slice(-2), 'Zeit']];
+    else werte = [[G.geloest, 'Wörter gelöst'], [Object.keys(G.b.geraten).length, 'Buchstaben'], [Math.floor(sek / 60) + ':' + ('0' + sek % 60).slice(-2), 'Zeit']];
+    main.innerHTML = '<div class="g-ende"><div class="sp-ergebnis"><div class="eyebrow" style="color:#fff;opacity:.8">' + g.bild + ' ' + g.name + '</div><div class="gross">' + G.punkte + '</div>' +
+      (G.neuRekord ? '<span class="rekord">Neuer Rekord!</span>' : '<p style="margin-top:8px;opacity:.8">Rekord: ' + gRekord(G.typ) + '</p>') +
+      '<div class="sp-werte">' + werte.map(function(x){ return '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('') + '</div></div>' +
+      (G.verpasst.length ? '<section class="block"><h2>Diese Wörter solltest du dir noch anschauen</h2>' + hilftHTML(G.verpasst.slice(0, 12), false) + '</section>' : '') +
+      '<div class="aktionen"><button type="button" class="btn prim gross" data-act="g-start" data-w="' + G.typ + '">Nochmal spielen</button>' +
+      (G.verpasst.length ? '<button type="button" class="btn zweit" data-act="g-ueben">Diese Wörter schreiben üben</button>' : '') +
+      '<button type="button" class="btn zweit" data-act="go" data-w="spiele">Andere Spiele</button></div></div>';
+    return;
+  }
+  ({ turbo:rTurbo, memory:rMemory, salat:rSalat, ballon:rBallon })[G.typ]();
+}
+function gameKlick(act, w, b){
+  switch (act){
+    case 'g-start': gStart(w); return true;
+    case 'g-ueben': if (G) rundeStart('schreiben', { karten:G.verpasst.slice() }); return true;
+  }
+  if (!G || G.fertig || view !== 'game') return false;
+  switch (act){
+    case 'tb': tbAntwort(w === '1'); return true;
+    case 'mm': mmKlick(+w); return true;
+    case 'bs': bsSetzen(+w); return true;
+    case 'bs-platz': if (G.b.gesetzt[+w] !== undefined) bsZurueck(+w); return true;
+    case 'bs-zurueck': bsZurueck(G.b.gesetzt.length - 1); return true;
+    case 'bs-tipp': bsTipp(); return true;
+    case 'bs-skip': bsSkip(); return true;
+    case 'bl': blRaten(w); return true;
+  }
+  return false;
+}
+
 /* ---------- Meteoriten-Spiel ---------- */
 var SP = null;
 function spielRekord(){ return (S.spiel || {})[fachKey()] || 0; }
 function spText(c, zuFr){ return zuFr ? kurzDe(c.de) : c.fr.replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim(); }
 function spAntwort(c, zuFr){ return zuFr ? c.fr.replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim() : kurzDe(c.de); }
 function spielStart(){
-  var p = pool(); if (p.length < 4){ toast('Wähle mindestens 4 Wörter aus.'); go('wahl'); return; }
+  var p = view === 'spiele' || view === 'spiel' ? gWoerter() : pool(); if (p.length < 4){ toast('Wähle mindestens 4 Wörter aus.'); go('wahl'); return; }
   SP = { p:p, stapel:shuffle(p.slice()), punkte:0, leben:3, level:1, treffer:0, combo:0, maxCombo:0, verpasst:[], richtig:0, gesehen:0, m:null, laeuft:false, raf:0, letzte:0, pause:false, warte:0, rekordVorher:spielRekord(), fertig:false };
   go('spiel');
 }
@@ -1572,7 +1911,7 @@ function rSpiel(){
       (SP.verpasst.length ? '<section class="block"><h2>Diese Wörter hast du verpasst</h2>' + hilftHTML(SP.verpasst, false) + '</section>' : '') +
       '<div class="aktionen" style="display:flex;flex-direction:column;gap:10px"><button type="button" class="btn prim gross" data-act="sp-nochmal">Nochmal spielen</button>' +
       (SP.verpasst.length ? '<button type="button" class="btn zweit" data-act="sp-ueben">Verpasste Wörter schreiben üben</button>' : '') +
-      '<button type="button" class="btn zweit" data-act="go" data-w="start">Zur Startseite</button></div></div>';
+      '<button type="button" class="btn zweit" data-act="go" data-w="spiele">Andere Spiele</button></div></div>';
     return;
   }
   var h = Math.max(300, Math.min(620, window.innerHeight - 330));
@@ -2101,7 +2440,7 @@ function txKlick(act, w, b){
 /* ----- KI-Lernhelfer ----- */
 var KIURL = 'https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.86/+esm';
 var KISERVER = 'https://vokabel-ki.hallosuperbs.workers.dev';
-var STAND = '55ee1dcdd6';
+var STAND = '2efaa27811';
 /* Neue Version da? Safari und GitHub Pages halten alte Seiten sonst eine Weile im Zwischenspeicher. */
 function standPruefen(){
   if (!STAND || imClaude() || !/^https?:$/.test(location.protocol)) return;
@@ -2919,6 +3258,7 @@ document.addEventListener('click', function(ev){
   if (txKlick(act, w, b)) return;
   if (kiKlick(act, w, b)) return;
   if (spielKlick(act, w, b)) return;
+  if (gameKlick(act, w, b)) return;
   switch (act){
     case 'sprich': ev.stopPropagation(); sprich(b.getAttribute('data-t')); if (b.classList.contains('hoer')){ var ip = $('#antwort'); if (ip) ip.focus(); } break;
     case 'go': go(w); break;
@@ -3046,6 +3386,7 @@ document.addEventListener('submit', function(ev){
   }
 });
 document.addEventListener('keydown', function(ev){
+  if (view === 'game' && G && !G.fertig && G.typ === 'turbo' && (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight')){ ev.preventDefault(); tbAntwort(ev.key === 'ArrowRight'); return; }
   if (ev.key === 'Escape'){ var ue = document.querySelector('.ueberlage'); if (ue){ ue.remove(); return; } }
   if (ev.target.id === 'ki-text' && ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing){ ev.preventDefault(); var f = $('#f-ki'); if (f) f.requestSubmit ? f.requestSubmit() : kiSenden(ev.target.value); return; }
   if ((ev.key === 'Enter' || ev.key === ' ') && (ev.target.id === 'flip' || ev.target.id === 'motjour' || ev.target.id === 'worum')){ ev.preventDefault(); ev.target.click(); }
