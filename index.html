@@ -1249,8 +1249,105 @@ main.auftritt .stapel i{animation:stapel .45s cubic-bezier(.2,1.4,.4,1) backward
 .btn:not(:disabled):active,.nav:active,.art:not(:disabled):active,.opt:not(:disabled):active,.sprache-karte:active{transform:scale(.97)}
 .fortschritt i,.fortschritt b,.lauf i{transition:width .45s cubic-bezier(.2,.8,.2,1)}
 @media (prefers-reduced-motion:reduce){main.auftritt .ani,main.auftritt .ring .wert,main.auftritt .bz-balken i,main.auftritt .balken i,main.auftritt .stapel i,.urteil .stempel,.karte.rein,.ki-verlauf .blase:last-child,.tut-blatt,.cover .btn.cta::after,.neu-spiel .bild,.anleitung-karte .bild,.volet.gerade,.volet.gerade .haken{animation:none!important}.welle{display:none}}
+/* ===== Cutscenes im Video-Stil: Intro, Übergänge, Finale, Film-Hintergrund ===== */
+.cs{position:fixed;inset:0;z-index:9000;overflow:hidden;color:#fff;font-family:var(--f-display);-webkit-user-select:none;user-select:none;touch-action:manipulation;cursor:pointer}
+.cs *{pointer-events:none}
+.cs .cs-skip{pointer-events:auto}
+.cs-rgb{text-shadow:-.045em 0 rgba(255,45,111,.85),.045em 0 rgba(37,244,238,.85),0 .06em .25em rgba(0,0,0,.5)}
+.cs-grain{position:absolute;inset:-60%;opacity:.13;mix-blend-mode:overlay;animation:csKorn .5s steps(5) infinite;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes csKorn{0%{transform:translate(0,0)}20%{transform:translate(-7%,4%)}40%{transform:translate(5%,-6%)}60%{transform:translate(-3%,8%)}80%{transform:translate(8%,2%)}100%{transform:translate(0,0)}}
+.cs-scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+.cs-vign{position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 50% 50%,transparent 45%,rgba(0,0,0,.75) 100%)}
+.cs-bar{position:absolute;left:0;right:0;height:10vh;background:#000;z-index:5;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.cs-bar.o{top:0;transform:translateY(-100%)} .cs-bar.u{bottom:0;transform:translateY(100%)}
+.cs.cs-lb .cs-bar{transform:none}
+.cs-hud{position:absolute;top:calc(10vh + 12px);left:16px;right:16px;z-index:6;display:flex;justify-content:space-between;font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;opacity:.85}
+.cs-hud .rec::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff2d55;margin-right:7px;vertical-align:-1px;animation:csRec 1s steps(2) infinite}
+@keyframes csRec{50%{opacity:0}}
+.cs-skip{position:absolute;right:14px;bottom:calc(10vh + 14px);z-index:7;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);color:#fff;border-radius:999px;padding:9px 16px;font:700 13px/1 var(--f-ui);letter-spacing:.04em;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.cs-blitz{position:absolute;inset:0;background:#fff;opacity:0;z-index:4}
+.cs-blitz.an{animation:csBlitz .22s ease-out}
+@keyframes csBlitz{0%{opacity:.85}100%{opacity:0}}
+
+/* Intro */
+.cs-intro{background:#05060c;transition:transform .5s cubic-bezier(.6,0,.3,1),opacity .5s,filter .5s}
+.cs-intro.raus{transform:scale(3.2);opacity:0;filter:blur(6px)}
+.cs-licht{position:absolute;width:90vmax;height:90vmax;border-radius:50%;opacity:.5;mix-blend-mode:screen;will-change:transform}
+.cs-licht.a{background:radial-gradient(circle,rgba(255,45,111,.9),transparent 62%);left:-45vmax;top:-45vmax;animation:csDriftA 4.6s ease-in-out infinite alternate}
+.cs-licht.b{background:radial-gradient(circle,rgba(37,244,238,.75),transparent 62%);right:-45vmax;bottom:-45vmax;animation:csDriftB 5.2s ease-in-out infinite alternate}
+.cs-licht.c{background:radial-gradient(circle,rgb(var(--accent-rgb) / .8),transparent 60%);left:calc(50% - 45vmax);top:calc(50% - 45vmax);opacity:.28;animation:csPuls .52s ease-out infinite}
+@keyframes csDriftA{to{transform:translate(28vmax,22vmax) scale(1.15)}}
+@keyframes csDriftB{to{transform:translate(-26vmax,-24vmax) scale(1.2)}}
+@keyframes csPuls{0%{transform:scale(1.15)}100%{transform:scale(.9)}}
+.cs-speed{position:absolute;left:50%;top:50%;width:250vmax;height:250vmax;margin:-125vmax 0 0 -125vmax;opacity:.5;
+  background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.16) 0 .6deg,transparent .6deg 5deg);
+  -webkit-mask:radial-gradient(circle,transparent 12%,#000 40%);mask:radial-gradient(circle,transparent 12%,#000 40%);animation:csSpeed 3s linear infinite}
+@keyframes csSpeed{from{transform:rotate(0) scale(1)}50%{transform:rotate(8deg) scale(1.12)}to{transform:rotate(16deg) scale(1)}}
+.cs-kamera{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 16px;z-index:3}
+.cs-kamera.wackel{animation:csWackel .32s cubic-bezier(.3,.8,.4,1)}
+@keyframes csWackel{0%{transform:translate(0,0) scale(1.06)}20%{transform:translate(-9px,6px) rotate(-1.2deg) scale(1.04)}40%{transform:translate(8px,-7px) rotate(1deg)}60%{transform:translate(-5px,3px)}80%{transform:translate(3px,-2px)}100%{transform:none}}
+.cs-wort{font-weight:900;text-transform:uppercase;line-height:.88;letter-spacing:-.03em;font-size:clamp(52px,17vw,168px);max-width:100%;overflow-wrap:anywhere}
+.cs-wort small{display:block;font-size:.32em;letter-spacing:.22em;margin-top:.35em;font-weight:800;opacity:.9}
+.cs-wort.schlag{animation:csSlam .5s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes csSlam{0%{transform:scale(2.8) skewX(-8deg);opacity:0;filter:blur(8px)}35%{opacity:1;filter:none}55%{transform:scale(.94)}100%{transform:scale(1.04)}}
+.cs-wort.gold{font-size:clamp(46px,13.5vw,150px)}
+.cs-wort.gold b{display:block;background:linear-gradient(100deg,var(--gold-a),#fff 45%,var(--gold-b) 60%,#ff2d6f);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;background-size:200% 100%;animation:csGlanz 1.4s linear infinite}
+@keyframes csGlanz{to{background-position:-200% 0}}
+.cs-wort .zeile2{display:block;animation:csSlam .5s .14s cubic-bezier(.2,1.3,.4,1) both}
+.cs-glitch{animation:csGlitch .5s steps(2) 1 both}
+@keyframes csGlitch{0%{clip-path:inset(0 0 60% 0);transform:translateX(-8px)}25%{clip-path:inset(40% 0 20% 0);transform:translateX(9px)}50%{clip-path:inset(10% 0 70% 0);transform:translateX(-4px)}75%{clip-path:inset(70% 0 0 0);transform:translateX(5px)}100%{clip-path:none;transform:none}}
+.cs-unter{margin-top:22px;font:700 13px/1.3 var(--f-ui);letter-spacing:.32em;text-transform:uppercase;opacity:0;transition:opacity .3s}
+.cs-unter.an{opacity:.85}
+body.cs-rein .app{animation:csAppRein .7s cubic-bezier(.2,.9,.3,1)}
+@keyframes csAppRein{from{transform:scale(1.14);opacity:0;filter:blur(4px)}to{transform:none;opacity:1;filter:none}}
+
+/* Übergang: schräge Wischer mit Titel */
+.cs-cut{background:transparent;cursor:default}
+.cs-panel{position:absolute;top:-30%;height:160%;left:0;width:150vw;transform:translateX(-170vw) skewX(-16deg);animation:csWisch 1.05s cubic-bezier(.75,0,.25,1) forwards}
+.cs-panel.p1{background:#ff2d6f;animation-delay:0s}
+.cs-panel.p2{background:#25f4ee;animation-delay:.05s}
+.cs-panel.p3{background:var(--cs-farbe,#0b0d18);animation-delay:.1s;width:170vw;left:-10vw;background-image:linear-gradient(115deg,rgba(255,255,255,.08),transparent 40%)}
+@keyframes csWisch{0%{transform:translateX(-175vw) skewX(-16deg)}38%{transform:translateX(-20vw) skewX(-16deg)}62%{transform:translateX(-20vw) skewX(-16deg)}100%{transform:translateX(130vw) skewX(-16deg)}}
+.cs-cut-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 16px;z-index:3;animation:csCutText 1.05s linear forwards}
+.cs-cut-text b{font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.9;font-size:clamp(40px,12.5vw,118px);animation:csCutSlam 1.05s cubic-bezier(.2,1.2,.4,1) forwards;color:var(--cs-text,#fff)}
+.cs-cut-text small{margin-top:12px;font:800 13px/1.2 var(--f-ui);letter-spacing:.3em;text-transform:uppercase;opacity:.85;color:var(--cs-text,#fff)}
+.cs-cut-text .bild{font-size:clamp(40px,11vw,80px);line-height:1;margin-bottom:8px;animation:csCutSlam 1.05s .04s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes csCutText{0%,24%{opacity:0}30%{opacity:1}64%{opacity:1}74%,100%{opacity:0}}
+@keyframes csCutSlam{0%,24%{transform:scale(2.4);filter:blur(6px)}36%{transform:scale(.95);filter:none}62%{transform:scale(1.05)}74%,100%{transform:scale(1.3) scaleX(1.6) translateX(18%);filter:blur(5px)}}
+
+/* Finale: Letterbox, Zeitlupe, Zahl */
+.cs-finale{background:radial-gradient(ellipse 90% 70% at 50% 50%,rgba(10,12,24,.88),rgba(0,0,0,.97));opacity:0;transition:opacity .25s,transform .45s cubic-bezier(.6,0,.3,1)}
+.cs-finale.an{opacity:1}
+.cs-finale.raus{opacity:0;transform:scale(1.6)}
+.cs-finale .cs-titel{font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:-.02em;font-size:clamp(46px,15vw,150px);animation:csZeitlupe 1.9s cubic-bezier(.1,.6,.3,1) both}
+@keyframes csZeitlupe{0%{transform:scale(1.9);opacity:0;filter:blur(10px)}12%{opacity:1;filter:none}100%{transform:scale(1)}}
+.cs-finale.gut .cs-titel b{background:linear-gradient(100deg,var(--gold-a),#fff 45%,var(--gold-b) 60%,#ff9bbd);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:csGlanz 1.4s linear infinite}
+.cs-finale.schlecht .cs-titel{color:#ff6b80}
+.cs-zahl{margin-top:16px;font:900 clamp(30px,9vw,64px)/1 var(--f-display);font-variant-numeric:tabular-nums;animation:csZahlRein .5s .35s cubic-bezier(.2,1.4,.4,1) both}
+.cs-zahl small{font-size:.45em;opacity:.75;margin-left:.2em}
+@keyframes csZahlRein{from{transform:translateY(30px) scale(.6);opacity:0}to{transform:none;opacity:1}}
+.cs-rekord{margin-top:14px;display:inline-block;padding:7px 14px;border-radius:999px;background:var(--gold);color:var(--on-accent);font:900 13px/1 var(--f-ui);letter-spacing:.18em;text-transform:uppercase;animation:csSlam .5s .7s cubic-bezier(.2,1.3,.4,1) both}
+
+/* Film-Hintergrund auf dem Heftdeckel */
+.film-bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;display:none}
+body.film .film-bg{display:block}
+body.film .app{position:relative;z-index:1}
+.film-bg .fl{position:absolute;width:80vmax;height:80vmax;border-radius:50%;mix-blend-mode:screen;will-change:transform}
+.film-bg .fl.a{left:-35vmax;top:-30vmax;background:radial-gradient(circle,rgb(var(--accent-rgb) / .22),transparent 62%);animation:filmA 16s ease-in-out infinite alternate}
+.film-bg .fl.b{right:-40vmax;top:20vh;background:radial-gradient(circle,rgba(255,45,111,.13),transparent 62%);animation:filmB 19s ease-in-out infinite alternate}
+.film-bg .fl.c{left:-20vmax;bottom:-45vmax;background:radial-gradient(circle,rgba(37,244,238,.10),transparent 62%);animation:filmC 22s ease-in-out infinite alternate}
+@keyframes filmA{to{transform:translate(30vmax,25vh) scale(1.2)}}
+@keyframes filmB{to{transform:translate(-35vmax,30vh) scale(.85)}}
+@keyframes filmC{to{transform:translate(40vmax,-30vh) scale(1.15)}}
+.film-bg .leak{position:absolute;inset:-50%;background:linear-gradient(115deg,transparent 40%,rgba(255,170,90,.16) 47%,rgba(255,80,140,.12) 52%,transparent 60%);mix-blend-mode:screen;animation:filmLeak 11s ease-in-out infinite;will-change:transform}
+@keyframes filmLeak{0%,55%{transform:translateX(-60%)}85%,100%{transform:translateX(60%)}}
+.film-bg .cs-grain{opacity:.07}
+.film-bg .cs-vign{background:radial-gradient(ellipse 90% 80% at 50% 40%,transparent 55%,rgba(0,0,0,.55) 100%)}
+@media (prefers-reduced-motion:reduce){.cs{display:none!important}.film-bg *{animation:none!important}body.cs-rein .app{animation:none}}
 </style>
 
+<div class="film-bg" aria-hidden="true"><div class="fl a"></div><div class="fl b"></div><div class="fl c"></div><div class="leak"></div><div class="cs-grain"></div><div class="cs-vign"></div></div>
 <div class="app" id="app">
   <header class="top" id="top"></header>
   <main id="main"></main>
@@ -1378,7 +1475,7 @@ function satzVoll(c, html){
 }
 
 /* ---------- Zustand ---------- */
-function leer(){ return { v:2, cards:{}, sel:[], selSpr:{}, nur:{}, spiel:{}, gram:{}, art:'kasten', set:{sprache:'', klasse:'', neu:10, modus:'tippen', richtung:'de-fr', folge:'buch', anzahl:20, extra:true, auto:false, kiModell:'', kiGeladen:'', kiVorbereiten:true, kiDenken:null, kiVorlesen:false, kiQuelle:'', kiOhneWorker:false, spielTon:true, design:'tafel', akzent:''}, own:[], texte:{}, tage:{last:0, serie:0}, tut:0, reset:0, t:0 }; }
+function leer(){ return { v:2, cards:{}, sel:[], selSpr:{}, nur:{}, spiel:{}, gram:{}, art:'kasten', set:{sprache:'', klasse:'', neu:10, modus:'tippen', richtung:'de-fr', folge:'buch', anzahl:20, extra:true, auto:false, kiModell:'', kiGeladen:'', kiVorbereiten:true, kiDenken:null, kiVorlesen:false, kiQuelle:'', kiOhneWorker:false, spielTon:true, filme:true, design:'tafel', akzent:''}, own:[], texte:{}, tage:{last:0, serie:0}, tut:0, reset:0, t:0 }; }
 var S = leer();
 function uebernehmen(o){
   var n = leer(); if (!o || typeof o !== 'object') return n;
@@ -1663,6 +1760,7 @@ function go(v){ if (typeof MIK !== 'undefined' && (MIK.an || MIK.rec)) mikAbbrec
 function render(){
   var f = document.activeElement && document.activeElement.id;
   document.body.classList.toggle('deckel', view === 'start' || view === 'sprache' || view === 'klasse');
+  document.body.classList.toggle('film', filmeAn() && (view === 'start' || view === 'sprache' || view === 'klasse'));
   var studio = view === 'game' && !!G && G.typ === 'millionaer';
   document.body.classList.toggle('studio', studio);
   if (!studio) document.body.classList.remove('spannung', 'jubel', 'bitter');
@@ -2087,7 +2185,8 @@ function guWeiter(){
     GU.fertig = true; var q = GU.punkte / GU.items.length;
     S.gram = S.gram || {}; S.gram.best = S.gram.best || {}; var key = GU.typ + (GU.z ? ':' + GU.z : '');
     GU.neuBest = Math.round(q * 100) > (S.gram.best[key] || 0); if (GU.neuBest) S.gram.best[key] = Math.round(q * 100); speichern();
-    if (q >= .8) konfetti();
+    csFinale({ titel:q >= .8 ? 'Stark!' : q >= .5 ? 'Geschafft!' : 'Weiter üben!', zahl:GU.punkte + ' / ' + GU.items.length, einheit:'richtig', rekord:GU.neuBest && q > 0, stimmung:q >= .8 ? 'gut' : '' }, function(){ if (view !== 'gueb') return; render(); window.scrollTo(0, 0); if (q >= .8) konfetti(); });
+    return;
   }
   render(); window.scrollTo(0, 0);
 }
@@ -2253,7 +2352,7 @@ function guKiFrage(){
 function gramKlick(act, w, b){
   switch (act){
     case 'gz': gZeitId = w; go('gzeit'); return true;
-    case 'gu-start': guStart(w, b.getAttribute('data-z') || ''); return true;
+    case 'gu-start': var gz = b.getAttribute('data-z') || ''; csCut({ titel:w === 'test' ? 'Kurzarbeit' : 'Übung', unter:'Grammatik', bild:'📘' }, function(){ guStart(w, gz); }); return true;
     case 'gu-wahl': guPruefen(null, GU.items[GU.i].art === 'welche' ? +w : w); return true;
     case 'gu-weiss': GU.antwort = { ok:false, r:'no', eingabe:'' }; GU.fehler.push(GU.items[GU.i]); spTon('daneben'); render(); return true;
     case 'gu-weiter': guWeiter(); return true;
@@ -2372,7 +2471,12 @@ function gEnde(){
   if (!G || G.fertig) return; G.fertig = true; clearInterval(gUhr.t);
   G.neuRekord = G.punkte > G.rekordVorher && G.punkte > 0;
   if (G.neuRekord) gRekordSetzen(G.typ, G.punkte);
-  setTimeout(function(){ if (view === 'game'){ render(); window.scrollTo(0, 0); if (G.neuRekord) konfetti(); } }, G.typ === 'turbo' ? 0 : 500);
+  setTimeout(function(){ if (view !== 'game' || !G) return; csFinale(gFinale(), function(){ if (view === 'game'){ render(); window.scrollTo(0, 0); if (G && G.neuRekord) konfetti(); } }); }, G.typ === 'turbo' ? 0 : 500);
+}
+function gFinale(){
+  var t = G.typ, titel = t === 'turbo' || t === 'maulwurf' ? 'Zeit!' : t === 'rennen' ? 'Crash!' : t === 'millionaer' ? (G.punkte >= 1000000 ? 'Millionär!' : G.ausgestiegen ? 'Ausgestiegen' : 'Raus!') : 'Geschafft!';
+  var schlecht = (t === 'millionaer' && !G.ausgestiegen && G.punkte < 1000000) || G.punkte === 0;
+  return { titel:titel, zahl:G.punkte, einheit:t === 'millionaer' ? '€' : 'Punkte', rekord:G.neuRekord, stimmung:G.neuRekord || G.punkte >= 1000000 ? 'gut' : schlecht ? 'schlecht' : '' };
 }
 function gHud(mitte){
   var zeit = G.typ === 'turbo' || G.typ === 'maulwurf';
@@ -2725,7 +2829,7 @@ function rGame(){
 }
 function gameKlick(act, w, b){
   switch (act){
-    case 'g-start': gStart(w); return true;
+    case 'g-start': if (w === 'millionaer'){ gStart(w); return true; } var sg = SPIELE.filter(function(x){ return x.id === w; })[0]; csCut({ titel:sg ? sg.name : 'Spiel', unter:'Spiel startet', bild:sg ? sg.bild : '' }, function(){ gStart(w); }); return true;
     case 'g-ueben': if (G) rundeStart('schreiben', { karten:G.verpasst.slice() }); return true;
   }
   if (!G || G.fertig || view !== 'game') return false;
@@ -2867,7 +2971,7 @@ function spEnde(){
   if (!SP || SP.fertig) return; SP.fertig = true; cancelAnimationFrame(SP.raf);
   SP.neuRekord = SP.punkte > SP.rekordVorher && SP.punkte > 0;
   if (SP.neuRekord){ S.spiel = S.spiel || {}; S.spiel[fachKey()] = SP.punkte; speichern(); }
-  render(); window.scrollTo(0, 0); if (SP.neuRekord) konfetti();
+  csFinale({ titel:'Game over', zahl:SP.punkte, einheit:'Punkte', rekord:SP.neuRekord, stimmung:SP.neuRekord ? 'gut' : '' }, function(){ if (view !== 'spiel') return; render(); window.scrollTo(0, 0); if (SP.neuRekord) konfetti(); });
 }
 function rSpiel(){
   if (!SP){ view = 'start'; render(); return; }
@@ -3005,7 +3109,7 @@ function akzente(){ if (englisch()) return ''; return '<div class="akzente" aria
   return '<button type="button" data-act="akzent" data-w="' + a + '" tabindex="-1">' + a + '</button>'; }).join('') + '</div>'; }
 function tippt(){ return R.art !== 'kasten' || S.set.modus === 'tippen'; }
 function rRunde(){
-  var it = R.q[R.i]; if (!it){ go('ende'); return; }
+  var it = R.q[R.i]; if (!it){ if (R.finale) return; if (!filmeAn() || R.art === 'test'){ go('ende'); return; } R.finale = 1; var gut = R.richtig === R.gesamt && R.gesamt > 0; csFinale({ titel:gut ? (englisch() ? 'Perfect!' : 'Parfait !') : (englisch() ? 'Well done!' : 'Bravo !'), zahl:R.richtig + ' / ' + R.gesamt, einheit:'auf Anhieb', stimmung:gut ? 'gut' : '' }, function(){ if (view === 'runde') go('ende'); }); return; }
   var c = it.c, p = fach(c), test = R.art === 'test', h = fortschritt(test ? R.i : R.fertig, R.gesamt), frage, zeile, zuFr = it.dir !== 'fr-de';
   var kopfz = '<div class="k-kopf"><span class="k-sec">' + esc(secName(c.sec)) + '</span>' + (it.art === 'neu' || it.neu ? '<span class="badge neu">Neues Wort</span>' : !it.erst ? '<span class="badge warn">noch einmal</span>' : R.art === 'kasten' ? pips(p) : '') + '</div>';
   if (it.art === 'neu'){
@@ -3407,7 +3511,7 @@ function txKlick(act, w, b){
 /* ----- KI-Lernhelfer ----- */
 var KIURL = 'https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.86/+esm';
 var KISERVER = 'https://vokabel-ki.hallosuperbs.workers.dev';
-var STAND = '2eeef71ffc';
+var STAND = 'd4bdb070a2';
 /* Neue Version da? Safari und GitHub Pages halten alte Seiten sonst eine Weile im Zwischenspeicher. */
 function standPruefen(){
   if (!STAND || imClaude() || !/^https?:$/.test(location.protocol)) return;
@@ -4196,6 +4300,8 @@ function rMehr(){
     '<section class="block"><h2>Einstellungen</h2><div>' +
       (englisch() ? '<div class="opt-zeile"><div><b>Grüne Zusatzwörter</b><small>Wörter aus den Wortfeld-Kästen, die im Buch grün gedruckt sind. Die musst du nicht lernen.</small></div>' : '<div class="opt-zeile"><div><b>Eigennamen und Landeskunde</b><small>' + (klasse6() ? 'Zum Beispiel Strasbourg, ZAZ oder le Palais Rohan.' : 'Zum Beispiel Denis Zakaria, la Palme d’Or oder la Fête de l’Escalade.') + '</small></div>') + seg('set-extra', S.set.extra ? 1 : 0, [[1,'Mitlernen'],[0,'Weglassen']]) + '</div>' +
       '<div class="opt-zeile"><div><b>Aussprache</b><small>' + (stimme ? 'Soll das französische Wort nach jeder Antwort vorgelesen werden?' : 'Dieses Gerät hat keine französische Stimme. Die Lautsprecher-Knöpfe und die Lernart „Hören“ sind deshalb ausgeblendet.') + '</small></div>' + (stimme ? seg('set-auto', S.set.auto ? 1 : 0, [[1,'Automatisch'],[0,'Nur auf Knopfdruck']]) : '') + '</div>' +
+      '<div class="opt-zeile"><div><b>Video-Effekte</b><small>Intro wie ein Clip, Übergänge mit Wischern und Zeitlupe am Ende von Spielen. Auf langsamen Geräten kannst du sie ausschalten.</small></div>' + seg('set-filme', S.set.filme === false ? 0 : 1, [[1,'An'],[0,'Aus']]) + '</div>' +
+      (filmeAn() ? '<div class="aktionen"><button type="button" class="btn klein" data-act="cs-intro">▶ Intro nochmal ansehen</button></div>' : '') +
     '</div></section>' +
     (!imClaude() && navigator.gpu ? '<section class="block"><h2>KI-Lernhelfer</h2><p class="hinweis">Die KI ist nach dem ersten Start auf diesem Gerät gespeichert. Brauchst du den Platz, kannst du sie hier löschen. Beim nächsten Start wird sie neu heruntergeladen.</p><div class="opt-zeile"><div><b>Im Hintergrund vorbereiten</b><small>Startet die gespeicherte KI gleich beim Öffnen der Seite, damit sie fertig ist, wenn du sie brauchst. Lädt dabei nichts Neues herunter.</small></div>' + seg('set-kivor', S.set.kiVorbereiten === false ? 0 : 1, [[1,'An'],[0,'Aus']]) + '</div><div class="aktionen"><button type="button" class="btn klein" data-act="ki-loeschen">KI vom Gerät löschen</button></div></section>' : '') +
     '<section class="block"><h2>Eigene Wörter eintragen</h2><p class="hinweis">Fehlt ein Wort oder willst du zusätzliche lernen? Trag sie hier ein. Sie werden nur bei dir gespeichert.</p>' +
@@ -4235,7 +4341,7 @@ document.addEventListener('click', function(ev){
     case 'sprich': ev.stopPropagation(); sprich(b.getAttribute('data-t')); if (b.classList.contains('hoer')){ var ip = $('#antwort'); if (ip) ip.focus(); } break;
     case 'go': go(w); break;
     case 'spiel-start': S.art = 'spiel'; speichern(); if (pool().length >= 4) go('opt'); else { toast('Wähle zuerst aus, welche Wörter mitspielen.'); go('wahl'); } break;
-    case 'sprache': spracheWechseln(w); go('start'); break;
+    case 'sprache': csCut({ titel:w === 'en' ? 'English' : 'Français', unter:SPRACHEN[w] ? SPRACHEN[w].reihe : '', bild:w === 'en' ? '🇬🇧' : '🇫🇷' }, function(){ spracheWechseln(w); go('start'); }); break;
     case 'klasse': klasseWechseln(w); go(w === '9' && DATA.en ? 'sprache' : 'start'); break;
     case 'sprache-start': if (w !== SPR.code){ spracheWechseln(w); render(); toast('Jetzt lernst du ' + SPR.name + '.'); } break;
     case 'design': S.set.design = w; speichern(); designAnwenden(); render(); break;
@@ -4260,7 +4366,7 @@ document.addEventListener('click', function(ev){
       S.sel = S.sel.filter(function(k){ return keys.indexOf(k) < 0; }); if (!alle) S.sel = S.sel.concat(keys);
       speichern(); render(); break;
     case 'art': S.art = w; speichern(); go('opt'); break;
-    case 'start': starten(); break;
+    case 'start': csCut({ titel:'Los geht’s', unter:art(S.art).name }, starten); break;
     case 'faellig': rundeStart('kasten', { nurFaellig:true }); break;
     case 'nochmal': if (R.art === 'kasten'){ var u = uebersicht(pool()); if (u.faellig || u.neu) rundeStart('kasten'); else { toast('Heute ist nichts mehr fällig.'); go('start'); } } else rundeStart(R.art); break;
     case 'nochmal-u': uebenStart(U.modus, U.liste); break;
@@ -4296,6 +4402,8 @@ document.addEventListener('click', function(ev){
     case 'deck': listeDeck = w; render(); break;
     case 'auf': if (listeDeck !== 'alles') b.classList.toggle('auf'); break;
     case 'set-neu': setzen('neu', +w); break;
+    case 'set-filme': setzen('filme', w === '1'); break;
+    case 'cs-intro': csIntro(true); break;
     case 'set-anzahl': setzen('anzahl', +w); break;
     case 'set-richtung': setzen('richtung', w); break;
     case 'set-folge': setzen('folge', w); break;
@@ -4385,12 +4493,130 @@ document.addEventListener('keydown', function(ev){
   }
 });
 
+/* ---------- Cutscenes im Video-Stil ---------- */
+function filmeAn(){ return S.set.filme !== false && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+var CS = { el:null, ende:null, timer:[], uhr:0 };
+var CS_DEKO = '<div class="cs-grain"></div><div class="cs-scan"></div><div class="cs-vign"></div><i class="cs-bar o"></i><i class="cs-bar u"></i><div class="cs-blitz"></div>';
+function csZeit(fn, ms){ CS.timer.push(setTimeout(fn, ms)); }
+function csWeg(){
+  CS.timer.forEach(clearTimeout); CS.timer = []; clearInterval(CS.uhr);
+  if (CS.el){ var e = CS.el; CS.el = null; setTimeout(function(){ e.remove(); }, 600); }
+}
+function csAufbau(klasse, html){
+  csAbbrechen();
+  var e = document.createElement('div'); e.className = 'cs ' + klasse; e.setAttribute('aria-hidden', 'true'); e.innerHTML = html;
+  document.body.appendChild(e); CS.el = e; return e;
+}
+/* läuft eine Szene, wird sie sofort zu Ende gebracht (ihr Rückruf läuft noch) */
+function csAbbrechen(){ var f = CS.ende; CS.ende = null; if (CS.el){ CS.el.remove(); CS.el = null; } CS.timer.forEach(clearTimeout); CS.timer = []; clearInterval(CS.uhr); if (f) f(); }
+function csBlitz(e){ var b = e.querySelector('.cs-blitz'); if (!b) return; b.classList.remove('an'); void b.offsetWidth; b.classList.add('an'); }
+function csTimecode(e){
+  var t0 = Date.now(), tc = e.querySelector('.tc'); if (!tc) return;
+  clearInterval(CS.uhr);
+  CS.uhr = setInterval(function(){ var ms = Date.now() - t0, f = Math.floor(ms / 40) % 25, s = Math.floor(ms / 1000); tc.textContent = '00:00:' + ('0' + s).slice(-2) + ':' + ('0' + f).slice(-2); }, 40);
+}
+function csTon(art){
+  if (!S.set.spielTon) return;
+  try {
+    var A = spTon.ctx || (spTon.ctx = new (window.AudioContext || window.webkitAudioContext)());
+    if (A.state === 'suspended') A.resume();
+    var t = A.currentTime, g = A.createGain(); g.connect(A.destination);
+    if (art === 'wusch'){
+      var n = A.sampleRate * .5, buf = A.createBuffer(1, n, A.sampleRate), d = buf.getChannelData(0);
+      for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / n);
+      var src = A.createBufferSource(), f = A.createBiquadFilter(); src.buffer = buf; f.type = 'bandpass'; f.Q.value = 1.2;
+      f.frequency.setValueAtTime(300, t); f.frequency.exponentialRampToValueAtTime(4200, t + .32); f.frequency.exponentialRampToValueAtTime(600, t + .5);
+      g.gain.setValueAtTime(.22, t); src.connect(f); f.connect(g); src.start(t); src.stop(t + .5);
+    } else {
+      var o = A.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(art === 'boom' ? 140 : 95, t); o.frequency.exponentialRampToValueAtTime(38, t + .45);
+      g.gain.setValueAtTime(.35, t); g.gain.exponentialRampToValueAtTime(.001, t + .55); o.connect(g); o.start(t); o.stop(t + .56);
+    }
+  } catch(e){}
+}
+function csAlleWoerter(){
+  var n = 0; [DATA, DATA && DATA.en, DATA && DATA.k6].forEach(function(d){ if (d && d.abschnitte) d.abschnitte.forEach(function(a){ n += (a.vokabeln || []).length; }); });
+  return n;
+}
+var CS_INTRO_KEY = 'vokabeltrainer-intro-tag';
+/* Intro wie ein kurzer Clip: Wörter knallen im Takt rein, am Ende Zoom durchs Logo in die Seite. */
+function csIntro(immer){
+  if (!filmeAn()) return;
+  if (!immer){ try { if (localStorage.getItem(CS_INTRO_KEY) === String(today())) return; localStorage.setItem(CS_INTRO_KEY, String(today())); } catch(e){} }
+  var n = csAlleWoerter(), reihe = klasse6() ? 'À plus! 1' : S.set.sprache === 'en' ? 'Green Line 5' : S.set.sprache === 'fr' ? 'À plus! 3 · 4' : 'À plus! · Green Line';
+  var e = csAufbau('cs-intro', '<div class="cs-licht a"></div><div class="cs-licht b"></div><div class="cs-licht c"></div><div class="cs-speed"></div>' +
+    '<div class="cs-kamera"><div class="cs-wort cs-rgb"></div><div class="cs-unter"></div></div>' + CS_DEKO +
+    '<div class="cs-hud"><span class="rec">REC</span><span class="tc">00:00:00:00</span></div><button type="button" class="cs-skip" data-cs="skip">Überspringen ›</button>');
+  var kam = e.querySelector('.cs-kamera'), wort = e.querySelector('.cs-wort'), unter = e.querySelector('.cs-unter');
+  var takte = [
+    ['Bereit?'],
+    [n.toLocaleString('de-DE') + '<small>Wörter</small>'],
+    [SPIELE.length + '<small>Spiele</small>'],
+    ['1<small>Grammatik-Kapitel</small>'],
+    ['0<small>Ausreden</small>'],
+    ['<b>Vokabel</b><b class="zeile2">Trainer</b>', 'gold']
+  ];
+  function takt(i){
+    var t = takte[i]; wort.className = 'cs-wort cs-rgb' + (t[1] ? ' ' + t[1] : ''); wort.innerHTML = t[0]; void wort.offsetWidth; wort.classList.add('schlag');
+    if (i % 2) wort.classList.add('cs-glitch');
+    kam.classList.remove('wackel'); void kam.offsetWidth; kam.classList.add('wackel'); csBlitz(e);
+    if (i === takte.length - 1){ unter.textContent = reihe; unter.classList.add('an'); }
+  }
+  function fertig(){
+    if (!CS.el) return; CS.ende = null; e.classList.remove('cs-lb'); e.classList.add('raus');
+    document.body.classList.remove('cs-rein'); void document.body.offsetWidth; document.body.classList.add('cs-rein');
+    setTimeout(function(){ document.body.classList.remove('cs-rein'); }, 800);
+    csWeg();
+  }
+  CS.ende = function(){ document.body.classList.add('cs-rein'); setTimeout(function(){ document.body.classList.remove('cs-rein'); }, 800); };
+  e.addEventListener('click', function(ev){ ev.stopPropagation(); ev.preventDefault(); fertig(); });
+  csTimecode(e);
+  csZeit(function(){ e.classList.add('cs-lb'); }, 30);
+  takte.forEach(function(_, i){ csZeit(function(){ takt(i); }, 250 + i * 540); });
+  csZeit(fertig, 250 + (takte.length - 1) * 540 + 1350);
+}
+/* Kurzer Übergang mit Wischern und Titel. dann() läuft, wenn der Bildschirm verdeckt ist. */
+function csCut(o, dann){
+  if (!filmeAn()){ dann(); return; }
+  var e = csAufbau('cs-cut', '<i class="cs-panel p1"></i><i class="cs-panel p2"></i><i class="cs-panel p3"></i>' +
+    '<div class="cs-cut-text">' + (o.bild ? '<span class="bild">' + o.bild + '</span>' : '') + '<b class="cs-rgb">' + esc(o.titel) + '</b>' + (o.unter ? '<small>' + esc(o.unter) + '</small>' : '') + '</div>');
+  if (o.farbe) e.style.setProperty('--cs-farbe', o.farbe);
+  e.addEventListener('click', function(ev){ ev.stopPropagation(); ev.preventDefault(); });
+  var lief = false; function mitte(){ if (lief) return; lief = true; CS.ende = null; dann(); }
+  CS.ende = mitte;
+  csTon('wusch');
+  csZeit(function(){ csTon('bass'); }, 330);
+  csZeit(mitte, 420);
+  csZeit(csWeg, 1080);
+}
+/* Finale nach einem Spiel oder einer Runde: Letterbox, Titel in Zeitlupe, Zahl, dann die Ergebnis-Seite. */
+function csFinale(o, dann){
+  if (!filmeAn()){ dann(); return; }
+  var e = csAufbau('cs-finale' + (o.stimmung ? ' ' + o.stimmung : ''), '<div class="cs-speed" style="opacity:.25"></div><div class="cs-kamera"><div class="cs-titel cs-rgb"><b>' + esc(o.titel) + '</b></div>' +
+    (o.zahl !== undefined ? '<div class="cs-zahl cs-rgb"><span>0</span>' + (o.einheit ? '<small>' + esc(o.einheit) + '</small>' : '') + '</div>' : '') +
+    (o.rekord ? '<div><span class="cs-rekord">Neuer Rekord</span></div>' : '') + '</div>' + CS_DEKO +
+    '<div class="cs-hud"><span class="rec">Replay · 0.25×</span><span class="tc">00:00:00:00</span></div>');
+  var lief = false;
+  function weiter(){ if (lief) return; lief = true; CS.ende = null; dann(); if (CS.el === e){ e.classList.add('raus'); csWeg(); } }
+  CS.ende = weiter;
+  e.addEventListener('click', function(ev){ ev.stopPropagation(); ev.preventDefault(); weiter(); });
+  csTimecode(e);
+  csZeit(function(){ e.classList.add('an', 'cs-lb'); csBlitz(e); csTon('boom'); var k = e.querySelector('.cs-kamera'); k.classList.add('wackel'); }, 20);
+  var z = e.querySelector('.cs-zahl span');
+  if (z){
+    var ziel = typeof o.zahl === 'number' ? o.zahl : null;
+    if (ziel === null) z.textContent = o.zahl;
+    else csZeit(function(){ var t0 = 0; (function schritt(t){ if (!CS.el || CS.el !== e) return; if (!t0) t0 = t; var f = Math.min(1, (t - t0) / 900); z.textContent = Math.round(ziel * (1 - Math.pow(1 - f, 3))).toLocaleString('de-DE'); if (f < 1) requestAnimationFrame(schritt); })(performance.now()); }, 380);
+  }
+  csZeit(weiter, 2300);
+}
+
 /* ---------- Start ---------- */
 laden(); designAnwenden(); karten(); stimmen();
 main.classList.add('auftritt'); auftrittTimer = setTimeout(function(){ main.classList.remove('auftritt'); }, 1800);
 if (DATA.k6 && !S.set.klasse) view = 'klasse';
 else if (DATA.en && !klasse6() && (!S.set.sprache || !/[?&]v=/.test(location.search))) view = 'sprache';
 render(); wolkeStart();
+csIntro();
 setTimeout(kiVorbereiten, 2500);
 setTimeout(standPruefen, 1200);
 document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible') standPruefen(); });
